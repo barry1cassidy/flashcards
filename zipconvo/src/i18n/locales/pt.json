@@ -303,7 +303,18 @@
     "confirmPassword": "Confirmar nova senha",
     "savePassword": "Salvar senha",
     "passwordSaved": "Senha atualizada.",
-    "passwordMismatch": "Essas senhas não coincidem"
+    "passwordMismatch": "Essas senhas não coincidem",
+    "deleteAccount": "Excluir conta",
+    "deleteAccountHint": "Isso exclui permanentemente sua conta Zipdeck do nosso banco de dados. Removemos seu nome, e-mail, baralhos, cartões, conjuntos, mixes, conversas, turmas e histórico de estudo. Não dá para desfazer.",
+    "deleteChecking": "Verificando sua assinatura…",
+    "deleteBlocked": "Esta conta ainda tem uma assinatura ativa. Cancele em Gerenciar Cobrança e volte. Excluímos a conta só depois que a assinatura não estiver mais ativa.",
+    "deleteBlockedEnding": "Sua assinatura está programada para terminar em {{date}}. Você pode excluir esta conta depois dessa data.",
+    "deleteBlockedEndingSoon": "Sua assinatura está programada para terminar. Você pode excluir esta conta depois que ela não estiver mais ativa.",
+    "deleteCheckAgain": "Verificar de novo",
+    "deleteConfirmPassword": "Digite sua senha para excluir esta conta.",
+    "deleteConfirmEmail": "Digite este e-mail para confirmar.",
+    "deleteConfirm": "Excluir conta",
+    "deleteWorking": "Excluindo…"
   },
   "errors": {
     "invalidCredentials": "E-mail ou senha inválidos",
@@ -347,7 +358,10 @@
     "studioSources": "Escolha até 3 conversas aprendidas",
     "studioSourcePair": "Escolha conversas aprendidas nestes idiomas",
     "studioWords": "Encurte a lista de palavras",
-    "studioWordLength": "Cada palavra ou frase deve ter menos de 80 caracteres"
+    "studioWordLength": "Cada palavra ou frase deve ter menos de 80 caracteres",
+    "currentPasswordWrong": "A senha atual está errada",
+    "typeEmailToConfirm": "Digite seu e-mail para confirmar",
+    "cancelSubscriptionBeforeDelete": "Cancele sua assinatura antes de excluir esta conta"
   },
   "cards": {
     "title": "Cartões",

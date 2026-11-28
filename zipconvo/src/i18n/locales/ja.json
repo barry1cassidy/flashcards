@@ -303,7 +303,18 @@
     "confirmPassword": "新しいパスワードの確認",
     "savePassword": "パスワードを保存",
     "passwordSaved": "パスワードを更新しました。",
-    "passwordMismatch": "パスワードが一致しません"
+    "passwordMismatch": "パスワードが一致しません",
+    "deleteAccount": "アカウントを削除",
+    "deleteAccountHint": "Zipdeck アカウントをデータベースから完全に削除します。氏名、メール、デッキ、カード、セット、ミックス、会話、クラス、学習履歴を削除します。元には戻せません。",
+    "deleteChecking": "サブスクリプションを確認しています…",
+    "deleteBlocked": "このアカウントにはまだ有効なサブスクリプションがあります。請求の管理で解約してから戻ってください。サブスクリプションが有効でなくなってから、アカウントを削除します。",
+    "deleteBlockedEnding": "サブスクリプションは{{date}}に終了する設定です。その日以降にこのアカウントを削除できます。",
+    "deleteBlockedEndingSoon": "サブスクリプションは終了する設定です。有効でなくなってから、このアカウントを削除できます。",
+    "deleteCheckAgain": "もう一度確認",
+    "deleteConfirmPassword": "このアカウントを削除するには、パスワードを入力してください。",
+    "deleteConfirmEmail": "確認のため、このメールアドレスを入力してください。",
+    "deleteConfirm": "アカウントを削除",
+    "deleteWorking": "削除中…"
   },
   "errors": {
     "invalidCredentials": "メールまたはパスワードが正しくありません",
@@ -347,7 +358,10 @@
     "studioSourcePair": "これらの言語で完全に覚えた会話を選んでください",
     "studioWords": "単語の一覧を短くしてください",
     "studioWordLength": "各単語やフレーズは80文字以内にしてください",
-    "storeOtherAccount": "このサブスクリプションは別のアカウントのものです。そのアカウントでログインしてください。"
+    "storeOtherAccount": "このサブスクリプションは別のアカウントのものです。そのアカウントでログインしてください。",
+    "currentPasswordWrong": "現在のパスワードが違います",
+    "typeEmailToConfirm": "確認のためメールを入力してください",
+    "cancelSubscriptionBeforeDelete": "このアカウントを削除する前にサブスクリプションを解約してください"
   },
   "cards": {
     "title": "フラッシュカード",

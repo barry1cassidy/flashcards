@@ -44,6 +44,9 @@ const ERROR_KEYS = {
   'Samples are to and from English': 'errors.samplesEnglish',
   'This Apple subscription belongs to another Zipdeck account. Sign in with that account.': 'errors.storeOtherAccount',
   'This Google Play subscription belongs to another Zipdeck account. Sign in with that account.': 'errors.storeOtherAccount',
+  'Current password is wrong': 'errors.currentPasswordWrong',
+  'Type your email to confirm': 'errors.typeEmailToConfirm',
+  'Cancel your subscription before deleting this account': 'errors.cancelSubscriptionBeforeDelete',
 }
 
 export function translateError(message) {

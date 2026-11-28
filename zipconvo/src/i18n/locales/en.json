@@ -303,7 +303,18 @@
     "repeat": "Repeat",
     "stopAfter": "Stop after",
     "hour": "1 hour",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "deleteAccount": "Delete account",
+    "deleteAccountHint": "This permanently deletes this account from our database. ZipCONVO and Zipdeck share it. We remove your name, email, conversations, decks, cards, sets, mixes, classes, and study history. This cannot be undone.",
+    "deleteChecking": "Checking your subscription…",
+    "deleteBlocked": "This account still has an active subscription. Cancel it with Manage subscription, then come back. We delete the account only after the subscription is no longer active.",
+    "deleteBlockedEnding": "Your subscription is set to end on {{date}}. You can delete this account after that date.",
+    "deleteBlockedEndingSoon": "Your subscription is set to end. You can delete this account after it is no longer active.",
+    "deleteCheckAgain": "Check again",
+    "deleteConfirmPassword": "Enter your password to delete this account.",
+    "deleteConfirmEmail": "Type this email to confirm.",
+    "deleteConfirm": "Delete account",
+    "deleteWorking": "Deleting…"
   },
   "cards": {
     "title": "Flashcards",
@@ -395,7 +406,10 @@
     "deckNameTaken": "You already have a deck with that name",
     "paymentFailed": "Payment failed",
     "samplesEnglish": "Samples are to and from English",
-    "storeOtherAccount": "This subscription belongs to another account. Sign in with that account."
+    "storeOtherAccount": "This subscription belongs to another account. Sign in with that account.",
+    "currentPasswordWrong": "Current password is wrong",
+    "typeEmailToConfirm": "Type your email to confirm",
+    "cancelSubscriptionBeforeDelete": "Cancel your subscription before deleting this account"
   },
   "pro": {
     "titleUpgrade": "ZipCONVO Pro",

@@ -303,7 +303,18 @@
     "confirmPassword": "Confirmer le nouveau mot de passe",
     "savePassword": "Enregistrer le mot de passe",
     "passwordSaved": "Mot de passe mis à jour.",
-    "passwordMismatch": "Ces mots de passe ne correspondent pas"
+    "passwordMismatch": "Ces mots de passe ne correspondent pas",
+    "deleteAccount": "Supprimer le compte",
+    "deleteAccountHint": "Cela supprime définitivement votre compte Zipdeck de notre base de données. Nous retirons votre nom, e-mail, paquets, cartes, ensembles, mixes, conversations, classes et historique d’étude. Cette action est irréversible.",
+    "deleteChecking": "Vérification de votre abonnement…",
+    "deleteBlocked": "Ce compte a encore un abonnement actif. Annulez-le avec Gérer la facturation, puis revenez. Nous ne supprimons le compte qu’une fois l’abonnement inactif.",
+    "deleteBlockedEnding": "Votre abonnement est prévu pour prendre fin le {{date}}. Vous pourrez supprimer ce compte après cette date.",
+    "deleteBlockedEndingSoon": "Votre abonnement est prévu pour prendre fin. Vous pourrez supprimer ce compte une fois qu’il ne sera plus actif.",
+    "deleteCheckAgain": "Vérifier à nouveau",
+    "deleteConfirmPassword": "Saisissez votre mot de passe pour supprimer ce compte.",
+    "deleteConfirmEmail": "Saisissez cet e-mail pour confirmer.",
+    "deleteConfirm": "Supprimer le compte",
+    "deleteWorking": "Suppression…"
   },
   "errors": {
     "invalidCredentials": "E-mail ou mot de passe incorrect",
@@ -347,7 +358,10 @@
     "studioSources": "Choisissez jusqu’à 3 conversations apprises",
     "studioSourcePair": "Choisissez des conversations apprises dans ces langues",
     "studioWords": "Raccourcissez la liste de mots",
-    "studioWordLength": "Chaque mot ou expression doit faire moins de 80 caractères"
+    "studioWordLength": "Chaque mot ou expression doit faire moins de 80 caractères",
+    "currentPasswordWrong": "Le mot de passe actuel est incorrect",
+    "typeEmailToConfirm": "Saisissez votre e-mail pour confirmer",
+    "cancelSubscriptionBeforeDelete": "Annulez votre abonnement avant de supprimer ce compte"
   },
   "cards": {
     "title": "Cartes",

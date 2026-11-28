@@ -303,7 +303,18 @@
     "confirmPassword": "Yeni şifreyi onayla",
     "savePassword": "Şifreyi kaydet",
     "passwordSaved": "Şifre güncellendi.",
-    "passwordMismatch": "Bu şifreler eşleşmiyor"
+    "passwordMismatch": "Bu şifreler eşleşmiyor",
+    "deleteAccount": "Hesabı sil",
+    "deleteAccountHint": "Bu, Zipdeck hesabınızı veritabanımızdan kalıcı olarak siler. Adınızı, e-postanızı, desteleri, kartları, setleri, karışımları, konuşmaları, sınıfları ve çalışma geçmişini kaldırırız. Geri alınamaz.",
+    "deleteChecking": "Aboneliğiniz denetleniyor…",
+    "deleteBlocked": "Bu hesabın hâlâ etkin bir aboneliği var. Faturalandırmayı yönet ile iptal edin, sonra geri gelin. Hesabı yalnızca abonelik artık etkin olmadığında sileriz.",
+    "deleteBlockedEnding": "Aboneliğiniz {{date}} tarihinde bitecek şekilde ayarlı. Bu hesabı o tarihten sonra silebilirsiniz.",
+    "deleteBlockedEndingSoon": "Aboneliğiniz bitecek şekilde ayarlı. Bu hesabı artık etkin olmadığında silebilirsiniz.",
+    "deleteCheckAgain": "Yeniden denetle",
+    "deleteConfirmPassword": "Bu hesabı silmek için şifrenizi girin.",
+    "deleteConfirmEmail": "Onaylamak için bu e-postayı yazın.",
+    "deleteConfirm": "Hesabı sil",
+    "deleteWorking": "Siliniyor…"
   },
   "errors": {
     "invalidCredentials": "Geçersiz e-posta veya şifre",
@@ -347,7 +358,10 @@
     "studioSourcePair": "Bu dillerde tam öğrenilen konuşmaları seç",
     "studioWords": "Sözcük listesini daha kısa tut",
     "studioWordLength": "Her sözcük veya ifadeyi 80 karakterin altında tut",
-    "storeOtherAccount": "Bu abonelik başka bir hesaba ait. O hesapla giriş yapın."
+    "storeOtherAccount": "Bu abonelik başka bir hesaba ait. O hesapla giriş yapın.",
+    "currentPasswordWrong": "Geçerli şifre yanlış",
+    "typeEmailToConfirm": "Onaylamak için e-postanızı yazın",
+    "cancelSubscriptionBeforeDelete": "Bu hesabı silmeden önce aboneliğinizi iptal edin"
   },
   "cards": {
     "title": "Kartlar",

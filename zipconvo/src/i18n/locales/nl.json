@@ -303,7 +303,18 @@
     "confirmPassword": "Nieuw wachtwoord bevestigen",
     "savePassword": "Wachtwoord opslaan",
     "passwordSaved": "Wachtwoord bijgewerkt.",
-    "passwordMismatch": "Die wachtwoorden komen niet overeen"
+    "passwordMismatch": "Die wachtwoorden komen niet overeen",
+    "deleteAccount": "Account verwijderen",
+    "deleteAccountHint": "Dit verwijdert permanent je Zipdeck-account uit onze database. We verwijderen je naam, e-mail, stapels, kaarten, sets, mixen, gesprekken, klassen en studiegeschiedenis. Dit kan niet ongedaan worden gemaakt.",
+    "deleteChecking": "Je abonnement controleren…",
+    "deleteBlocked": "Dit account heeft nog een actief abonnement. Zeg het op via Facturering beheren en kom daarna terug. We verwijderen het account pas als het abonnement niet meer actief is.",
+    "deleteBlockedEnding": "Je abonnement stopt op {{date}}. Je kunt dit account na die datum verwijderen.",
+    "deleteBlockedEndingSoon": "Je abonnement is ingesteld om te stoppen. Je kunt dit account verwijderen zodra het niet meer actief is.",
+    "deleteCheckAgain": "Opnieuw controleren",
+    "deleteConfirmPassword": "Voer je wachtwoord in om dit account te verwijderen.",
+    "deleteConfirmEmail": "Typ dit e-mailadres om te bevestigen.",
+    "deleteConfirm": "Account verwijderen",
+    "deleteWorking": "Verwijderen…"
   },
   "errors": {
     "invalidCredentials": "Ongeldig e-mailadres of wachtwoord",
@@ -347,7 +358,10 @@
     "studioSourcePair": "Kies beheerste gesprekken in deze talen",
     "studioWords": "Houd de woordenlijst korter",
     "studioWordLength": "Houd elk woord of elke frase onder 80 tekens",
-    "storeOtherAccount": "Dit abonnement hoort bij een ander account. Log in met dat account."
+    "storeOtherAccount": "Dit abonnement hoort bij een ander account. Log in met dat account.",
+    "currentPasswordWrong": "Huidig wachtwoord is onjuist",
+    "typeEmailToConfirm": "Typ je e-mailadres om te bevestigen",
+    "cancelSubscriptionBeforeDelete": "Zeg je abonnement op voordat je dit account verwijdert"
   },
   "cards": {
     "title": "Kaarten",

@@ -303,7 +303,18 @@
     "confirmPassword": "Xác nhận mật khẩu mới",
     "savePassword": "Lưu mật khẩu",
     "passwordSaved": "Đã cập nhật mật khẩu.",
-    "passwordMismatch": "Các mật khẩu đó không khớp"
+    "passwordMismatch": "Các mật khẩu đó không khớp",
+    "deleteAccount": "Xóa tài khoản",
+    "deleteAccountHint": "Việc này xóa vĩnh viễn tài khoản Zipdeck của bạn khỏi cơ sở dữ liệu của chúng tôi. Chúng tôi xóa tên, email, bộ thẻ, thẻ, bộ sưu tập, hỗn hợp, hội thoại, lớp và lịch sử học. Không hoàn tác được.",
+    "deleteChecking": "Đang kiểm tra gói đăng ký của bạn…",
+    "deleteBlocked": "Tài khoản này vẫn còn gói đăng ký đang hoạt động. Hãy hủy bằng Quản lý thanh toán, rồi quay lại. Chúng tôi chỉ xóa tài khoản sau khi gói không còn hoạt động.",
+    "deleteBlockedEnding": "Gói đăng ký của bạn được đặt kết thúc vào {{date}}. Bạn có thể xóa tài khoản này sau ngày đó.",
+    "deleteBlockedEndingSoon": "Gói đăng ký của bạn được đặt để kết thúc. Bạn có thể xóa tài khoản này sau khi nó không còn hoạt động.",
+    "deleteCheckAgain": "Kiểm tra lại",
+    "deleteConfirmPassword": "Nhập mật khẩu để xóa tài khoản này.",
+    "deleteConfirmEmail": "Gõ email này để xác nhận.",
+    "deleteConfirm": "Xóa tài khoản",
+    "deleteWorking": "Đang xóa…"
   },
   "errors": {
     "invalidCredentials": "Email hoặc mật khẩu không hợp lệ",
@@ -347,7 +358,10 @@
     "studioSourcePair": "Chọn hội thoại đã học vững trong các ngôn ngữ này",
     "studioWords": "Giữ danh sách từ ngắn hơn",
     "studioWordLength": "Giữ mỗi từ hoặc cụm từ dưới 80 ký tự",
-    "storeOtherAccount": "Gói đăng ký này thuộc tài khoản khác. Đăng nhập bằng tài khoản đó."
+    "storeOtherAccount": "Gói đăng ký này thuộc tài khoản khác. Đăng nhập bằng tài khoản đó.",
+    "currentPasswordWrong": "Mật khẩu hiện tại sai",
+    "typeEmailToConfirm": "Hãy gõ email của bạn để xác nhận",
+    "cancelSubscriptionBeforeDelete": "Hãy hủy gói đăng ký trước khi xóa tài khoản này"
   },
   "cards": {
     "title": "Thẻ",

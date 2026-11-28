@@ -303,7 +303,18 @@
     "confirmPassword": "تأكيد كلمة المرور الجديدة",
     "savePassword": "حفظ كلمة المرور",
     "passwordSaved": "تم تحديث كلمة المرور.",
-    "passwordMismatch": "كلمتا المرور غير متطابقتين"
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "deleteAccount": "حذف الحساب",
+    "deleteAccountHint": "هذا يحذف حساب Zipdeck نهائياً من قاعدة بياناتنا. نزيل اسمك وبريدك والرزم والبطاقات والمجموعات والمزائج والمحادثات والفصول وسجل الدراسة. لا يمكن التراجع عن ذلك.",
+    "deleteChecking": "جارٍ التحقق من اشتراكك…",
+    "deleteBlocked": "ما زال لهذا الحساب اشتراك نشط. ألغِه من إدارة الفوترة، ثم عُد. نحذف الحساب فقط بعد أن لا يعود الاشتراك نشطاً.",
+    "deleteBlockedEnding": "اشتراكك مضبوط لينتهي في {{date}}. يمكنك حذف هذا الحساب بعد ذلك التاريخ.",
+    "deleteBlockedEndingSoon": "اشتراكك مضبوط لينتهي. يمكنك حذف هذا الحساب بعد أن لا يعود نشطاً.",
+    "deleteCheckAgain": "تحقق مجدداً",
+    "deleteConfirmPassword": "أدخل كلمة مرورك لحذف هذا الحساب.",
+    "deleteConfirmEmail": "اكتب هذا البريد للتأكيد.",
+    "deleteConfirm": "حذف الحساب",
+    "deleteWorking": "جارٍ الحذف…"
   },
   "errors": {
     "invalidCredentials": "بريد أو كلمة مرور غير صحيحة",
@@ -347,7 +358,10 @@
     "studioSourcePair": "اختر حوارات متعلَّمة بهذه اللغات",
     "studioWords": "أبقِ قائمة الكلمات أقصر",
     "studioWordLength": "أبقِ كل كلمة أو عبارة تحت 80 حرفًا",
-    "storeOtherAccount": "هذا الاشتراك يخص حسابًا آخر. سجّل الدخول بذلك الحساب."
+    "storeOtherAccount": "هذا الاشتراك يخص حسابًا آخر. سجّل الدخول بذلك الحساب.",
+    "currentPasswordWrong": "كلمة المرور الحالية خاطئة",
+    "typeEmailToConfirm": "اكتب بريدك للتأكيد",
+    "cancelSubscriptionBeforeDelete": "ألغِ اشتراكك قبل حذف هذا الحساب"
   },
   "cards": {
     "title": "بطاقات",

@@ -303,7 +303,18 @@
     "confirmPassword": "Conferma la nuova password",
     "savePassword": "Salva password",
     "passwordSaved": "Password aggiornata.",
-    "passwordMismatch": "Quelle password non coincidono"
+    "passwordMismatch": "Quelle password non coincidono",
+    "deleteAccount": "Elimina account",
+    "deleteAccountHint": "Elimina in modo permanente il tuo account Zipdeck dal nostro database. Rimuoviamo nome, email, mazzi, carte, raccolte, mix, conversazioni, classi e cronologia di studio. Non si può annullare.",
+    "deleteChecking": "Controllo dell’abbonamento…",
+    "deleteBlocked": "Questo account ha ancora un abbonamento attivo. Annullalo con Gestisci fatturazione, poi torna. Eliminiamo l’account solo quando l’abbonamento non è più attivo.",
+    "deleteBlockedEnding": "Il tuo abbonamento è impostato per terminare il {{date}}. Puoi eliminare questo account dopo quella data.",
+    "deleteBlockedEndingSoon": "Il tuo abbonamento è impostato per terminare. Puoi eliminare questo account quando non sarà più attivo.",
+    "deleteCheckAgain": "Controlla di nuovo",
+    "deleteConfirmPassword": "Inserisci la password per eliminare questo account.",
+    "deleteConfirmEmail": "Digita questa email per confermare.",
+    "deleteConfirm": "Elimina account",
+    "deleteWorking": "Eliminazione…"
   },
   "errors": {
     "invalidCredentials": "Email o password non validi",
@@ -347,7 +358,10 @@
     "studioSources": "Scegli fino a 3 conversazioni imparate",
     "studioSourcePair": "Scegli conversazioni imparate in queste lingue",
     "studioWords": "Accorcia l’elenco delle parole",
-    "studioWordLength": "Ogni parola o frase deve restare sotto gli 80 caratteri"
+    "studioWordLength": "Ogni parola o frase deve restare sotto gli 80 caratteri",
+    "currentPasswordWrong": "La password attuale è sbagliata",
+    "typeEmailToConfirm": "Digita la tua email per confermare",
+    "cancelSubscriptionBeforeDelete": "Annulla l’abbonamento prima di eliminare questo account"
   },
   "cards": {
     "title": "Schede",

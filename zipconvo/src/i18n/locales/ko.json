@@ -303,7 +303,18 @@
     "confirmPassword": "새 비밀번호 확인",
     "savePassword": "비밀번호 저장",
     "passwordSaved": "비밀번호를 업데이트했습니다.",
-    "passwordMismatch": "비밀번호가 일치하지 않습니다"
+    "passwordMismatch": "비밀번호가 일치하지 않습니다",
+    "deleteAccount": "계정 삭제",
+    "deleteAccountHint": "Zipdeck 계정을 데이터베이스에서 영구 삭제합니다. 이름, 이메일, 덱, 카드, 세트, 믹스, 대화, 수업, 학습 기록을 삭제합니다. 되돌릴 수 없습니다.",
+    "deleteChecking": "구독을 확인하는 중…",
+    "deleteBlocked": "이 계정에는 아직 활성 구독이 있습니다. 결제 관리로 취소한 다음 돌아오세요. 구독이 더 이상 활성이 아닌 뒤에만 계정을 삭제합니다.",
+    "deleteBlockedEnding": "구독은 {{date}}에 끝나도록 설정되어 있습니다. 그 날짜 이후에 이 계정을 삭제할 수 있습니다.",
+    "deleteBlockedEndingSoon": "구독이 끝나도록 설정되어 있습니다. 더 이상 활성이 아닌 뒤에 이 계정을 삭제할 수 있습니다.",
+    "deleteCheckAgain": "다시 확인",
+    "deleteConfirmPassword": "이 계정을 삭제하려면 비밀번호를 입력하세요.",
+    "deleteConfirmEmail": "확인하려면 이 이메일을 입력하세요.",
+    "deleteConfirm": "계정 삭제",
+    "deleteWorking": "삭제하는 중…"
   },
   "errors": {
     "invalidCredentials": "이메일 또는 비밀번호가 올바르지 않습니다",
@@ -347,7 +358,10 @@
     "studioSourcePair": "이 언어로 완전히 배운 대화를 고르세요",
     "studioWords": "단어 목록을 더 짧게 하세요",
     "studioWordLength": "각 단어나 구는 80자 미만으로 해 주세요",
-    "storeOtherAccount": "이 구독은 다른 계정의 것입니다. 그 계정으로 로그인하세요."
+    "storeOtherAccount": "이 구독은 다른 계정의 것입니다. 그 계정으로 로그인하세요.",
+    "currentPasswordWrong": "현재 비밀번호가 틀립니다",
+    "typeEmailToConfirm": "확인하려면 이메일을 입력하세요",
+    "cancelSubscriptionBeforeDelete": "이 계정을 삭제하기 전에 구독을 취소하세요"
   },
   "cards": {
     "title": "플래시카드",

@@ -303,7 +303,18 @@
     "confirmPassword": "Potwierdź nowe hasło",
     "savePassword": "Zapisz hasło",
     "passwordSaved": "Zaktualizowano hasło.",
-    "passwordMismatch": "Hasła nie są takie same"
+    "passwordMismatch": "Hasła nie są takie same",
+    "deleteAccount": "Usuń konto",
+    "deleteAccountHint": "To trwale usuwa twoje konto Zipdeck z naszej bazy danych. Usuwamy imię i nazwisko, e-mail, talie, karty, zestawy, mixy, rozmowy, klasy i historię nauki. Tego nie da się cofnąć.",
+    "deleteChecking": "Sprawdzanie subskrypcji…",
+    "deleteBlocked": "To konto ma nadal aktywną subskrypcję. Anuluj ją przez Zarządzaj Rozliczeniami, a potem wróć. Usuwamy konto dopiero wtedy, gdy subskrypcja nie jest już aktywna.",
+    "deleteBlockedEnding": "Twoja subskrypcja ma się zakończyć {{date}}. Możesz usunąć to konto po tej dacie.",
+    "deleteBlockedEndingSoon": "Twoja subskrypcja ma się zakończyć. Możesz usunąć to konto, gdy nie będzie już aktywna.",
+    "deleteCheckAgain": "Sprawdź ponownie",
+    "deleteConfirmPassword": "Wpisz hasło, żeby usunąć to konto.",
+    "deleteConfirmEmail": "Wpisz ten e-mail, żeby potwierdzić.",
+    "deleteConfirm": "Usuń konto",
+    "deleteWorking": "Usuwanie…"
   },
   "errors": {
     "invalidCredentials": "Nieprawidłowy e-mail lub hasło",
@@ -347,7 +358,10 @@
     "studioSourcePair": "Wybierz opanowane rozmowy w tych językach",
     "studioWords": "Skróć listę słów",
     "studioWordLength": "Utrzymaj każde słowo lub zwrot poniżej 80 znaków",
-    "storeOtherAccount": "Ta subskrypcja należy do innego konta. Zaloguj się na to konto."
+    "storeOtherAccount": "Ta subskrypcja należy do innego konta. Zaloguj się na to konto.",
+    "currentPasswordWrong": "Obecne hasło jest nieprawidłowe",
+    "typeEmailToConfirm": "Wpisz e-mail, żeby potwierdzić",
+    "cancelSubscriptionBeforeDelete": "Anuluj subskrypcję, zanim usuniesz to konto"
   },
   "cards": {
     "title": "Fiszki",

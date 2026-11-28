@@ -303,7 +303,18 @@
     "confirmPassword": "确认新密码",
     "savePassword": "保存密码",
     "passwordSaved": "密码已更新。",
-    "passwordMismatch": "两次密码不一致"
+    "passwordMismatch": "两次密码不一致",
+    "deleteAccount": "删除账户",
+    "deleteAccountHint": "这将从我们的数据库中永久删除你的 Zipdeck 账户。我们会删除你的姓名、邮箱、卡组、卡片、集合、学习组合、对话、班级和学习记录。此操作无法撤销。",
+    "deleteChecking": "正在检查你的订阅…",
+    "deleteBlocked": "此账户仍有有效订阅。请用管理账单取消它，然后再回来。只有在订阅不再有效之后，我们才会删除账户。",
+    "deleteBlockedEnding": "你的订阅设定于 {{date}} 结束。该日期之后可以删除此账户。",
+    "deleteBlockedEndingSoon": "你的订阅已设定为结束。在它不再有效之后，可以删除此账户。",
+    "deleteCheckAgain": "再次检查",
+    "deleteConfirmPassword": "输入密码以删除此账户。",
+    "deleteConfirmEmail": "输入此邮箱以确认。",
+    "deleteConfirm": "删除账户",
+    "deleteWorking": "正在删除…"
   },
   "errors": {
     "invalidCredentials": "邮箱或密码不正确",
@@ -347,7 +358,10 @@
     "studioSourcePair": "请选择这些语言里完全学会的对话",
     "studioWords": "请缩短词表",
     "studioWordLength": "每个词或短语请少于 80 个字符",
-    "storeOtherAccount": "此订阅属于另一个账号。请用那个账号登录。"
+    "storeOtherAccount": "此订阅属于另一个账号。请用那个账号登录。",
+    "currentPasswordWrong": "当前密码不正确",
+    "typeEmailToConfirm": "输入邮箱以确认",
+    "cancelSubscriptionBeforeDelete": "删除此账户前请先取消订阅"
   },
   "cards": {
     "title": "抽认卡",

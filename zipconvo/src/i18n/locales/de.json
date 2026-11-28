@@ -303,7 +303,18 @@
     "confirmPassword": "Neues Passwort bestätigen",
     "savePassword": "Passwort speichern",
     "passwordSaved": "Passwort aktualisiert.",
-    "passwordMismatch": "Die Passwörter stimmen nicht überein"
+    "passwordMismatch": "Die Passwörter stimmen nicht überein",
+    "deleteAccount": "Konto löschen",
+    "deleteAccountHint": "Das löscht dein Zipdeck-Konto dauerhaft aus unserer Datenbank. Wir entfernen deinen Namen, deine E-Mail, Stapel, Karten, Sammlungen, Mixe, Unterhaltungen, Klassen und den Lernverlauf. Das lässt sich nicht rückgängig machen.",
+    "deleteChecking": "Abo wird geprüft…",
+    "deleteBlocked": "Dieses Konto hat noch ein aktives Abo. Kündige es unter Abrechnung verwalten und komm dann zurück. Wir löschen das Konto erst, wenn das Abo nicht mehr aktiv ist.",
+    "deleteBlockedEnding": "Dein Abo ist so eingestellt, dass es am {{date}} endet. Danach kannst du dieses Konto löschen.",
+    "deleteBlockedEndingSoon": "Dein Abo ist so eingestellt, dass es endet. Du kannst dieses Konto löschen, sobald es nicht mehr aktiv ist.",
+    "deleteCheckAgain": "Erneut prüfen",
+    "deleteConfirmPassword": "Gib dein Passwort ein, um dieses Konto zu löschen.",
+    "deleteConfirmEmail": "Gib diese E-Mail zur Bestätigung ein.",
+    "deleteConfirm": "Konto löschen",
+    "deleteWorking": "Löschen…"
   },
   "errors": {
     "invalidCredentials": "Ungültige E-Mail oder Passwort",
@@ -347,7 +358,10 @@
     "studioSources": "Wählen Sie bis zu 3 gelernte Gespräche",
     "studioSourcePair": "Wählen Sie gelernte Gespräche in diesen Sprachen",
     "studioWords": "Kürzen Sie die Wortliste",
-    "studioWordLength": "Jedes Wort oder jede Wendung darf höchstens 80 Zeichen haben"
+    "studioWordLength": "Jedes Wort oder jede Wendung darf höchstens 80 Zeichen haben",
+    "currentPasswordWrong": "Aktuelles Passwort ist falsch",
+    "typeEmailToConfirm": "Gib deine E-Mail zur Bestätigung ein",
+    "cancelSubscriptionBeforeDelete": "Kündige dein Abo, bevor du dieses Konto löschst"
   },
   "cards": {
     "title": "Karteikarten",

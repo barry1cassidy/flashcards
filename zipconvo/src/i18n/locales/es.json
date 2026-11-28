@@ -303,7 +303,18 @@
     "confirmPassword": "Confirmar nueva contraseña",
     "savePassword": "Guardar contraseña",
     "passwordSaved": "Contraseña actualizada.",
-    "passwordMismatch": "Las contraseñas no coinciden"
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteAccountHint": "Esto elimina de forma permanente tu cuenta de Zipdeck de nuestra base de datos. Quitamos tu nombre, correo, mazos, tarjetas, conjuntos, mezclas, conversaciones, clases e historial de estudio. No se puede deshacer.",
+    "deleteChecking": "Comprobando tu suscripción…",
+    "deleteBlocked": "Esta cuenta todavía tiene una suscripción activa. Cancélala con Gestionar facturación y vuelve. Solo eliminamos la cuenta cuando la suscripción ya no está activa.",
+    "deleteBlockedEnding": "Tu suscripción termina el {{date}}. Podrás eliminar esta cuenta después de esa fecha.",
+    "deleteBlockedEndingSoon": "Tu suscripción está programada para terminar. Podrás eliminar esta cuenta cuando ya no esté activa.",
+    "deleteCheckAgain": "Comprobar de nuevo",
+    "deleteConfirmPassword": "Introduce tu contraseña para eliminar esta cuenta.",
+    "deleteConfirmEmail": "Escribe este correo para confirmar.",
+    "deleteConfirm": "Eliminar cuenta",
+    "deleteWorking": "Eliminando…"
   },
   "errors": {
     "invalidCredentials": "Correo o contraseña incorrectos",
@@ -347,7 +358,10 @@
     "studioSources": "Elige hasta 3 conversaciones aprendidas",
     "studioSourcePair": "Elige conversaciones aprendidas en estos idiomas",
     "studioWords": "Acorta la lista de palabras",
-    "studioWordLength": "Cada palabra o frase debe tener menos de 80 caracteres"
+    "studioWordLength": "Cada palabra o frase debe tener menos de 80 caracteres",
+    "currentPasswordWrong": "La contraseña actual no es correcta",
+    "typeEmailToConfirm": "Escribe tu correo para confirmar",
+    "cancelSubscriptionBeforeDelete": "Cancela tu suscripción antes de eliminar esta cuenta"
   },
   "cards": {
     "title": "Tarjetas",

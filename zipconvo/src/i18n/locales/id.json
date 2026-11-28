@@ -303,7 +303,18 @@
     "confirmPassword": "Konfirmasi kata sandi baru",
     "savePassword": "Simpan kata sandi",
     "passwordSaved": "Kata sandi diperbarui.",
-    "passwordMismatch": "Kata sandi itu tidak cocok"
+    "passwordMismatch": "Kata sandi itu tidak cocok",
+    "deleteAccount": "Hapus akun",
+    "deleteAccountHint": "Ini menghapus permanen akun Zipdeckmu dari basis data kami. Kami menghapus nama, email, dek, kartu, set, campuran, percakapan, kelas, dan riwayat belajarmu. Ini tidak bisa dibatalkan.",
+    "deleteChecking": "Memeriksa langgananmu…",
+    "deleteBlocked": "Akun ini masih punya langganan aktif. Batalkan dengan Kelola penagihan, lalu kembali. Kami menghapus akun hanya setelah langganan tidak lagi aktif.",
+    "deleteBlockedEnding": "Langgananmu diatur berakhir pada {{date}}. Kamu bisa menghapus akun ini setelah tanggal itu.",
+    "deleteBlockedEndingSoon": "Langgananmu diatur untuk berakhir. Kamu bisa menghapus akun ini setelah tidak lagi aktif.",
+    "deleteCheckAgain": "Periksa lagi",
+    "deleteConfirmPassword": "Masukkan kata sandimu untuk menghapus akun ini.",
+    "deleteConfirmEmail": "Ketik email ini untuk mengonfirmasi.",
+    "deleteConfirm": "Hapus akun",
+    "deleteWorking": "Menghapus…"
   },
   "errors": {
     "invalidCredentials": "Email atau kata sandi tidak valid",
@@ -347,7 +358,10 @@
     "studioSourcePair": "Pilih percakapan yang sudah dikuasai dalam bahasa ini",
     "studioWords": "Buat daftar kata lebih pendek",
     "studioWordLength": "Jaga setiap kata atau frasa di bawah 80 karakter",
-    "storeOtherAccount": "Langganan ini milik akun lain. Masuk dengan akun itu."
+    "storeOtherAccount": "Langganan ini milik akun lain. Masuk dengan akun itu.",
+    "currentPasswordWrong": "Kata sandi saat ini salah",
+    "typeEmailToConfirm": "Ketik emailmu untuk mengonfirmasi",
+    "cancelSubscriptionBeforeDelete": "Batalkan langgananmu sebelum menghapus akun ini"
   },
   "cards": {
     "title": "Kartu",

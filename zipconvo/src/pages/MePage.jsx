@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
 import { StartPro } from '../ProStrip'
+import DeleteAccountSection from './DeleteAccountSection'
 
 export default function MePage() {
   const { t } = useTranslation()
@@ -249,6 +250,8 @@ export default function MePage() {
           </form>
         </AccountSection>
       ) : null}
+
+      <DeleteAccountSection />
 
       <div className="practice-bar">
         <Link className="settings-link" to="/me/settings">
