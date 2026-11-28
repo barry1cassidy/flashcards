@@ -235,7 +235,13 @@
     "emptyTitle": "Nghe cả hai phía.",
     "sampleKicker": "Thử ngay",
     "sampleBody": "Một đơn cà phê, phát liền một mạch.",
-    "startSample": "Nghe hội thoại này"
+    "startSample": "Nghe hội thoại này",
+    "select": "Thêm {{title}}",
+    "playCount_one": "Phát {{count}} hội thoại",
+    "playCount_other": "Phát {{count}} hội thoại",
+    "selected_one": "{{count}} hội thoại",
+    "selected_other": "{{count}} hội thoại",
+    "heading": "Cảnh"
   },
   "me": {
     "fallback": "Tôi",

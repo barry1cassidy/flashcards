@@ -235,7 +235,13 @@
     "emptyTitle": "Hör beide Seiten.",
     "sampleKicker": "Probier eins",
     "sampleBody": "Eine Kaffeebestellung, von Anfang bis Ende.",
-    "startSample": "Dieses Gespräch anhören"
+    "startSample": "Dieses Gespräch anhören",
+    "select": "{{title}} aufnehmen",
+    "playCount_one": "{{count}} Gespräch abspielen",
+    "playCount_other": "{{count}} Gespräche abspielen",
+    "selected_one": "{{count}} Gespräch",
+    "selected_other": "{{count}} Gespräche",
+    "heading": "Szene"
   },
   "me": {
     "fallback": "Ich",

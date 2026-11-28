@@ -235,7 +235,13 @@
     "emptyTitle": "Écoutez les deux côtés.",
     "sampleKicker": "Essayez-en une",
     "sampleBody": "Une commande de café, du début à la fin.",
-    "startSample": "Écouter cette conversation"
+    "startSample": "Écouter cette conversation",
+    "select": "Inclure {{title}}",
+    "playCount_one": "Lire {{count}} conversation",
+    "playCount_other": "Lire {{count}} conversations",
+    "selected_one": "{{count}} conversation",
+    "selected_other": "{{count}} conversations",
+    "heading": "Scène"
   },
   "me": {
     "fallback": "Moi",

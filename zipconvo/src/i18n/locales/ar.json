@@ -235,7 +235,13 @@
     "emptyTitle": "اسمع الطرفين.",
     "sampleKicker": "جرّب واحدة الآن",
     "sampleBody": "طلب قهوة، يُشغَّل دفعة واحدة.",
-    "startSample": "استمع إلى هذا الحوار"
+    "startSample": "استمع إلى هذا الحوار",
+    "select": "تضمين {{title}}",
+    "playCount_one": "تشغيل {{count}} محادثة",
+    "playCount_other": "تشغيل {{count}} محادثات",
+    "selected_one": "{{count}} محادثة",
+    "selected_other": "{{count}} محادثات",
+    "heading": "مشهد"
   },
   "me": {
     "fallback": "أنا",

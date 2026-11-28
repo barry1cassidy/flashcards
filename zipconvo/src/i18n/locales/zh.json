@@ -235,7 +235,13 @@
     "emptyTitle": "听两边。",
     "sampleKicker": "现在就试",
     "sampleBody": "一段咖啡点单，一次听完。",
-    "startSample": "收听这段对话"
+    "startSample": "收听这段对话",
+    "select": "加入{{title}}",
+    "playCount_one": "播放 {{count}} 段对话",
+    "playCount_other": "播放 {{count}} 段对话",
+    "selected_one": "{{count}} 段对话",
+    "selected_other": "{{count}} 段对话",
+    "heading": "场景"
   },
   "me": {
     "fallback": "我",

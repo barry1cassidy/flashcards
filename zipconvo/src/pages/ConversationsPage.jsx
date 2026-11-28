@@ -10,6 +10,7 @@ import ConversationCover from '../ConversationCover'
 import { customCover } from '../covers'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
+import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
 import { SAMPLE_LANGUAGES, gradeClass, gradeLabel, placeLabel, sceneImage } from '../studio'
 
 export default function ConversationsPage() {
@@ -38,8 +39,9 @@ export default function ConversationsPage() {
         }
         const list = rows || []
         setPairs(list)
-        if (list[0]) {
-          setPairKey(keyOf(list[0]))
+        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        if (picked) {
+          setPairKey(pairKeyOf(picked))
         } else {
           setLoading(false)
         }
@@ -54,10 +56,10 @@ export default function ConversationsPage() {
     return () => {
       cancelled = true
     }
-  }, [pro])
+  }, [pro, user?.id])
 
   useEffect(() => {
-    const pair = pairs.find((item) => keyOf(item) === pairKey)
+    const pair = pairs.find((item) => pairKeyOf(item) === pairKey)
     if (!pair) {
       return undefined
     }
@@ -91,7 +93,15 @@ export default function ConversationsPage() {
   const learned = items.filter((item) => item.status === 'LEARNED')
   const showGroups = practicing.length > 0 && learned.length > 0
   const visible = showGroups ? (group === 'learned' ? learned : practicing) : items
-  const selected = pairs.find((item) => keyOf(item) === pairKey)
+  const selected = pairs.find((item) => pairKeyOf(item) === pairKey)
+
+  function choosePair(next) {
+    setPairKey(next)
+    const pair = pairs.find((item) => pairKeyOf(item) === next)
+    if (pair) {
+      saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage)
+    }
+  }
 
   if (!loading && !error && items.length === 0 && pairs.length === 0) {
     return <StartHome pro={pro} language={i18n.language} />
@@ -120,10 +130,10 @@ export default function ConversationsPage() {
           label={t('conversations.languagePair')}
           value={pairKey}
           options={pairs.map((pair) => ({
-            value: keyOf(pair),
+            value: pairKeyOf(pair),
             label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
           }))}
-          onChange={setPairKey}
+          onChange={choosePair}
         />
       ) : null}
 
@@ -327,6 +337,3 @@ function sampleTargetFor(language) {
   return SAMPLE_LANGUAGES.find((item) => item.toLowerCase().startsWith(code)) || 'es-ES'
 }
 
-function keyOf(pair) {
-  return `${pair.nativeLanguage}::${pair.targetLanguage}`
-}

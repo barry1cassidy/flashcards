@@ -235,7 +235,13 @@
     "emptyTitle": "両方を聞く。",
     "sampleKicker": "今すぐ試す",
     "sampleBody": "コーヒーの注文を、通しで再生します。",
-    "startSample": "この会話を聞く"
+    "startSample": "この会話を聞く",
+    "select": "{{title}}を含める",
+    "playCount_one": "{{count}}件の会話を再生",
+    "playCount_other": "{{count}}件の会話を再生",
+    "selected_one": "{{count}}件の会話",
+    "selected_other": "{{count}}件の会話",
+    "heading": "シーン"
   },
   "me": {
     "fallback": "自分",

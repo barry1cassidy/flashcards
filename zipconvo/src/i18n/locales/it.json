@@ -235,7 +235,13 @@
     "emptyTitle": "Ascolta entrambi i lati.",
     "sampleKicker": "Prova una ora",
     "sampleBody": "Un ordine di caffè, dall’inizio alla fine.",
-    "startSample": "Ascolta questa conversazione"
+    "startSample": "Ascolta questa conversazione",
+    "select": "Includi {{title}}",
+    "playCount_one": "Riproduci {{count}} conversazione",
+    "playCount_other": "Riproduci {{count}} conversazioni",
+    "selected_one": "{{count}} conversazione",
+    "selected_other": "{{count}} conversazioni",
+    "heading": "Scena"
   },
   "me": {
     "fallback": "Io",

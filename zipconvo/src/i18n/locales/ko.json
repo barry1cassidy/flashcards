@@ -235,7 +235,13 @@
     "emptyTitle": "양쪽을 듣기.",
     "sampleKicker": "지금 해 보기",
     "sampleBody": "커피 주문을 끝까지 재생합니다.",
-    "startSample": "이 대화 듣기"
+    "startSample": "이 대화 듣기",
+    "select": "{{title}} 포함",
+    "playCount_one": "대화 {{count}}개 재생",
+    "playCount_other": "대화 {{count}}개 재생",
+    "selected_one": "대화 {{count}}개",
+    "selected_other": "대화 {{count}}개",
+    "heading": "장면"
   },
   "me": {
     "fallback": "나",

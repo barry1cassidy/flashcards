@@ -235,7 +235,13 @@
     "emptyTitle": "Hoor beide kanten.",
     "sampleKicker": "Probeer er nu een",
     "sampleBody": "Een koffiebestelling, in één keer.",
-    "startSample": "Luister naar dit gesprek"
+    "startSample": "Luister naar dit gesprek",
+    "select": "{{title}} meenemen",
+    "playCount_one": "{{count}} gesprek afspelen",
+    "playCount_other": "{{count}} gesprekken afspelen",
+    "selected_one": "{{count}} gesprek",
+    "selected_other": "{{count}} gesprekken",
+    "heading": "Scène"
   },
   "me": {
     "fallback": "Ik",

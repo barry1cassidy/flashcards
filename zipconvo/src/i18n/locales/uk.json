@@ -235,7 +235,13 @@
     "emptyTitle": "Послухайте обидві сторони.",
     "sampleKicker": "Спробуйте зараз",
     "sampleBody": "Замовлення кави, без зупинок.",
-    "startSample": "Слухати цю розмову"
+    "startSample": "Слухати цю розмову",
+    "select": "Включити {{title}}",
+    "playCount_one": "Відтворити {{count}} розмову",
+    "playCount_other": "Відтворити {{count}} розмови",
+    "selected_one": "{{count}} розмова",
+    "selected_other": "{{count}} розмови",
+    "heading": "Сцена"
   },
   "me": {
     "fallback": "Я",

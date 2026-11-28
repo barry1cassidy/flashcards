@@ -235,7 +235,13 @@
     "emptyTitle": "Послушайте обе стороны.",
     "sampleKicker": "Попробуйте сейчас",
     "sampleBody": "Заказ кофе, без остановок.",
-    "startSample": "Слушать этот разговор"
+    "startSample": "Слушать этот разговор",
+    "select": "Включить {{title}}",
+    "playCount_one": "Воспроизвести {{count}} разговор",
+    "playCount_other": "Воспроизвести {{count}} разговора",
+    "selected_one": "{{count}} разговор",
+    "selected_other": "{{count}} разговора",
+    "heading": "Сцена"
   },
   "me": {
     "fallback": "Я",

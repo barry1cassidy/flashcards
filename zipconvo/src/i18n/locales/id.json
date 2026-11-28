@@ -235,7 +235,13 @@
     "emptyTitle": "Dengar kedua sisi.",
     "sampleKicker": "Coba sekarang",
     "sampleBody": "Pesanan kopi, diputar lurus sampai selesai.",
-    "startSample": "Dengarkan percakapan ini"
+    "startSample": "Dengarkan percakapan ini",
+    "select": "Sertakan {{title}}",
+    "playCount_one": "Putar {{count}} percakapan",
+    "playCount_other": "Putar {{count}} percakapan",
+    "selected_one": "{{count}} percakapan",
+    "selected_other": "{{count}} percakapan",
+    "heading": "Adegan"
   },
   "me": {
     "fallback": "Saya",

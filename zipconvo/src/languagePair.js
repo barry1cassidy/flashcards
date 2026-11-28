@@ -1,0 +1,91 @@
+import { Capacitor } from '@capacitor/core'
+import { Preferences } from '@capacitor/preferences'
+
+const STORAGE_KEY = 'zipconvo.languagePair'
+
+export function pairKeyOf(pair) {
+  return `${pair.nativeLanguage}::${pair.targetLanguage}`
+}
+
+function readRaw() {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function writeRaw(value) {
+  try {
+    localStorage.setItem(STORAGE_KEY, value)
+  } catch {
+    // localStorage can be unavailable in some WebViews
+  }
+}
+
+function parsePair(raw, userId) {
+  if (!userId || !raw) {
+    return null
+  }
+  try {
+    const saved = JSON.parse(raw)
+    if (saved?.userId !== userId || !saved.nativeLanguage || !saved.targetLanguage) {
+      return null
+    }
+    return saved
+  } catch {
+    return null
+  }
+}
+
+export function readLanguagePair(userId) {
+  return parsePair(readRaw(), userId)
+}
+
+export function saveLanguagePair(userId, nativeLanguage, targetLanguage) {
+  if (!userId || !nativeLanguage || !targetLanguage || nativeLanguage === targetLanguage) {
+    return
+  }
+  const value = JSON.stringify({ userId, nativeLanguage, targetLanguage })
+  writeRaw(value)
+  if (Capacitor.isNativePlatform()) {
+    Preferences.set({ key: STORAGE_KEY, value }).catch(() => {})
+  }
+}
+
+// iOS can drop WebView localStorage. Preferences uses UserDefaults there and
+// SharedPreferences on Android, so a relaunch still finds the last pair.
+export function restoreLanguagePair() {
+  if (!Capacitor.isNativePlatform()) {
+    return Promise.resolve()
+  }
+  const restore = Preferences.get({ key: STORAGE_KEY })
+    .then(({ value }) => {
+      if (value) {
+        writeRaw(value)
+        return
+      }
+      const existing = readRaw()
+      if (existing) {
+        return Preferences.set({ key: STORAGE_KEY, value: existing })
+      }
+      return undefined
+    })
+    .catch(() => {})
+  const timeout = new Promise((resolve) => {
+    window.setTimeout(resolve, 1500)
+  })
+  return Promise.race([restore, timeout])
+}
+
+export function pickLanguagePair(pairs, saved) {
+  if (!pairs?.length) {
+    return null
+  }
+  const match = saved
+    ? pairs.find(
+        (pair) => pair.nativeLanguage === saved.nativeLanguage && pair.targetLanguage === saved.targetLanguage,
+      )
+    : null
+  return match || pairs[0]
+}

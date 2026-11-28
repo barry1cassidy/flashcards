@@ -235,7 +235,13 @@
     "emptyTitle": "İki tarafı da dinle.",
     "sampleKicker": "Şimdi bir tane dene",
     "sampleBody": "Bir kahve siparişi, baştan sona çalar.",
-    "startSample": "Bu konuşmayı dinle"
+    "startSample": "Bu konuşmayı dinle",
+    "select": "{{title}} ekle",
+    "playCount_one": "{{count}} konuşmayı oynat",
+    "playCount_other": "{{count}} konuşma oynat",
+    "selected_one": "{{count}} konuşma",
+    "selected_other": "{{count}} konuşma",
+    "heading": "Sahne"
   },
   "me": {
     "fallback": "Ben",

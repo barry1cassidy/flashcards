@@ -242,9 +242,11 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     }
     const keepGoing = () => !stopped && !sleepDue()
     if (multi && card.deckId !== lastDeck) {
-      await say(card.deckName, card.frontLanguage, 'announce', card.deckName, '')
-      if (!keepGoing()) {
-        return false
+      if (card.deckName) {
+        await say(card.deckName, card.frontLanguage, 'announce', card.deckName, '')
+        if (!keepGoing()) {
+          return false
+        }
       }
       lastDeck = card.deckId
     }

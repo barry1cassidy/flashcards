@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth'
+import ChoiceMenu from '../ChoiceMenu'
 import { translateError } from '../i18n/errors'
+import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, formatSleepLeft, listenPrefsFromUser, listenPrefsToApi } from '../listenPrefs'
 import AudioTrack from '../AudioTrack'
@@ -16,34 +18,79 @@ import { MoreScenes, StartPro } from '../ProStrip'
 
 export default function ListenPage() {
   const { id, slug } = useParams()
+  const [searchParams] = useSearchParams()
+  const group = searchParams.get('ids')
   if (slug) {
     return <ListenPlayer sampleSlug={slug} />
   }
   if (id) {
     return <ListenPlayer id={id} />
   }
+  if (group) {
+    return <ListenPlayer group={group} />
+  }
   return <ListenList />
 }
 
 function ListenList() {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
   const { user } = useAuth()
   const pro = isProLicensed(user)
+  const [pairs, setPairs] = useState([])
+  const [pairKey, setPairKey] = useState('')
   const [items, setItems] = useState([])
+  const [selected, setSelected] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (!pro) {
+      setPairs([])
       setItems([])
       setLoading(false)
       return undefined
     }
     let cancelled = false
-    api('/api/language-studio/conversations')
+    api('/api/language-studio/pairs')
+      .then((rows) => {
+        if (cancelled) {
+          return
+        }
+        const list = rows || []
+        setPairs(list)
+        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        if (picked) {
+          setPairKey(pairKeyOf(picked))
+        } else {
+          setLoading(false)
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err.message === 'Pro license required' ? '' : err.message)
+          setPairs([])
+          setLoading(false)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [pro, user?.id])
+
+  useEffect(() => {
+    const pair = pairs.find((item) => pairKeyOf(item) === pairKey)
+    if (!pair) {
+      return undefined
+    }
+    let cancelled = false
+    setLoading(true)
+    const query = `nativeLanguage=${encodeURIComponent(pair.nativeLanguage)}&targetLanguage=${encodeURIComponent(pair.targetLanguage)}`
+    api(`/api/language-studio/conversations?${query}`)
       .then((rows) => {
         if (!cancelled) {
           setItems(rows || [])
+          setError('')
         }
       })
       .catch((err) => {
@@ -60,9 +107,32 @@ function ListenList() {
     return () => {
       cancelled = true
     }
-  }, [pro])
+  }, [pairKey, pairs])
 
-  if (!loading && items.length === 0 && !error) {
+  function choosePair(next) {
+    setPairKey(next)
+    setSelected([])
+    const pair = pairs.find((item) => pairKeyOf(item) === next)
+    if (pair) {
+      saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage)
+    }
+  }
+
+  function toggleSelected(id) {
+    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
+  }
+
+  function playSelected() {
+    const ids = items.filter((item) => selected.includes(item.id)).map((item) => item.id)
+    if (ids.length < 2) {
+      return
+    }
+    navigate(`/listen?ids=${ids.map((item) => encodeURIComponent(item)).join(',')}`)
+  }
+
+  const picked = items.filter((item) => selected.includes(item.id))
+
+  if (!loading && !error && pairs.length === 0) {
     const target = sampleTargetFor(i18n.language)
     const query = `native=en-US&target=${encodeURIComponent(target)}`
     return (
@@ -94,22 +164,67 @@ function ListenList() {
         <h1 className="start-title">{t('listen.title')}</h1>
         <p>{t('listen.lede')}</p>
       </div>
+      {pairs.length > 1 ? (
+        <ChoiceMenu
+          id="listen-pair"
+          className="field"
+          label={t('conversations.languagePair')}
+          value={pairKey}
+          options={pairs.map((pair) => ({
+            value: pairKeyOf(pair),
+            label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
+          }))}
+          onChange={choosePair}
+        />
+      ) : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
+      {!loading && !error && items.length === 0 ? (
+        <p className="empty">
+          {t('listen.empty')} <Link to="/scenes">{t('listen.chooseScene')}</Link>
+        </p>
+      ) : null}
       <div className="conversation-list">
-        {items.map((item) => (
-          <Link key={item.id} className="conversation-card" to={`/listen/${item.id}`}>
-            <div className="card-title">
-              <h2>{item.title}</h2>
-              <span className="pill">{item.level}</span>
+        {items.map((item) => {
+          const on = selected.includes(item.id)
+          return (
+            <div key={item.id} className={`conversation-card listen-row${on ? ' is-on' : ''}`}>
+              <button
+                className="listen-check"
+                type="button"
+                aria-pressed={on}
+                aria-label={t('listen.select', { title: item.title })}
+                onClick={() => toggleSelected(item.id)}
+              >
+                <span className="listen-check-mark" aria-hidden="true">
+                  {on ? (
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 12.5l4.2 4.2L19 7.5" />
+                    </svg>
+                  ) : null}
+                </span>
+              </button>
+              <Link className="listen-row-main" to={`/listen/${item.id}`}>
+                <div className="card-title">
+                  <h2>{item.title}</h2>
+                  <span className="pill">{item.level}</span>
+                </div>
+                <p className="card-meta">
+                  {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
+                </p>
+                <span className="card-action">{t('listen.action')}</span>
+              </Link>
             </div>
-            <p className="card-meta">
-              {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
-            </p>
-            <span className="card-action">{t('listen.action')}</span>
-          </Link>
-        ))}
+          )
+        })}
       </div>
+      {picked.length > 1 ? (
+        <div className="listen-group-bar">
+          <button className="btn email" type="button" onClick={playSelected}>
+            {t('listen.playCount', { count: picked.length })}
+          </button>
+        </div>
+      ) : null}
     </main>
   )
 }
@@ -122,12 +237,12 @@ function sampleTargetFor(language) {
   return SAMPLE_LANGUAGES.find((item) => item.toLowerCase().startsWith(code)) || 'es-ES'
 }
 
-function ListenPlayer({ id, sampleSlug }) {
+function ListenPlayer({ id, sampleSlug, group }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { t } = useTranslation()
   const { user, patchMe } = useAuth()
-  const [conversation, setConversation] = useState(null)
+  const [conversations, setConversations] = useState([])
   const [error, setError] = useState('')
   const [playback, setPlayback] = useState(null)
   const [optionsOpen, setOptionsOpen] = useState(false)
@@ -140,15 +255,25 @@ function ListenPlayer({ id, sampleSlug }) {
     let cancelled = false
     const nativeLanguage = searchParams.get('native') || 'en-US'
     const targetLanguage = searchParams.get('target') || 'es-ES'
+    const ids = group ? groupIds(group) : null
+    if (!sampleSlug && !id && !ids) {
+      setError('Choose conversations to listen to')
+      setConversations([])
+      return () => {
+        cancelled = true
+      }
+    }
     const request = sampleSlug
       ? api(
           `/api/zipconvo/samples/${encodeURIComponent(sampleSlug)}?nativeLanguage=${encodeURIComponent(nativeLanguage)}&targetLanguage=${encodeURIComponent(targetLanguage)}`,
-        ).then((found) => ({ ...found, id: found.slug }))
-      : api(`/api/language-studio/conversations/${id}`)
+        ).then((found) => [{ ...found, id: found.slug }])
+      : ids
+        ? Promise.all(ids.map((itemId) => api(`/api/language-studio/conversations/${itemId}`)))
+        : api(`/api/language-studio/conversations/${id}`).then((found) => [found])
     request
       .then((found) => {
         if (!cancelled) {
-          setConversation(found)
+          setConversations(found || [])
         }
       })
       .catch((err) => {
@@ -161,7 +286,7 @@ function ListenPlayer({ id, sampleSlug }) {
       sessionRef.current?.stop()
       sessionRef.current = null
     }
-  }, [id, sampleSlug, searchParams])
+  }, [id, sampleSlug, group, searchParams])
 
   useEffect(() => {
     const next = listenPrefsFromUser(user)
@@ -195,7 +320,7 @@ function ListenPlayer({ id, sampleSlug }) {
   const active = Boolean(playback) && phase !== 'done' && phase !== 'slept' && phase !== 'error'
   const finished = phase === 'done' || phase === 'slept'
   const paused = phase === 'paused' || phase === 'blocked'
-  const speaking = Boolean(playback) && !playback.voiceUnsupported && (phase === 'question' || phase === 'answer')
+  const speaking = Boolean(playback) && !playback.voiceUnsupported && (phase === 'announce' || phase === 'question' || phase === 'answer')
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -214,19 +339,22 @@ function ListenPlayer({ id, sampleSlug }) {
       ? t('listen.paused')
       : phase === 'gap'
         ? t('listen.gap')
-        : phase === 'answer'
-          ? t(firstIsLine ? 'settings.meaning' : 'settings.line')
-          : t(firstIsLine ? 'settings.line' : 'settings.meaning')
+        : phase === 'announce'
+          ? t('listen.heading')
+          : phase === 'answer'
+            ? t(firstIsLine ? 'settings.meaning' : 'settings.line')
+            : t(firstIsLine ? 'settings.line' : 'settings.meaning')
+  const conversation = conversations.find((item) => item.id === playback?.card?.deckId) || conversations[0] || null
 
   function play() {
-    if (!conversation || active) {
+    if (conversations.length === 0 || active) {
       return
     }
     if (!canListenSpeak()) {
       setError(t('listen.cannotSpeak'))
       return
     }
-    const cards = conversationCards(conversation)
+    const cards = conversations.flatMap(conversationCards)
     if (cards.length === 0) {
       return
     }
@@ -238,7 +366,7 @@ function ListenPlayer({ id, sampleSlug }) {
         waitMs: chosen.pauseSeconds * 1000,
         side: chosen.side,
         loop: chosen.loop,
-        announce: false,
+        announce: new Set(cards.map((card) => card.deckId)).size > 1,
         sleepMs: chosen.sleepMinutes * 60 * 1000,
         rate: chosen.rate,
         questionTwice: chosen.questionTwice,
@@ -266,13 +394,17 @@ function ListenPlayer({ id, sampleSlug }) {
       <button className="back" type="button" onClick={() => { stop(); navigate('/listen') }}>
         {t('back')}
       </button>
-      {!conversation && !error ? <p className="empty">{t('loading')}</p> : null}
+      {conversations.length === 0 && !error ? <p className="empty">{t('loading')}</p> : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {phase === 'error' && playback?.error ? <p className="error">{translateError(playback.error)}</p> : null}
       {conversation ? (
         <>
           <div className="screen-copy">
-            <h1>{conversation.title}</h1>
+            <h1>
+              {conversations.length > 1 && !playback?.card
+                ? t('listen.selected', { count: conversations.length })
+                : conversation.title}
+            </h1>
             <p>
               {playback?.total
                 ? t('listen.progress', { current: Math.min(playback.total, playback.index + 1), total: playback.total })
@@ -381,6 +513,17 @@ function TransportIcon({ name }) {
       ) : null}
     </svg>
   )
+}
+
+function groupIds(group) {
+  const ids = []
+  for (const part of String(group || '').split(',')) {
+    const item = part.trim()
+    if (/^[0-9a-fA-F-]{36}$/.test(item) && !ids.includes(item)) {
+      ids.push(item)
+    }
+  }
+  return ids.length ? ids : null
 }
 
 function conversationCards(conversation) {

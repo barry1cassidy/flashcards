@@ -235,7 +235,13 @@
     "emptyTitle": "Ouça os dois lados.",
     "sampleKicker": "Experimente uma",
     "sampleBody": "Um pedido de café, do começo ao fim.",
-    "startSample": "Ouvir esta conversa"
+    "startSample": "Ouvir esta conversa",
+    "select": "Incluir {{title}}",
+    "playCount_one": "Ouvir {{count}} conversa",
+    "playCount_other": "Ouvir {{count}} conversas",
+    "selected_one": "{{count}} conversa",
+    "selected_other": "{{count}} conversas",
+    "heading": "Cena"
   },
   "me": {
     "fallback": "Eu",

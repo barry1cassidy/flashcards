@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { api } from '../api'
+import { api, getCachedUser } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
 import { translateError } from '../i18n/errors'
 import { LANGUAGES, languageName } from '../languages'
 import { isProLicensed } from '../pro'
+import { pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
 import { LEVELS, SAMPLE_LANGUAGES, SCENES, generateConversation, samplePairOk } from '../studio'
 import ProStrip, { MoreScenes } from '../ProStrip'
 
@@ -23,8 +24,9 @@ export default function ScenesPage() {
   const [sampleTarget, setSampleTarget] = useState('es-ES')
   const [samples, setSamples] = useState([])
   const [pairs, setPairs] = useState([])
-  const [nativeLanguage, setNativeLanguage] = useState('en-US')
-  const [targetLanguage, setTargetLanguage] = useState('es-ES')
+  const remembered = readLanguagePair(user?.id || getCachedUser()?.id)
+  const [nativeLanguage, setNativeLanguage] = useState(remembered?.nativeLanguage || 'en-US')
+  const [targetLanguage, setTargetLanguage] = useState(remembered?.targetLanguage || 'es-ES')
   const [level, setLevel] = useState('A2')
   const [customPrompt, setCustomPrompt] = useState('')
   const [error, setError] = useState('')
@@ -76,17 +78,18 @@ export default function ScenesPage() {
         }
         const list = rows || []
         setPairs(list)
-        if (list[0]) {
-          setNativeLanguage(list[0].nativeLanguage)
-          setTargetLanguage(list[0].targetLanguage)
-          setLevel(list[0].level || 'A2')
+        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        if (picked) {
+          setNativeLanguage(picked.nativeLanguage)
+          setTargetLanguage(picked.targetLanguage)
+          setLevel(picked.level || 'A2')
         }
       })
       .catch(() => {})
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [pro, user?.id])
 
   function openCreate(item) {
     if (!pro) {
@@ -330,7 +333,10 @@ export default function ScenesPage() {
             label={t('scenes.iSpeak')}
             value={nativeLanguage}
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
-            onChange={setNativeLanguage}
+            onChange={(code) => {
+              setNativeLanguage(code)
+              saveLanguagePair(user?.id, code, targetLanguage)
+            }}
             disabled={busy}
           />
           <ChoiceMenu
@@ -338,7 +344,10 @@ export default function ScenesPage() {
             label={t('scenes.learning')}
             value={targetLanguage}
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
-            onChange={setTargetLanguage}
+            onChange={(code) => {
+              setTargetLanguage(code)
+              saveLanguagePair(user?.id, nativeLanguage, code)
+            }}
             disabled={busy}
           />
         </div>
@@ -374,13 +383,20 @@ export default function ScenesPage() {
           </button>
         ) : null}
         <button
-          className={`scene-advanced-toggle${advanced ? ' is-on' : ''}`}
+          className={`scene-advanced-toggle${advanced ? ' is-open' : ''}`}
           type="button"
           aria-expanded={advanced}
           onClick={() => setAdvanced((open) => !open)}
         >
-          <strong>{t('scenes.advanced')}</strong>
-          <small>{advancedSummary(t, length, sourceIds, terms, learnedCount > 0 && useLearned)}</small>
+          <span className="scene-advanced-copy">
+            <strong>{t('scenes.advanced')}</strong>
+            <small>{advancedSummary(t, length, sourceIds, terms, learnedCount > 0 && useLearned)}</small>
+          </span>
+          <span className="scene-advanced-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
         </button>
         {advanced ? (
           <div className="scene-advanced">

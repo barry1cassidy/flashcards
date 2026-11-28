@@ -235,7 +235,13 @@
     "emptyTitle": "ฟังทั้งสองฝ่าย",
     "sampleKicker": "ลองเลย",
     "sampleBody": "การสั่งกาแฟ เล่นรวดเดียวจนจบ",
-    "startSample": "ฟังบทสนทนานี้"
+    "startSample": "ฟังบทสนทนานี้",
+    "select": "รวม {{title}}",
+    "playCount_one": "เล่น {{count}} บทสนทนา",
+    "playCount_other": "เล่น {{count}} บทสนทนา",
+    "selected_one": "{{count}} บทสนทนา",
+    "selected_other": "{{count}} บทสนทนา",
+    "heading": "ฉาก"
   },
   "me": {
     "fallback": "ฉัน",

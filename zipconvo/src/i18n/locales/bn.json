@@ -235,7 +235,13 @@
     "emptyTitle": "দুই পক্ষ শুনুন।",
     "sampleKicker": "এখনই একটি চেষ্টা করুন",
     "sampleBody": "একটি কফির অর্ডার, একটানা চলে।",
-    "startSample": "এই কথোপকথন শুনুন"
+    "startSample": "এই কথোপকথন শুনুন",
+    "select": "{{title}} যোগ করুন",
+    "playCount_one": "{{count}}টি কথোপকথন চালান",
+    "playCount_other": "{{count}}টি কথোপকথন চালান",
+    "selected_one": "{{count}}টি কথোপকথন",
+    "selected_other": "{{count}}টি কথোপকথন",
+    "heading": "দৃশ্য"
   },
   "me": {
     "fallback": "আমি",

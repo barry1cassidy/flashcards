@@ -235,7 +235,13 @@
     "emptyTitle": "दोनों पक्ष सुनें।",
     "sampleKicker": "अभी एक आज़माएँ",
     "sampleBody": "कॉफ़ी का ऑर्डर, एक बार में चलाया जाता है।",
-    "startSample": "यह बातचीत सुनें"
+    "startSample": "यह बातचीत सुनें",
+    "select": "{{title}} शामिल करें",
+    "playCount_one": "{{count}} बातचीत चलाएँ",
+    "playCount_other": "{{count}} बातचीत चलाएँ",
+    "selected_one": "{{count}} बातचीत",
+    "selected_other": "{{count}} बातचीत",
+    "heading": "दृश्य"
   },
   "me": {
     "fallback": "मैं",

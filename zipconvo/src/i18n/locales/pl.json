@@ -235,7 +235,13 @@
     "emptyTitle": "Posłuchaj obu stron.",
     "sampleKicker": "Wypróbuj teraz",
     "sampleBody": "Zamówienie kawy, puszczone ciągiem.",
-    "startSample": "Posłuchaj tej rozmowy"
+    "startSample": "Posłuchaj tej rozmowy",
+    "select": "Dołącz {{title}}",
+    "playCount_one": "Odtwórz {{count}} rozmowę",
+    "playCount_other": "Odtwórz {{count}} rozmowy",
+    "selected_one": "{{count}} rozmowa",
+    "selected_other": "{{count}} rozmowy",
+    "heading": "Scena"
   },
   "me": {
     "fallback": "Ja",
