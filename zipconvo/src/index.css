@@ -2011,6 +2011,10 @@ html[data-theme='dark'] .btn.danger {
 
 .segment.is-wide button {
   flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  line-height: 1.2;
+  white-space: normal;
 }
 
 .segment button.is-on {

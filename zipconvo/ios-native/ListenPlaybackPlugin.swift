@@ -18,6 +18,7 @@ public class ListenPlaybackPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "expectOwnAudio", returnType: CAPPluginReturnPromise),
     ]
 
     private let session = AVAudioSession.sharedInstance()
@@ -64,6 +65,10 @@ public class ListenPlaybackPlugin: CAPPlugin, CAPBridgedPlugin {
             self.refresh(call, paused: paused)
             call.resolve()
         }
+    }
+
+    @objc func expectOwnAudio(_ call: CAPPluginCall) {
+        call.resolve()
     }
 
     @objc func stop(_ call: CAPPluginCall) {

@@ -5,6 +5,8 @@ import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
 import { LOCALES, normalizeLocale } from '../i18n'
 import { translateError } from '../i18n/errors'
+import { readLanguagePair } from '../languagePair'
+import { languageName } from '../languages'
 import {
   LISTEN_SLEEP_CHOICES,
   clampListenPause,
@@ -22,6 +24,9 @@ export default function SettingsPage() {
   const theme = user?.theme === 'LIGHT' ? 'LIGHT' : 'DARK'
   const locale = normalizeLocale(user?.locale)
   const prefs = listenPrefsFromUser(user)
+  const savedPair = readLanguagePair(user?.id)
+  const nativeName = languageName(savedPair?.nativeLanguage || 'en-US')
+  const targetName = languageName(savedPair?.targetLanguage || 'es-ES')
 
   async function save(body) {
     setError('')
@@ -100,14 +105,14 @@ export default function SettingsPage() {
           />
         </div>
 
-        <div className="settings-row">
+        <div className="settings-row settings-stack">
           <span>{t('settings.playFirst')}</span>
-          <Segment label={t('settings.playFirst')}>
+          <Segment label={t('settings.playFirst')} wide>
             <SegmentOption on={prefs.side !== 'back'} onClick={() => savePrefs({ side: 'front' })}>
-              {t('settings.meaning')}
+              {nativeName}
             </SegmentOption>
             <SegmentOption on={prefs.side === 'back'} onClick={() => savePrefs({ side: 'back' })}>
-              {t('settings.line')}
+              {targetName}
             </SegmentOption>
           </Segment>
         </div>
@@ -126,13 +131,13 @@ export default function SettingsPage() {
         </div>
 
         <div className="settings-row">
-          <span>{t('settings.meaningTwice')}</span>
-          <Switch on={prefs.questionTwice} label={t('settings.meaningTwice')} onClick={() => savePrefs({ questionTwice: !prefs.questionTwice })} />
+          <span>{t('settings.twice', { language: nativeName })}</span>
+          <Switch on={prefs.questionTwice} label={t('settings.twice', { language: nativeName })} onClick={() => savePrefs({ questionTwice: !prefs.questionTwice })} />
         </div>
 
         <div className="settings-row">
-          <span>{t('settings.lineTwice')}</span>
-          <Switch on={prefs.answerTwice} label={t('settings.lineTwice')} onClick={() => savePrefs({ answerTwice: !prefs.answerTwice })} />
+          <span>{t('settings.twice', { language: targetName })}</span>
+          <Switch on={prefs.answerTwice} label={t('settings.twice', { language: targetName })} onClick={() => savePrefs({ answerTwice: !prefs.answerTwice })} />
         </div>
 
         <div className="settings-row">

@@ -22,6 +22,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 
 import androidx.core.content.ContextCompat;
 
@@ -54,6 +55,7 @@ public class ListenPlaybackService extends Service {
     private Bitmap art;
     private Handler sleepHandler;
     private boolean sleepFired;
+    private long ignoreOwnAudioUntil;
 
     static boolean isRunning() {
         return instance != null;
@@ -66,6 +68,13 @@ public class ListenPlaybackService extends Service {
         intent.putExtra("artist", nextArtist);
         intent.putExtra("sleepAt", sleepAt);
         ContextCompat.startForegroundService(context, intent);
+    }
+
+    static void expectOwnAudio() {
+        ListenPlaybackService service = instance;
+        if (service != null) {
+            service.ignoreOwnAudioUntil = SystemClock.uptimeMillis() + 2000;
+        }
     }
 
     static void armSleep(long sleepAt) {
@@ -108,6 +117,9 @@ public class ListenPlaybackService extends Service {
 
             @Override
             public void onPause() {
+                if (ignoringOwnAudio()) {
+                    return;
+                }
                 sendAction("pause");
             }
 
@@ -309,7 +321,16 @@ public class ListenPlaybackService extends Service {
         }
     }
 
+    private boolean ignoringOwnAudio() {
+        return SystemClock.uptimeMillis() < ignoreOwnAudioUntil;
+    }
+
     private void onAudioFocus(int change) {
+        // Irish plays through the WebView. That player asks for audio focus and
+        // Android then tells this session to pause. The clip is part of Listen.
+        if (ignoringOwnAudio()) {
+            return;
+        }
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
             sendAction("pause");
         }

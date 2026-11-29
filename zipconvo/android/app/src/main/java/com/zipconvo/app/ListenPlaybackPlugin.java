@@ -35,6 +35,12 @@ public class ListenPlaybackPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void expectOwnAudio(PluginCall call) {
+        ListenPlaybackService.expectOwnAudio();
+        call.resolve();
+    }
+
+    @PluginMethod
     public void update(PluginCall call) {
         ListenPlaybackService.update(
             call.getString("title", "ZipCONVO"),

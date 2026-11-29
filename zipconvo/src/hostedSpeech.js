@@ -1,4 +1,5 @@
 import { api } from './api'
+import { expectOwnListenAudio } from './listenPlayback'
 
 const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'
 
@@ -45,6 +46,7 @@ export function stopHostedSpeech() {
 
 // Call this inside the tap, before any await, so iOS will allow the real clip.
 export function unlockHostedAudio() {
+  expectOwnListenAudio()
   const player = ensureAudio()
   player.src = SILENT_WAV
   const pending = player.play()
@@ -86,6 +88,7 @@ export async function playHostedSpeech(text, { signal, rate = 1, wait = false, o
   objectUrl = URL.createObjectURL(blob)
   player.src = objectUrl
   player.playbackRate = 1
+  expectOwnListenAudio()
   try {
     await player.play()
   } catch (error) {

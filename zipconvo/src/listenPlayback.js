@@ -10,6 +10,13 @@ export function listenPlaybackSupported() {
   return nativePlayback()
 }
 
+export function expectOwnListenAudio() {
+  if (!nativePlayback()) {
+    return
+  }
+  ListenPlayback.expectOwnAudio().catch(() => {})
+}
+
 export function startListenPlayback(payload) {
   if (!nativePlayback()) {
     return Promise.resolve()

@@ -9,7 +9,7 @@ import {
   stepListenRate,
 } from '../listenPrefs'
 
-export function listenPrefsSummary(prefs, t) {
+export function listenPrefsSummary(prefs, t, nativeName, targetName) {
   const sleep =
     prefs.sleepMinutes === 0
       ? t('listen.sleepOff')
@@ -18,15 +18,15 @@ export function listenPrefsSummary(prefs, t) {
         : t('settings.minutes', { count: prefs.sleepMinutes })
   const parts = [
     t('listen.pauseSummary', { count: prefs.pauseSeconds }),
-    t(prefs.side === 'back' ? 'settings.line' : 'settings.meaning'),
+    prefs.side === 'back' ? targetName : nativeName,
     t(prefs.loop ? 'settings.repeat' : 'settings.once'),
     t('listen.speedValue', { rate: formatListenRate(prefs.rate) }),
   ]
   if (prefs.questionTwice) {
-    parts.push(t('listen.meaningTwiceSummary'))
+    parts.push(t('settings.twice', { language: nativeName }))
   }
   if (prefs.answerTwice) {
-    parts.push(t('listen.lineTwiceSummary'))
+    parts.push(t('settings.twice', { language: targetName }))
   }
   parts.push(sleep)
   return parts.join(' · ')
@@ -134,7 +134,7 @@ function ChoiceRow({ label, value, options, onChange }) {
   )
 }
 
-export default function ListenOptions({ prefs, onChange }) {
+export default function ListenOptions({ prefs, onChange, nativeName, targetName }) {
   const { t } = useTranslation()
 
   function sleepLabel(minutes) {
@@ -154,8 +154,8 @@ export default function ListenOptions({ prefs, onChange }) {
         label={t('settings.playFirst')}
         value={prefs.side === 'back' ? 'back' : 'front'}
         options={[
-          { id: 'front', label: t('settings.meaning') },
-          { id: 'back', label: t('settings.line') },
+          { id: 'front', label: nativeName },
+          { id: 'back', label: targetName },
         ]}
         onChange={(side) => onChange({ side })}
       />
@@ -209,7 +209,7 @@ export default function ListenOptions({ prefs, onChange }) {
         <p className="listen-options-summary">{t('listen.sleepHint')}</p>
       </fieldset>
       <ChoiceRow
-        label={t('settings.meaningTwice')}
+        label={t('settings.twice', { language: nativeName })}
         value={prefs.questionTwice ? 'on' : 'off'}
         options={[
           { id: 'on', label: t('settings.on') },
@@ -218,7 +218,7 @@ export default function ListenOptions({ prefs, onChange }) {
         onChange={(value) => onChange({ questionTwice: value === 'on' })}
       />
       <ChoiceRow
-        label={t('settings.lineTwice')}
+        label={t('settings.twice', { language: targetName })}
         value={prefs.answerTwice ? 'on' : 'off'}
         options={[
           { id: 'on', label: t('settings.on') },

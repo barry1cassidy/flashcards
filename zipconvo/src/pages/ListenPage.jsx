@@ -332,7 +332,12 @@ function ListenPlayer({ id, sampleSlug, group }) {
   }, [playback?.sleepDeadline, finished])
 
   const sleepLeft = playback?.sleepDeadline > now ? playback.sleepDeadline - now : 0
+  const conversation = conversations.find((item) => item.id === playback?.card?.deckId) || conversations[0] || null
+  const nativeName = languageName(conversation?.nativeLanguage || 'en-US')
+  const targetName = languageName(conversation?.targetLanguage || 'es-ES')
   const firstIsLine = prefs.side === 'back'
+  const firstName = firstIsLine ? targetName : nativeName
+  const secondName = firstIsLine ? nativeName : targetName
   const phaseLabel = !active
     ? ''
     : paused
@@ -342,9 +347,8 @@ function ListenPlayer({ id, sampleSlug, group }) {
         : phase === 'announce'
           ? t('listen.heading')
           : phase === 'answer'
-            ? t(firstIsLine ? 'settings.meaning' : 'settings.line')
-            : t(firstIsLine ? 'settings.line' : 'settings.meaning')
-  const conversation = conversations.find((item) => item.id === playback?.card?.deckId) || conversations[0] || null
+            ? secondName
+            : firstName
 
   function play() {
     if (conversations.length === 0 || active) {
@@ -408,7 +412,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
             <p>
               {playback?.total
                 ? t('listen.progress', { current: Math.min(playback.total, playback.index + 1), total: playback.total })
-                : t('listen.plays')}
+                : t('listen.plays', { first: firstName, second: secondName })}
               {prefs.loop && active ? ` · ${t('settings.repeat')}` : ''}
               {sleepLeft > 0 ? ` · ${t('listen.sleepLeft', { time: formatSleepLeft(sleepLeft) })}` : ''}
             </p>
@@ -458,9 +462,11 @@ function ListenPlayer({ id, sampleSlug, group }) {
               <ListenOptionsToggle
                 open={optionsOpen}
                 onToggle={() => setOptionsOpen((open) => !open)}
-                summary={listenPrefsSummary(prefs, t)}
+                summary={listenPrefsSummary(prefs, t, nativeName, targetName)}
               />
-              {optionsOpen ? <ListenOptions prefs={prefs} onChange={changePrefs} /> : null}
+              {optionsOpen ? (
+                <ListenOptions prefs={prefs} onChange={changePrefs} nativeName={nativeName} targetName={targetName} />
+              ) : null}
               <button className="listen-restart" type="button" onClick={() => sessionRef.current?.restart()}>
                 <TransportIcon name="restart" />
                 <span>{t('listen.restart')}</span>
@@ -476,9 +482,11 @@ function ListenPlayer({ id, sampleSlug, group }) {
               <ListenOptionsToggle
                 open={optionsOpen}
                 onToggle={() => setOptionsOpen((open) => !open)}
-                summary={listenPrefsSummary(prefs, t)}
+                summary={listenPrefsSummary(prefs, t, nativeName, targetName)}
               />
-              {optionsOpen ? <ListenOptions prefs={prefs} onChange={changePrefs} /> : null}
+              {optionsOpen ? (
+                <ListenOptions prefs={prefs} onChange={changePrefs} nativeName={nativeName} targetName={targetName} />
+              ) : null}
             </>
           )}
         </>
