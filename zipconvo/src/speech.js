@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { TextToSpeech } from '@capacitor-community/text-to-speech'
 import { api } from './api'
+import { savedIrishBlob } from './hostedSpeech'
 
 const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA'
 
@@ -284,7 +285,8 @@ export function unlockHostedAudio() {
 }
 
 async function playHosted(text, rate, wait, mine) {
-  let blob
+  let blob = savedIrishBlob(text)
+  if (!blob) {
   try {
     blob = await api('/api/speech', {
       method: 'POST',
@@ -292,6 +294,7 @@ async function playHosted(text, rate, wait, mine) {
     })
   } catch {
     return mine === generation ? 'unsupported' : 'unavailable'
+  }
   }
   if (mine !== generation) {
     return 'unavailable'

@@ -1,5 +1,7 @@
+import { Capacitor } from '@capacitor/core'
+import { fetchIrishClip, isIrish } from './hostedSpeech'
 import { clampListenRate } from './listenPrefs'
-import { bindListenPlayback, startListenPlayback, stopListenPlayback, updateListenPlayback } from './listenPlayback'
+import { bindListenPlayback, cancelServiceLine, playScriptOnService, replayListenScript, restartListenScript, setListenKeepAlive, skipListenScript, startListenPlayback, stopListenPlayback, updateListenPlayback } from './listenPlayback'
 import { listenBed, speakCue, stopCue, waitCue } from './listenSpeech'
 
 const SIDE_TWICE_GAP_MS = 2000
@@ -29,6 +31,10 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
   let sleepTimer = 0
   let sleepDeadline = 0
   let sleepArmed = false
+  let nativeActive = false
+  let rebuildNative = false
+  let lineTimer = 0
+  let spokenPhase = 'question'
   const options = {
     waitMs: Math.max(0, Number(inputOptions?.waitMs) || 0),
     side: inputOptions?.side === 'back' ? 'back' : 'front',
@@ -180,8 +186,39 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
   }
 
   const controls = {}
-  bindListenPlayback((action) => {
-    if (playbackClosed) {
+
+  function showNativeLine(event) {
+    const cardIndex = Number(event.cardIndex)
+    if (Number.isFinite(cardIndex) && cardIndex >= 0 && cardIndex < cards.length) {
+      index = cardIndex
+      lastDeck = cards[cardIndex]?.deckId ?? lastDeck
+    }
+    const line = event.line || ''
+    const estimate = Math.max(700, ((line.length / 13) * 1000) / (options.rate || 1))
+    const started = performance.now()
+    window.clearInterval(lineTimer)
+    publish({
+      phase: event.phase || 'question',
+      line,
+      prompt: event.prompt || '',
+      progress: 0,
+      voiceUnsupported: event.action === 'unsupported',
+    })
+    if (event.action === 'unsupported') {
+      return
+    }
+    lineTimer = window.setInterval(() => {
+      publish({ progress: Math.min(0.97, (performance.now() - started) / estimate) })
+    }, 80)
+  }
+
+  bindListenPlayback((event) => {
+    const action = event?.action
+    if (playbackClosed || !action) {
+      return
+    }
+    if (action === 'line' || action === 'unsupported') {
+      showNativeLine(event)
       return
     }
     if (action === 'sleep') {
@@ -226,6 +263,10 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       const useNow = now
       now = false
       publish({ phase, line, prompt, progress: 0, voiceUnsupported: false })
+      if (!Capacitor.isNativePlatform()) {
+        bed.audible(false)
+        await setListenKeepAlive(false)
+      }
       try {
         await speakCue(text, lang, {
           signal,
@@ -238,6 +279,11 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
           throw error
         }
         publish({ phase, line, prompt, progress: 1, voiceUnsupported: true })
+      } finally {
+        if (!Capacitor.isNativePlatform()) {
+          bed.audible(true)
+          await setListenKeepAlive(true)
+        }
       }
     }
     const keepGoing = () => !stopped && !sleepDue()
@@ -298,6 +344,184 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     return startedGeneration === generation
   }
 
+  function scriptLine(text, lang, gapMs, cardIndex, phase, line, prompt) {
+    return {
+      text,
+      lang: lang || 'en-US',
+      rate: options.rate,
+      gapMs,
+      cardIndex,
+      phase,
+      line,
+      prompt: prompt || '',
+    }
+  }
+
+  function buildNativeScript(fromCard) {
+    const lines = []
+    let previousDeck = null
+    for (let cardIndex = 0; cardIndex < cards.length; cardIndex += 1) {
+      const card = cards[cardIndex]
+      if (multi && card.deckId !== previousDeck && card.deckName) {
+        lines.push(scriptLine(card.deckName, card.frontLanguage, 0, cardIndex, 'announce', card.deckName, ''))
+      }
+      previousDeck = card.deckId
+      const question = sideText(card, firstSide)
+      const answer = sideText(card, secondSide)
+      const hasAnswer = Boolean(answer && answer !== question)
+      const pushSide = (side, phase, prompt, followed) => {
+        const text = sideText(card, side)
+        if (!text) {
+          return
+        }
+        const twice = side === 'front' ? options.questionTwice : options.answerTwice
+        const after = followed ? options.waitMs : CARD_GAP_MS
+        if (twice) {
+          lines.push(scriptLine(text, sideLang(card, side), SIDE_TWICE_GAP_MS, cardIndex, phase, text, prompt))
+        }
+        lines.push(scriptLine(text, sideLang(card, side), after, cardIndex, phase, text, prompt))
+      }
+      if (question) {
+        pushSide(firstSide, 'question', '', hasAnswer)
+      }
+      if (hasAnswer) {
+        pushSide(secondSide, 'answer', question, false)
+      }
+    }
+    const start = Math.max(0, lines.findIndex((line) => line.cardIndex >= fromCard))
+    return { lines, start }
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = ''
+    for (let index = 0; index < bytes.length; index += 1) {
+      binary += String.fromCharCode(bytes[index])
+    }
+    return btoa(binary)
+  }
+
+  async function attachIrishAudio(lines, signal) {
+    const clips = new Map()
+    await Promise.all(lines.map(async (line) => {
+      if (!isIrish(line.lang)) {
+        return
+      }
+      if (!clips.has(line.text)) {
+        clips.set(line.text, (async () => {
+          let clip = await fetchIrishClip(line.text, signal)
+          if (!clip && !signal?.aborted) {
+            clip = await fetchIrishClip(line.text, signal)
+          }
+          if (!clip) {
+            return ''
+          }
+          return bytesToBase64(new Uint8Array(await clip.arrayBuffer()))
+        })())
+      }
+      const audio = await clips.get(line.text)
+      if (audio) {
+        line.audio = audio
+        return
+      }
+      line.unsupported = true
+    }))
+  }
+
+  function reviseNative() {
+    if (!nativeActive) {
+      return
+    }
+    rebuildNative = true
+    window.clearInterval(lineTimer)
+    cancelServiceLine()
+  }
+
+  async function runNative() {
+    nativeActive = true
+    try {
+      while (!stopped) {
+        if (sleepDue()) {
+          endForSleep()
+          return
+        }
+        if (paused) {
+          await waitIfPaused()
+        }
+        if (stopped) {
+          return
+        }
+        if (index >= cards.length) {
+          if (options.loop && cards.length > 0) {
+            index = 0
+            lastDeck = null
+            continue
+          }
+          disarmSleep()
+          sleepDeadline = 0
+          sleepArmed = false
+          publish({ phase: 'done', line: '', prompt: '', progress: 0 })
+          return
+        }
+        rebuildNative = false
+        const script = buildNativeScript(index)
+        const signal = abort.signal
+        try {
+          await attachIrishAudio(script.lines, signal)
+        } catch (error) {
+          if (error?.name === 'AbortError' || signal.aborted) {
+            if (stopped) {
+              return
+            }
+            if (rebuildNative) {
+              continue
+            }
+            return
+          }
+          publish({ phase: 'error', error: error?.message || 'speech', progress: 0 })
+          return
+        }
+        if (stopped) {
+          return
+        }
+        if (paused) {
+          await waitIfPaused()
+        }
+        if (stopped || rebuildNative) {
+          continue
+        }
+        const result = await playScriptOnService(script.lines, script.start, options.loop)
+        window.clearInterval(lineTimer)
+        if (stopped) {
+          return
+        }
+        if (rebuildNative) {
+          continue
+        }
+        if (result?.error === 'aborted') {
+          return
+        }
+        if (result?.error) {
+          publish({ phase: 'error', error: result.error, progress: 0 })
+          return
+        }
+        if (options.loop && cards.length > 0) {
+          index = 0
+          lastDeck = null
+          continue
+        }
+        index = cards.length
+        disarmSleep()
+        sleepDeadline = 0
+        sleepArmed = false
+        publish({ phase: 'done', line: '', prompt: '', progress: 0 })
+        return
+      }
+    } finally {
+      nativeActive = false
+      window.clearInterval(lineTimer)
+    }
+  }
+
   async function loop(immediate) {
     if (running || stopped) {
       return
@@ -308,8 +532,24 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     } else if (sleepDeadline > Date.now() && !sleepTimer) {
       scheduleSleep(false)
     }
-    bed.start()
-    startListenPlayback({ ...playbackLabel(), sleepAt: sleepDeadline }).then(() => bed.kick())
+    if (!Capacitor.isNativePlatform()) {
+      bed.start()
+    }
+    await startListenPlayback({ ...playbackLabel(), sleepAt: sleepDeadline })
+    if (!Capacitor.isNativePlatform()) {
+      bed.kick()
+    }
+    if (Capacitor.getPlatform() === 'android') {
+      try {
+        await runNative()
+      } finally {
+        running = false
+        if (!paused) {
+          bed.stop()
+        }
+      }
+      return
+    }
     try {
       let first = immediate
       while (!stopped) {
@@ -383,6 +623,14 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     },
     pause() {
       paused = true
+      if (nativeActive) {
+        window.clearInterval(lineTimer)
+        if (shownPhase && shownPhase !== 'paused') {
+          spokenPhase = shownPhase
+        }
+        publish({ phase: 'paused', progress: 0 })
+        return
+      }
       interrupt()
     },
     resume() {
@@ -390,13 +638,21 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       const wake = resumeResolve
       resumeResolve = null
       wake?.()
+      if (nativeActive) {
+        publish({ phase: spokenPhase || 'question' })
+        return
+      }
       if (!running) {
         loop(true)
       }
     },
     next() {
-      index = Math.min(cards.length, index + 1)
       paused = false
+      if (nativeActive) {
+        skipListenScript(1)
+        return
+      }
+      index = Math.min(cards.length, index + 1)
       const wake = resumeResolve
       resumeResolve = null
       wake?.()
@@ -406,8 +662,12 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       }
     },
     previous() {
-      index = Math.max(0, index - 1)
       paused = false
+      if (nativeActive) {
+        skipListenScript(-1)
+        return
+      }
+      index = Math.max(0, index - 1)
       const wake = resumeResolve
       resumeResolve = null
       wake?.()
@@ -418,6 +678,10 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     },
     replay() {
       paused = false
+      if (nativeActive) {
+        replayListenScript()
+        return
+      }
       const wake = resumeResolve
       resumeResolve = null
       wake?.()
@@ -432,6 +696,11 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       paused = false
       stopped = false
       sleepArmed = false
+      if (nativeActive) {
+        armSleep(true)
+        restartListenScript()
+        return
+      }
       const wake = resumeResolve
       resumeResolve = null
       wake?.()
@@ -444,18 +713,23 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     },
     setWaitMs(ms) {
       options.waitMs = Math.max(0, Number(ms) || 0)
+      reviseNative()
     },
     setLoop(loop) {
       options.loop = Boolean(loop)
+      reviseNative()
     },
     setRate(rate) {
       options.rate = clampListenRate(rate)
+      reviseNative()
     },
     setQuestionTwice(twice) {
       options.questionTwice = Boolean(twice)
+      reviseNative()
     },
     setAnswerTwice(twice) {
       options.answerTwice = Boolean(twice)
+      reviseNative()
     },
     extendSleep,
     stop() {

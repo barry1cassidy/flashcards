@@ -36,8 +36,10 @@ public class MainActivity extends BridgeActivity {
             return;
         }
         WebView webView = getBridge().getWebView();
-        webView.onResume();
-        webView.resumeTimers();
+        webView.post(() -> {
+            webView.onResume();
+            webView.resumeTimers();
+        });
     }
 
     @Override

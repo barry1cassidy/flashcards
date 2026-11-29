@@ -22,6 +22,20 @@
     "logIn": "Masuk",
     "newHere": "Baru di sini"
   },
+  "offline": {
+    "onPhone": "Di ponsel ini",
+    "lead": "Pilih percakapan tersimpan untuk didengarkan.",
+    "download": "Unduh untuk offline",
+    "saving": "Menyimpan…",
+    "saved": "Tersimpan di perangkat ini",
+    "listen": "Dengarkan",
+    "practice": "Latihan",
+    "remove": "Hapus dari perangkat ini",
+    "removeAsk": "Hapus percakapan ini dari ponsel ini?",
+    "cancel": "Batal",
+    "back": "Kembali",
+    "missing": "Percakapan ini tidak ada di ponsel ini."
+  },
   "login": {
     "title": "Masuk",
     "lede": "Gunakan email dan kata sandi akun Zipdeck Anda.",

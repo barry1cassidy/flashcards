@@ -22,6 +22,20 @@
     "logIn": "Inloggen",
     "newHere": "Nieuw hier"
   },
+  "offline": {
+    "onPhone": "Op deze telefoon",
+    "lead": "Kies opgeslagen gesprekken om te beluisteren.",
+    "download": "Download voor offline",
+    "saving": "Opslaan…",
+    "saved": "Opgeslagen op dit apparaat",
+    "listen": "Luisteren",
+    "practice": "Oefenen",
+    "remove": "Verwijder van dit apparaat",
+    "removeAsk": "Dit gesprek van deze telefoon verwijderen?",
+    "cancel": "Annuleren",
+    "back": "Terug",
+    "missing": "Dit gesprek staat niet op deze telefoon."
+  },
   "login": {
     "title": "Inloggen",
     "lede": "Gebruik het e-mailadres en wachtwoord van je Zipdeck-account.",

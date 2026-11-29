@@ -3075,3 +3075,111 @@ html[data-theme='dark'] .listen-transport button.is-primary {
     overflow: hidden;
   }
 }
+
+.welcome-offline {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcome-offline h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.welcome-offline > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.welcome-offline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-offline li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome-offline label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.welcome-offline input {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.welcome-offline .btn {
+  width: 100%;
+}
+
+.welcome-offline .btn:disabled {
+  opacity: 0.45;
+}
+
+.welcome-offline .text-button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+  padding: 0;
+  cursor: pointer;
+}
+
+.welcome-offline-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.offline-download {
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #e6ebf3;
+  background: #fff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.offline-download svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.offline-download.is-saved {
+  color: #5b78e8;
+  background: #e7ebf2;
+}
+
+.offline-download:disabled {
+  opacity: 0.6;
+}

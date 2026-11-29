@@ -55,6 +55,34 @@ function abortError() {
   return new DOMException('Aborted', 'AbortError')
 }
 
+export async function fetchIrishClip(text, signal) {
+  if (signal?.aborted) {
+    throw abortError()
+  }
+  let blob
+  try {
+    blob = await api('/api/speech', {
+      method: 'POST',
+      body: JSON.stringify({ text, lang: 'ga-IE' }),
+      signal,
+      skipSaving: true,
+      redirectOn401: false,
+    })
+  } catch (error) {
+    if (error?.name === 'AbortError' || signal?.aborted) {
+      throw abortError()
+    }
+    return null
+  }
+  if (signal?.aborted) {
+    throw abortError()
+  }
+  if (!(blob instanceof Blob) || blob.size < 32) {
+    return null
+  }
+  return blob
+}
+
 export async function playHostedSpeech(text, { signal, rate = 1, wait = false, onProgress } = {}) {
   const mine = ++generation
   if (signal?.aborted) {

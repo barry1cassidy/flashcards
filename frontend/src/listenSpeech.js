@@ -1,8 +1,9 @@
 import { Capacitor } from '@capacitor/core'
 import { TextToSpeech } from '@capacitor-community/text-to-speech'
 import { speakMissingLanguages } from './speechPrefs'
-import { isIrish, playHostedSpeech, stopHostedSpeech, unlockHostedAudio } from './hostedSpeech'
-import { deviceLanguage, fallbackVoice, nativeVoiceAvailable, stopDeviceSpeech, waitForDeviceVoice } from './tts'
+import { fetchIrishClip, isIrish, playHostedSpeech, stopHostedSpeech, unlockHostedAudio } from './hostedSpeech'
+import { cancelServiceLine, playClipOnService, speakOnService } from './listenPlayback'
+import { deviceLanguage, fallbackVoice, stopDeviceSpeech, waitForDeviceVoice } from './tts'
 
 function abortError() {
   return new DOMException('Aborted', 'AbortError')
@@ -62,10 +63,22 @@ function enqueue(task) {
   return run
 }
 
+function bytesToBase64(bytes) {
+  let binary = ''
+  for (let index = 0; index < bytes.length; index += 1) {
+    binary += String.fromCharCode(bytes[index])
+  }
+  return btoa(binary)
+}
+
+function androidListen() {
+  return Capacitor.getPlatform() === 'android'
+}
+
 async function engineStop() {
   stopHostedSpeech()
-  if (Capacitor.isNativePlatform()) {
-    await TextToSpeech.stop().catch(() => {})
+  if (androidListen()) {
+    await Promise.all([cancelServiceLine(), TextToSpeech.stop().catch(() => {})])
     return
   }
   stopDeviceSpeech()
@@ -144,7 +157,7 @@ function speakEngine(spoken, lang, speechRate, signal, onProgress, estimate, myT
     }
     startEstimate()
 
-    if (isIrish(lang)) {
+    if (isIrish(lang) && !androidListen()) {
       unlockHostedAudio()
     }
 
@@ -158,40 +171,36 @@ function speakEngine(spoken, lang, speechRate, signal, onProgress, estimate, myT
       return playHostedSpeech(spoken, { signal, rate: speechRate, wait: true, onProgress })
     }
 
-    if (Capacitor.isNativePlatform()) {
-      nativeVoiceAvailable(lang || 'en-US').then(async (supported) => {
-        if (stale(myTurn, signal)) {
-          ended(abortError())
-          return
-        }
-        if (!supported && isIrish(lang)) {
-          try {
-            const played = await playIrish()
-            if (played === 'ok') {
-              ended(null)
-              return
+    const finishService = (error) => {
+      if (stale(myTurn, signal) || error === 'aborted') {
+        ended(abortError())
+        return
+      }
+      if (error === 'unsupported') {
+        ended(new Error('voice-unsupported'))
+        return
+      }
+      if (error) {
+        ended(new Error(error))
+        return
+      }
+      ended(null)
+    }
+    if (androidListen()) {
+      const speakService = isIrish(lang)
+        ? (async () => {
+            let clip = await fetchIrishClip(spoken, signal)
+            if (!clip && !signal?.aborted) {
+              clip = await fetchIrishClip(spoken, signal)
             }
-            startEstimate()
-          } catch (error) {
-            ended(error)
-            return
-          }
-        }
-        if (!supported && !speakMissingLanguages()) {
-          ended(new Error('voice-unsupported'))
-          return
-        }
-        TextToSpeech.speak({
-          text: spoken,
-          lang: supported ? lang || 'en-US' : deviceLanguage(),
-          rate: speechRate,
-          pitch: 1,
-          volume: 1,
-          category: 'playback',
-        })
-          .then(() => ended(null))
-          .catch((error) => ended(error))
-      })
+            if (!clip) {
+              return { error: 'unsupported' }
+            }
+            const audio = bytesToBase64(new Uint8Array(await clip.arrayBuffer()))
+            return playClipOnService(audio, speechRate)
+          })()
+        : speakOnService(spoken, lang || 'en-US', speechRate)
+      speakService.then((result) => finishService(result?.error || null)).catch((error) => ended(error))
       return
     }
 

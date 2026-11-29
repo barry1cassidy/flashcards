@@ -121,7 +121,7 @@ export default function ListenPage() {
     setItems(null)
     const path =
       source === 'deck'
-        ? '/api/decks'
+        ? '/api/decks?excludeStudio=true'
         : source === 'set'
           ? '/api/groups'
           : source === 'mix'

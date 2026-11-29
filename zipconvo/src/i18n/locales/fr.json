@@ -22,6 +22,20 @@
     "logIn": "Se connecter",
     "newHere": "Nouveau ici"
   },
+  "offline": {
+    "onPhone": "Sur ce téléphone",
+    "lead": "Choisissez les conversations enregistrées à écouter.",
+    "download": "Télécharger pour le hors-ligne",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré sur cet appareil",
+    "listen": "Écouter",
+    "practice": "Pratiquer",
+    "remove": "Retirer de cet appareil",
+    "removeAsk": "Retirer cette conversation de ce téléphone ?",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "missing": "Cette conversation n’est pas sur ce téléphone."
+  },
   "login": {
     "title": "Se connecter",
     "lede": "Utilisez l’e-mail et le mot de passe de votre compte Zipdeck.",

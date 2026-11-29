@@ -22,6 +22,20 @@
     "logIn": "Đăng nhập",
     "newHere": "Mới đến"
   },
+  "offline": {
+    "onPhone": "Trên điện thoại này",
+    "lead": "Chọn hội thoại đã lưu để nghe.",
+    "download": "Tải để dùng ngoại tuyến",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu trên thiết bị này",
+    "listen": "Nghe",
+    "practice": "Luyện tập",
+    "remove": "Xóa khỏi thiết bị này",
+    "removeAsk": "Xóa hội thoại này khỏi điện thoại?",
+    "cancel": "Hủy",
+    "back": "Quay lại",
+    "missing": "Hội thoại này không có trên điện thoại này."
+  },
   "login": {
     "title": "Đăng nhập",
     "lede": "Dùng email và mật khẩu của tài khoản Zipdeck.",

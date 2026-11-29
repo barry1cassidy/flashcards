@@ -7,6 +7,8 @@ import java.util.UUID;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface LanguageConversationRepository extends JpaRepository<LanguageConversation, UUID> {
 
@@ -40,6 +42,9 @@ public interface LanguageConversationRepository extends JpaRepository<LanguageCo
             Pageable pageable);
 
     Optional<LanguageConversation> findByIdAndUser_Id(UUID id, UUID userId);
+
+    @Query("SELECT c.deckId FROM LanguageConversation c WHERE c.user.id = :userId AND c.deckId IS NOT NULL")
+    List<UUID> findDeckIdsByUserId(@Param("userId") UUID userId);
 
     Optional<LanguageConversation> findByUser_IdAndSampleScene_IdAndNativeLanguageAndTargetLanguage(
             UUID userId, UUID sampleSceneId, String nativeLanguage, String targetLanguage);

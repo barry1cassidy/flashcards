@@ -3,8 +3,10 @@ package com.flashcards.deck;
 import java.util.UUID;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
@@ -22,6 +24,7 @@ import com.flashcards.review.CardReview;
 import com.flashcards.review.CardReviewRepository;
 import com.flashcards.review.ReviewRating;
 import com.flashcards.security.OwnedAccess;
+import com.flashcards.studio.LanguageConversationRepository;
 import com.flashcards.user.User;
 import com.flashcards.user.UserRepository;
 
@@ -35,6 +38,7 @@ public class DeckService {
     private final OwnedAccess ownedAccess;
     private final CardImageService cardImageService;
     private final ProductAnalytics analytics;
+    private final LanguageConversationRepository conversationRepository;
 
     public DeckService(
             DeckRepository deckRepository,
@@ -43,7 +47,8 @@ public class DeckService {
             UserRepository userRepository,
             OwnedAccess ownedAccess,
             CardImageService cardImageService,
-            ProductAnalytics analytics) {
+            ProductAnalytics analytics,
+            LanguageConversationRepository conversationRepository) {
         this.deckRepository = deckRepository;
         this.cardRepository = cardRepository;
         this.cardReviewRepository = cardReviewRepository;
@@ -51,11 +56,22 @@ public class DeckService {
         this.ownedAccess = ownedAccess;
         this.cardImageService = cardImageService;
         this.analytics = analytics;
+        this.conversationRepository = conversationRepository;
     }
 
     @Transactional(readOnly = true)
     public List<DeckResponse> list(UUID userId) {
-        return deckRepository.findByUserIdOrderByUpdatedAtDesc(userId).stream()
+        return list(userId, false);
+    }
+
+    @Transactional(readOnly = true)
+    public List<DeckResponse> list(UUID userId, boolean excludeStudio) {
+        List<Deck> decks = deckRepository.findByUserIdOrderByUpdatedAtDesc(userId);
+        if (excludeStudio) {
+            Set<UUID> studioDeckIds = new HashSet<>(conversationRepository.findDeckIdsByUserId(userId));
+            decks = decks.stream().filter(deck -> !studioDeckIds.contains(deck.getId())).toList();
+        }
+        return decks.stream()
                 .map(deck -> toResponse(deck, statsFor(deck)))
                 .toList();
     }

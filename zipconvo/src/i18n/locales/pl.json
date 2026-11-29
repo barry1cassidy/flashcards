@@ -22,6 +22,20 @@
     "logIn": "Zaloguj się",
     "newHere": "Nowy tutaj"
   },
+  "offline": {
+    "onPhone": "Na tym telefonie",
+    "lead": "Wybierz zapisane rozmowy do odsłuchania.",
+    "download": "Pobierz do trybu offline",
+    "saving": "Zapisywanie…",
+    "saved": "Zapisano na tym urządzeniu",
+    "listen": "Słuchaj",
+    "practice": "Ćwicz",
+    "remove": "Usuń z tego urządzenia",
+    "removeAsk": "Usunąć tę rozmowę z tego telefonu?",
+    "cancel": "Anuluj",
+    "back": "Wstecz",
+    "missing": "Tej rozmowy nie ma na tym telefonie."
+  },
   "login": {
     "title": "Zaloguj się",
     "lede": "Użyj e-maila i hasła do konta Zipdeck.",

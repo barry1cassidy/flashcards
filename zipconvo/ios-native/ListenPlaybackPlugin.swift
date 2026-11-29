@@ -71,6 +71,21 @@ public class ListenPlaybackPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve()
     }
 
+    @objc func setKeepAlive(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let on = call.getBool("on") ?? true
+            if on {
+                self.player?.volume = 0.15
+                if self.player?.isPlaying != true {
+                    self.player?.play()
+                }
+            } else {
+                self.player?.pause()
+            }
+            call.resolve()
+        }
+    }
+
     @objc func stop(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             self.teardown()

@@ -57,10 +57,37 @@ function abortError() {
   return new DOMException('Aborted', 'AbortError')
 }
 
-export async function playHostedSpeech(text, { signal, rate = 1, wait = false, onProgress } = {}) {
-  const mine = ++generation
+const savedClips = new Map()
+
+export function rememberIrishClips(clips) {
+  for (const [text, audio] of Object.entries(clips || {})) {
+    const key = String(text || '').trim()
+    if (key && audio) {
+      savedClips.set(key, audio)
+    }
+  }
+}
+
+export function savedIrishBlob(text) {
+  const audio = savedClips.get(String(text || '').trim())
+  if (!audio) {
+    return null
+  }
+  const binary = atob(audio)
+  const bytes = new Uint8Array(binary.length)
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index)
+  }
+  return new Blob([bytes], { type: 'audio/mpeg' })
+}
+
+export async function fetchIrishClip(text, signal) {
   if (signal?.aborted) {
     throw abortError()
+  }
+  const saved = savedIrishBlob(text)
+  if (saved) {
+    return saved
   }
   let blob
   try {
@@ -72,10 +99,41 @@ export async function playHostedSpeech(text, { signal, rate = 1, wait = false, o
       redirectOn401: false,
     })
   } catch (error) {
-    if (error?.name === 'AbortError' || signal?.aborted || mine !== generation) {
+    if (error?.name === 'AbortError' || signal?.aborted) {
       throw abortError()
     }
-    return 'unsupported'
+    return null
+  }
+  if (signal?.aborted) {
+    throw abortError()
+  }
+  if (!(blob instanceof Blob) || blob.size < 32) {
+    return null
+  }
+  return blob
+}
+
+export async function playHostedSpeech(text, { signal, rate = 1, wait = false, onProgress } = {}) {
+  const mine = ++generation
+  if (signal?.aborted) {
+    throw abortError()
+  }
+  let blob = savedIrishBlob(text)
+  if (!blob) {
+    try {
+      blob = await api('/api/speech', {
+        method: 'POST',
+        body: JSON.stringify({ text, lang: 'ga-IE' }),
+        signal,
+        skipSaving: true,
+        redirectOn401: false,
+      })
+    } catch (error) {
+      if (error?.name === 'AbortError' || signal?.aborted || mine !== generation) {
+        throw abortError()
+      }
+      return 'unsupported'
+    }
   }
   if (mine !== generation || signal?.aborted) {
     throw abortError()

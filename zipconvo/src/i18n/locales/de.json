@@ -22,6 +22,20 @@
     "logIn": "Anmelden",
     "newHere": "Neu hier"
   },
+  "offline": {
+    "onPhone": "Auf diesem Telefon",
+    "lead": "Wähle gespeicherte Gespräche zum Anhören.",
+    "download": "Für offline herunterladen",
+    "saving": "Wird gespeichert…",
+    "saved": "Auf diesem Gerät gespeichert",
+    "listen": "Anhören",
+    "practice": "Üben",
+    "remove": "Von diesem Gerät entfernen",
+    "removeAsk": "Dieses Gespräch von diesem Telefon entfernen?",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "missing": "Dieses Gespräch ist nicht auf diesem Telefon."
+  },
   "login": {
     "title": "Anmelden",
     "lede": "Nutze die E-Mail und das Passwort deines Zipdeck-Kontos.",

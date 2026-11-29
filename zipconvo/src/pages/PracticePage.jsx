@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
+import { getOfflinePack, saveOfflineConversation } from '../offlinePacks'
 import SpeakButton from './SpeakButton'
 
 export default function PracticePage() {
@@ -22,6 +23,47 @@ export default function PracticePage() {
   const [deck, setDeck] = useState(undefined)
   const [making, setMaking] = useState(false)
   const [makeError, setMakeError] = useState('')
+  const [offlinePack, setOfflinePack] = useState(null)
+  const [savingOffline, setSavingOffline] = useState(false)
+  const [offlineError, setOfflineError] = useState('')
+
+  useEffect(() => {
+    if (sample || !id) {
+      setOfflinePack(null)
+      return undefined
+    }
+    let cancelled = false
+    getOfflinePack(id)
+      .then((pack) => {
+        if (!cancelled) {
+          setOfflinePack(pack)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setOfflinePack(null)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [id, sample])
+
+  async function downloadOffline() {
+    if (!conversation || savingOffline) {
+      return
+    }
+    setSavingOffline(true)
+    setOfflineError('')
+    try {
+      const saved = await saveOfflineConversation(conversation)
+      setOfflinePack(saved)
+    } catch (err) {
+      setOfflineError(err.message || 'offline')
+    } finally {
+      setSavingOffline(false)
+    }
+  }
 
   useEffect(() => {
     if (!conversation) {
@@ -196,6 +238,19 @@ export default function PracticePage() {
         <>
           <div className="screen-copy">
             <h1>{conversation.title}</h1>
+            {sample ? null : (
+              <button
+                className={`offline-download${offlinePack ? ' is-saved' : ''}`}
+                type="button"
+                disabled={savingOffline || !(conversation.turns || []).length}
+                aria-pressed={Boolean(offlinePack)}
+                onClick={downloadOffline}
+              >
+                <DownloadIcon />
+                <span>{savingOffline ? t('offline.saving') : offlinePack ? t('offline.saved') : t('offline.download')}</span>
+              </button>
+            )}
+            {offlineError ? <p className="error">{translateError(offlineError)}</p> : null}
             <p>
               {t('practice.turn', {
                 current: turn + 1,
@@ -274,6 +329,16 @@ export default function PracticePage() {
         </>
       )}
     </main>
+  )
+}
+
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4v10" />
+      <path d="M8 10l4 4 4-4" />
+      <path d="M5 18h14" />
+    </svg>
   )
 }
 

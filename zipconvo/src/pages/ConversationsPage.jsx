@@ -11,6 +11,7 @@ import { customCover } from '../covers'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
 import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
+import { listOfflinePacks } from '../offlinePacks'
 import { SAMPLE_LANGUAGES, gradeClass, gradeLabel, placeLabel, sceneImage } from '../studio'
 
 export default function ConversationsPage() {
@@ -23,6 +24,25 @@ export default function ConversationsPage() {
   const [group, setGroup] = useState('practicing')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [savedIds, setSavedIds] = useState(() => new Set())
+
+  useEffect(() => {
+    let cancelled = false
+    listOfflinePacks()
+      .then((packs) => {
+        if (!cancelled) {
+          setSavedIds(new Set(packs.map((pack) => pack.id)))
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSavedIds(new Set())
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [items])
 
   useEffect(() => {
     if (!pro) {
@@ -188,6 +208,7 @@ export default function ConversationsPage() {
                 </p>
                 <p className="card-meta">
                   {placeLabel(item.scenario)} · {t('conversations.turns', { count: item.turnCount })}
+                  {savedIds.has(item.id) ? ` · ${t('offline.onPhone')}` : ''}
                 </p>
                 <span className="card-action">{t('conversations.practice')}</span>
               </div>

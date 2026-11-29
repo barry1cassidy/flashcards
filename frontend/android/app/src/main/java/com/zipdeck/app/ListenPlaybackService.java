@@ -23,6 +23,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 
 import androidx.core.content.ContextCompat;
 
@@ -46,6 +47,7 @@ public class ListenPlaybackService extends Service {
     private AudioFocusRequest focusRequest;
     private AudioManager.OnAudioFocusChangeListener focusListener;
     private PowerManager.WakeLock wakeLock;
+    private ListenOutput output;
     private AudioTrack bed;
     private Thread bedWriter;
     private volatile boolean writing;
@@ -76,6 +78,32 @@ public class ListenPlaybackService extends Service {
         }
     }
 
+    static ListenPlaybackService current() {
+        return instance;
+    }
+
+    void outputSpeak(String text, String lang, float rate, ListenOutput.LineCallback callback) {
+        if (output == null) {
+            callback.onDone("failed");
+            return;
+        }
+        output.speakText(text, lang, rate, callback);
+    }
+
+    void outputPlay(byte[] audio, float rate, ListenOutput.LineCallback callback) {
+        if (output == null) {
+            callback.onDone("failed");
+            return;
+        }
+        output.playMp3(audio, rate, callback);
+    }
+
+    void outputCancel() {
+        if (output != null) {
+            output.cancel();
+        }
+    }
+
     static void update(String nextTitle, String nextArtist, boolean nextPaused) {
         ListenPlaybackService service = instance;
         if (service == null) {
@@ -97,6 +125,7 @@ public class ListenPlaybackService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
+        output = new ListenOutput(this);
         instance = this;
         audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         createChannel();
@@ -114,11 +143,19 @@ public class ListenPlaybackService extends Service {
 
             @Override
             public void onSkipToNext() {
+                if (output != null && output.scriptRunning()) {
+                    output.skipCard(1);
+                    return;
+                }
                 sendAction("next");
             }
 
             @Override
             public void onSkipToPrevious() {
+                if (output != null && output.scriptRunning()) {
+                    output.skipCard(-1);
+                    return;
+                }
                 sendAction("previous");
             }
         });
@@ -145,7 +182,9 @@ public class ListenPlaybackService extends Service {
         }
         requestFocus();
         acquireWakeLock();
-        startBed();
+        if (output != null) {
+            output.start();
+        }
         publishState();
         return START_NOT_STICKY;
     }
@@ -176,6 +215,9 @@ public class ListenPlaybackService extends Service {
         title = text(nextTitle, title);
         artist = text(nextArtist, artist);
         paused = nextPaused;
+        if (output != null) {
+            output.setPaused(nextPaused);
+        }
         publishState();
         try {
             enterForeground();
@@ -236,9 +278,10 @@ public class ListenPlaybackService extends Service {
             return;
         }
         int state = paused ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_PLAYING;
+        long position = paused ? 0 : SystemClock.elapsedRealtime();
         PlaybackState playback = new PlaybackState.Builder()
             .setActions(ACTIONS)
-            .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, paused ? 0f : 1f)
+            .setState(state, position, paused ? 0f : 1f)
             .build();
         mediaSession.setPlaybackState(playback);
         android.media.MediaMetadata.Builder metadata = new android.media.MediaMetadata.Builder()
@@ -323,8 +366,61 @@ public class ListenPlaybackService extends Service {
     }
 
     private void onAudioFocus(int change) {
+        // The conversation is one player inside this service. A focus blip when
+        // the screen locks used to be delivered to the page, which paused the
+        // session and never asked for the next line.
+        if (output != null && output.scriptRunning()) {
+            return;
+        }
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
             sendAction("pause");
+        }
+    }
+
+    void showLine(String shown) {
+        title = text(shown, title);
+        publishState();
+        try {
+            enterForeground();
+        } catch (Exception ignored) {
+            // The notification can fail if the service is already stopping.
+        }
+    }
+
+    void playScript(java.util.List<ListenOutput.ScriptCue> cues, int start, boolean loop, ListenOutput.ScriptListener listener) {
+        if (output == null) {
+            listener.onDone("failed");
+            return;
+        }
+        output.playScript(cues, start, loop, new ListenOutput.ScriptListener() {
+            @Override
+            public void onLine(ListenOutput.ScriptCue cue, boolean unsupported) {
+                showLine(cue.shown);
+                listener.onLine(cue, unsupported);
+            }
+
+            @Override
+            public void onDone(String error) {
+                listener.onDone(error);
+            }
+        });
+    }
+
+    void scriptSkip(int delta) {
+        if (output != null) {
+            output.skipCard(delta);
+        }
+    }
+
+    void scriptReplay() {
+        if (output != null) {
+            output.replayCard();
+        }
+    }
+
+    void scriptRestart() {
+        if (output != null) {
+            output.restartScript();
         }
     }
 
@@ -491,6 +587,9 @@ public class ListenPlaybackService extends Service {
 
     private void stopPlayback() {
         cancelSleep();
+        if (output != null) {
+            output.stop();
+        }
         stopBed();
         releaseWakeLock();
         abandonFocus();

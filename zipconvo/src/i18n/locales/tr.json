@@ -22,6 +22,20 @@
     "logIn": "Giriş yap",
     "newHere": "Burada yeni"
   },
+  "offline": {
+    "onPhone": "Bu telefonda",
+    "lead": "Dinlemek için kayıtlı konuşmaları seçin.",
+    "download": "Çevrimdışı için indir",
+    "saving": "Kaydediliyor…",
+    "saved": "Bu cihazda kayıtlı",
+    "listen": "Dinle",
+    "practice": "Alıştırma",
+    "remove": "Bu cihazdan kaldır",
+    "removeAsk": "Bu konuşma bu telefondan kaldırılsın mı?",
+    "cancel": "Vazgeç",
+    "back": "Geri",
+    "missing": "Bu konuşma bu telefonda yok."
+  },
   "login": {
     "title": "Giriş yap",
     "lede": "Zipdeck hesabının e-postasını ve parolasını kullan.",

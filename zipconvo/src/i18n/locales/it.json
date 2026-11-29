@@ -22,6 +22,20 @@
     "logIn": "Accedi",
     "newHere": "Nuovo qui"
   },
+  "offline": {
+    "onPhone": "Su questo telefono",
+    "lead": "Scegli le conversazioni salvate da ascoltare.",
+    "download": "Scarica per l’offline",
+    "saving": "Salvataggio…",
+    "saved": "Salvato su questo dispositivo",
+    "listen": "Ascolta",
+    "practice": "Esercitati",
+    "remove": "Rimuovi da questo dispositivo",
+    "removeAsk": "Rimuovere questa conversazione da questo telefono?",
+    "cancel": "Annulla",
+    "back": "Indietro",
+    "missing": "Questa conversazione non è su questo telefono."
+  },
   "login": {
     "title": "Accedi",
     "lede": "Usa l’email e la password del tuo account Zipdeck.",

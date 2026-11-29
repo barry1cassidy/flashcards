@@ -22,6 +22,20 @@
     "haveAccount": "Already have an account?",
     "logIn": "Log in"
   },
+  "offline": {
+    "onPhone": "On this phone",
+    "lead": "Choose saved conversations to listen to.",
+    "download": "Download for offline",
+    "saving": "Saving…",
+    "saved": "Saved on this device",
+    "listen": "Listen",
+    "practice": "Practice",
+    "remove": "Remove from this device",
+    "removeAsk": "Remove this conversation from this phone?",
+    "cancel": "Cancel",
+    "back": "Back",
+    "missing": "This conversation is not on this phone."
+  },
   "login": {
     "title": "Log in",
     "lede": "Use the email and password for your Zipdeck account.",
