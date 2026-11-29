@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage'
 import MePage from './pages/MePage'
 import ProPage from './pages/ProPage'
 import SettingsPage from './pages/SettingsPage'
+import OfflineLibraryPage from './pages/OfflineLibraryPage'
 import OfflineListenPage from './pages/OfflineListenPage'
 import OfflinePracticePage from './pages/OfflinePracticePage'
 import PracticePage from './pages/PracticePage'
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<WelcomePage />} />
+      <Route path="/offline" element={<OfflineLibraryPage />} />
       <Route path="/offline/listen" element={<OfflineListenPage />} />
       <Route path="/offline/practice/:id" element={<OfflinePracticePage />} />
       <Route path="/login" element={<LoginPage />} />

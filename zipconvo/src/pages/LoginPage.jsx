@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ActionIcon from '../ActionIcon'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
@@ -41,6 +42,7 @@ export default function LoginPage() {
       onSubmit={onSubmit}
       action={
         <button className="btn email" type="submit" disabled={busy}>
+          <ActionIcon name="login" />
           {busy ? t('login.busy') : t('login.title')}
         </button>
       }

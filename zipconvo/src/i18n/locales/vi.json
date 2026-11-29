@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Trên điện thoại này",
+    "open": "Ngoại tuyến",
+    "empty": "Chưa có gì được lưu trên điện thoại này.",
     "lead": "Chọn hội thoại đã lưu để nghe.",
     "download": "Tải để dùng ngoại tuyến",
     "saving": "Đang lưu…",

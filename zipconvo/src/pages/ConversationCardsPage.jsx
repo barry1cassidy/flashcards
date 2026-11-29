@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
@@ -219,6 +220,7 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
           <p>{session.cardCount > 0 ? t('cards.noneDue') : t('cards.emptyDeck')}</p>
           {session.cardCount > 0 ? (
             <button className="btn email" type="button" disabled={busy} onClick={studyAll}>
+              <ActionIcon name="cards" />
               {t('cards.studyAll')}
             </button>
           ) : null}
@@ -228,6 +230,7 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
         <div className="cards-end">
           <p>{t('cards.done')}</p>
           <button className="btn email" type="button" disabled={busy} onClick={() => setRun((value) => value + 1)}>
+            <ActionIcon name="cards" />
             {t('cards.again')}
           </button>
         </div>
@@ -511,6 +514,7 @@ function EditView({ deckId, title, onBack, onDeleted }) {
           </label>
           <div className="card-form-actions">
             <button className="btn email" type="button" disabled={busy} onClick={saveCard}>
+              <ActionIcon name="check" />
               {t('cards.save')}
             </button>
             <button
@@ -568,6 +572,7 @@ function EditView({ deckId, title, onBack, onDeleted }) {
       )}
       {deck ? (
         <button className="btn email" type="button" disabled={busy} onClick={saveName}>
+          <ActionIcon name="check" />
           {t('cards.saveName')}
         </button>
       ) : null}

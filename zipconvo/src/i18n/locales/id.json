@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Di ponsel ini",
+    "open": "Offline",
+    "empty": "Belum ada yang tersimpan di ponsel ini.",
     "lead": "Pilih percakapan tersimpan untuk didengarkan.",
     "download": "Unduh untuk offline",
     "saving": "Menyimpan…",

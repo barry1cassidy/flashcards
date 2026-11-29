@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Na tym telefonie",
+    "open": "Offline",
+    "empty": "Na tym telefonie nie ma jeszcze nic zapisanego.",
     "lead": "Wybierz zapisane rozmowy do odsłuchania.",
     "download": "Pobierz do trybu offline",
     "saving": "Zapisywanie…",

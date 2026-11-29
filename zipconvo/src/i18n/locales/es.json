@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "En este teléfono",
+    "open": "Sin conexión",
+    "empty": "Todavía no hay nada guardado en este teléfono.",
     "lead": "Elige conversaciones guardadas para escucharlas.",
     "download": "Descargar para usar sin conexión",
     "saving": "Guardando…",

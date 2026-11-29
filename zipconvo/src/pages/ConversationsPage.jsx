@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
@@ -210,7 +211,7 @@ export default function ConversationsPage() {
                   {placeLabel(item.scenario)} · {t('conversations.turns', { count: item.turnCount })}
                   {savedIds.has(item.id) ? ` · ${t('offline.onPhone')}` : ''}
                 </p>
-                <span className="card-action">{t('conversations.practice')}</span>
+                <span className="card-action"><ActionIcon name="chat" />{t('conversations.practice')}</span>
               </div>
             </Link>
           )
@@ -249,6 +250,7 @@ function StartHome({ pro, language }) {
         </div>
         <div className="start-actions">
           <Link className="btn email" to="/scenes">
+            <ActionIcon name="plus" />
             {t('conversations.createScene')}
           </Link>
         </div>
@@ -292,6 +294,7 @@ function StartHome({ pro, language }) {
           </p>
         </div>
         <Link className="btn email" to={`/samples/cafe?${query}`}>
+          <ActionIcon name="chat" />
           {t('conversations.startSample')}
         </Link>
       </section>

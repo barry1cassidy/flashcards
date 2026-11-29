@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
@@ -149,6 +150,7 @@ function ListenList() {
             <p>{t('listen.sampleBody')}</p>
           </div>
           <Link className="btn email" to={`/listen/sample/cafe?${query}`}>
+            <ActionIcon name="headphones" />
             {t('listen.startSample')}
           </Link>
         </section>
@@ -212,7 +214,7 @@ function ListenList() {
                 <p className="card-meta">
                   {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
                 </p>
-                <span className="card-action">{t('listen.action')}</span>
+                <span className="card-action"><ActionIcon name="headphones" />{t('listen.action')}</span>
               </Link>
             </div>
           )
@@ -221,6 +223,7 @@ function ListenList() {
       {picked.length > 1 ? (
         <div className="listen-group-bar">
           <button className="btn email" type="button" onClick={playSelected}>
+            <ActionIcon name="headphones" />
             {t('listen.playCount', { count: picked.length })}
           </button>
         </div>
@@ -476,6 +479,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
             <>
               <div className="listen-play-bar">
                 <button className="btn email" type="button" onClick={play}>
+                  <ActionIcon name="headphones" />
                   {t('listen.play')}
                 </button>
               </div>

@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Bu telefonda",
+    "open": "Çevrimdışı",
+    "empty": "Bu telefonda henüz bir şey kayıtlı değil.",
     "lead": "Dinlemek için kayıtlı konuşmaları seçin.",
     "download": "Çevrimdışı için indir",
     "saving": "Kaydediliyor…",

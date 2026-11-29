@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import ActionIcon from '../ActionIcon'
 import { useAuth } from '../auth'
 import {
   isAndroidApp,
@@ -163,6 +164,7 @@ export default function ProPage() {
             </button>
           </div>
           <button className="btn email" type="button" disabled={busy} onClick={subscribe}>
+            <ActionIcon name="star" />
             {t('pro.subscribeCta')}
           </button>
           <p className="card-meta">{t('pro.renewNote')}</p>

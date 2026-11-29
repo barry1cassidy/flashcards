@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "On this phone",
+    "open": "Offline",
+    "empty": "Nothing is saved on this phone yet.",
     "lead": "Choose saved conversations to listen to.",
     "download": "Download for offline",
     "saving": "Saving…",

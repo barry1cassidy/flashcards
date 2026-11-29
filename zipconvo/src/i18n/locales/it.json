@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Su questo telefono",
+    "open": "Offline",
+    "empty": "Non c’è ancora nulla salvato su questo telefono.",
     "lead": "Scegli le conversazioni salvate da ascoltare.",
     "download": "Scarica per l’offline",
     "saving": "Salvataggio…",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
@@ -227,6 +228,7 @@ export default function PracticePage() {
               className="btn email"
               to={`/listen/sample/${slug}?native=${encodeURIComponent(conversation.nativeLanguage)}&target=${encodeURIComponent(conversation.targetLanguage)}`}
             >
+              <ActionIcon name="headphones" />
               {t('practice.listenScene')}
             </Link>
             <Link className="btn google" to="/scenes">
@@ -270,9 +272,11 @@ export default function PracticePage() {
                 <p>{t('cards.count', { count: deck.cardCount })}</p>
                 <div className="conv-cards-actions">
                   <Link className="btn email" to={`/conversations/${id}/cards/study`}>
+                    <ActionIcon name="cards" />
                     {t('cards.study')}
                   </Link>
                   <Link className="btn google" to={`/conversations/${id}/cards/edit`}>
+                    <ActionIcon name="pencil" />
                     {t('cards.edit')}
                   </Link>
                 </div>
@@ -283,6 +287,7 @@ export default function PracticePage() {
                 <p>{t('cards.makeLead')}</p>
                 {makeError ? <p className="error">{translateError(makeError)}</p> : null}
                 <button className="btn email" type="button" disabled={making} onClick={makeDeck}>
+                  <ActionIcon name="plus" />
                   {making ? t('cards.makeBusy') : t('cards.make')}
                 </button>
               </>
@@ -318,10 +323,12 @@ export default function PracticePage() {
           <div className="practice-bar">
             {current?.role === 'you' && !revealed ? (
               <button className="btn email" type="button" onClick={() => setRevealed(true)}>
+                <ActionIcon name="eye" />
                 {t('practice.reveal', { language: languageName(conversation.targetLanguage) })}
               </button>
             ) : (
               <button className="btn email" type="button" onClick={nextTurn}>
+                <ActionIcon name={last ? 'check' : 'arrow'} />
                 {last ? t('practice.finish') : t('practice.next')}
               </button>
             )}

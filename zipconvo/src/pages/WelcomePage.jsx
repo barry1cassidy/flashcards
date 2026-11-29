@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { useAuth } from '../auth'
 import GoogleSignIn from '../GoogleSignIn'
 import { translateError } from '../i18n/errors'
-import { listOfflinePacks, removeOfflinePack } from '../offlinePacks'
+import { listOfflinePacks } from '../offlinePacks'
 
 function GoogleMark() {
   return (
@@ -58,6 +59,25 @@ export default function WelcomePage() {
   const { t } = useTranslation()
   const { user, ready, loginWithGoogle } = useAuth()
   const [error, setError] = useState('')
+  const [hasOffline, setHasOffline] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    listOfflinePacks()
+      .then((packs) => {
+        if (!cancelled) {
+          setHasOffline(packs.length > 0)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setHasOffline(false)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   if (!ready) {
     return <main className="welcome" />
@@ -82,10 +102,18 @@ export default function WelcomePage() {
   return (
     <main className="welcome">
       <header className="brand">
-        <img src="/mark.png?v=7" alt="" width="44" height="44" />
-        <p className="wordmark">
-          <span>Zip</span>CONVO
-        </p>
+        <span className="brand-lockup">
+          <img src="/mark.png?v=7" alt="" width="44" height="44" />
+          <p className="wordmark">
+            <span>Zip</span>CONVO
+          </p>
+        </span>
+        {hasOffline ? (
+          <Link className="offline-nav-btn" to="/offline" aria-label={t('offline.onPhone')}>
+            <ActionIcon name="headphones" />
+            <span>{t('offline.open')}</span>
+          </Link>
+        ) : null}
       </header>
 
       <div className="hello" aria-hidden="true">
@@ -109,8 +137,6 @@ export default function WelcomePage() {
         <p>{t('welcome.lede')}</p>
       </div>
 
-      <SavedOnPhone />
-
       <div className="actions">
         <GoogleSignIn onCredential={onGoogle}>
           <GoogleMark />
@@ -121,107 +147,19 @@ export default function WelcomePage() {
           <div className="auth-path">
             <p>{t('welcome.newHere')}</p>
             <button className="btn email" type="button" onClick={() => navigate('/register')}>
+              <ActionIcon name="user" />
               {t('welcome.email')}
             </button>
           </div>
           <div className="auth-path">
             <p>{t('welcome.haveAccount')}</p>
             <button className="btn google" type="button" onClick={() => navigate('/login')}>
+              <ActionIcon name="login" />
               {t('welcome.logIn')}
             </button>
           </div>
         </div>
       </div>
     </main>
-  )
-}
-
-function SavedOnPhone() {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const [packs, setPacks] = useState([])
-  const [selected, setSelected] = useState([])
-  const [pendingRemove, setPendingRemove] = useState(null)
-
-  useEffect(() => {
-    let cancelled = false
-    listOfflinePacks()
-      .then((found) => {
-        if (cancelled) {
-          return
-        }
-        setPacks(found)
-        setSelected(found.map((pack) => pack.id))
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setPacks([])
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  if (packs.length === 0) {
-    return null
-  }
-
-  function toggle(id) {
-    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
-  }
-
-  async function remove(id) {
-    await removeOfflinePack(id)
-    setPacks((current) => current.filter((pack) => pack.id !== id))
-    setSelected((current) => current.filter((item) => item !== id))
-    setPendingRemove(null)
-  }
-
-  return (
-    <section className="welcome-offline" aria-label={t('offline.onPhone')}>
-      <h2>{t('offline.onPhone')}</h2>
-      <p>{t('offline.lead')}</p>
-      <ul>
-        {packs.map((pack) => (
-          <li key={pack.id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={selected.includes(pack.id)}
-                onChange={() => toggle(pack.id)}
-              />
-              <span>{pack.title}</span>
-            </label>
-            <button className="btn google" type="button" onClick={() => navigate(`/offline/practice/${pack.id}`)}>
-              {t('offline.practice')}
-            </button>
-            {pendingRemove === pack.id ? (
-              <div className="welcome-offline-confirm">
-                <p>{t('offline.removeAsk')}</p>
-                <button className="btn email" type="button" onClick={() => remove(pack.id)}>
-                  {t('offline.remove')}
-                </button>
-                <button className="btn google" type="button" onClick={() => setPendingRemove(null)}>
-                  {t('offline.cancel')}
-                </button>
-              </div>
-            ) : (
-              <button className="text-button" type="button" onClick={() => setPendingRemove(pack.id)}>
-                {t('offline.remove')}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      <button
-        className="btn email"
-        type="button"
-        disabled={selected.length === 0}
-        onClick={() => navigate(`/offline/listen?ids=${selected.join(',')}`)}
-      >
-        {t('offline.listen')}
-      </button>
-    </section>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { rememberIrishClips } from '../hostedSpeech'
 import { languageName } from '../languages'
 import { getOfflinePack } from '../offlinePacks'
@@ -48,7 +49,7 @@ export default function OfflinePracticePage() {
   if (!conversation) {
     return (
       <main className="screen practice">
-        <button className="back" type="button" onClick={() => navigate('/')}>
+        <button className="back" type="button" onClick={() => navigate('/offline')}>
           {t('offline.back')}
         </button>
         <p className="empty">{t('offline.missing')}</p>
@@ -70,14 +71,14 @@ export default function OfflinePracticePage() {
 
   return (
     <main className="screen practice">
-      <button className="back" type="button" onClick={() => navigate('/')}>
+      <button className="back" type="button" onClick={() => navigate('/offline')}>
         {t('offline.back')}
       </button>
       {finished ? (
         <div className="screen-copy">
           <h1>{conversation.title}</h1>
           <p>{t('practice.sampleDone')}</p>
-          <button className="btn email" type="button" onClick={() => navigate('/')}>
+          <button className="btn email" type="button" onClick={() => navigate('/offline')}>
             {t('offline.back')}
           </button>
         </div>
@@ -113,10 +114,12 @@ export default function OfflinePracticePage() {
           <div className="practice-bar">
             {!revealed && shown.at(-1)?.role === 'you' ? (
               <button className="btn email" type="button" onClick={() => setRevealed(true)}>
+                <ActionIcon name="eye" />
                 {t('practice.reveal', { language: languageName(conversation.targetLanguage) })}
               </button>
             ) : (
               <button className="btn email" type="button" onClick={next}>
+                <ActionIcon name={turn + 1 >= turns.length ? 'check' : 'arrow'} />
                 {turn + 1 >= turns.length ? t('practice.finish') : t('practice.next')}
               </button>
             )}

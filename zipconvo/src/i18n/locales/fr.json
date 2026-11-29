@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Sur ce téléphone",
+    "open": "Hors ligne",
+    "empty": "Rien n’est encore enregistré sur ce téléphone.",
     "lead": "Choisissez les conversations enregistrées à écouter.",
     "download": "Télécharger pour le hors-ligne",
     "saving": "Enregistrement…",

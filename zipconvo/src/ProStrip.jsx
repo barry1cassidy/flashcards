@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ActionIcon from './ActionIcon'
 import { useTranslation } from 'react-i18next'
 
 export default function ProStrip() {
@@ -38,6 +39,7 @@ export function StartPro({ compact = false }) {
         </li>
       </ul>
       <Link className="btn upgrade" to="/pro">
+        <ActionIcon name="star" />
         {t('conversations.upgrade')}
       </Link>
     </section>

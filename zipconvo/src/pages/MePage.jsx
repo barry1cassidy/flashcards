@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
@@ -143,6 +144,7 @@ export default function MePage() {
             <input value={name} onChange={(event) => setName(event.target.value)} maxLength={100} required />
           </label>
           <button className="btn email" type="submit" disabled={busy}>
+            <ActionIcon name="check" />
             {t('settings.saveName')}
           </button>
         </form>
@@ -195,6 +197,7 @@ export default function MePage() {
               </label>
             )}
             <button className="btn email" type="submit" disabled={busy}>
+              <ActionIcon name="check" />
               {emailPending ? t('settings.confirmEmail') : t('settings.sendEmailCode')}
             </button>
           </form>
@@ -245,6 +248,7 @@ export default function MePage() {
               />
             </label>
             <button className="btn email" type="submit" disabled={busy}>
+              <ActionIcon name="check" />
               {t('settings.savePassword')}
             </button>
           </form>
@@ -258,6 +262,7 @@ export default function MePage() {
           {t('me.settings')}
         </Link>
         <button className="btn google" type="button" onClick={signOut}>
+          <ActionIcon name="logout" />
           {t('logOut')}
         </button>
       </div>

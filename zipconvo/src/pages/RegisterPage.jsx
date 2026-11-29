@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { useAuth } from '../auth'
 import AuthScreen from './AuthScreen'
 
@@ -42,6 +43,7 @@ export default function RegisterPage() {
       onSubmit={onSubmit}
       action={
         <button className="btn email" type="submit" disabled={busy}>
+          <ActionIcon name="user" />
           {busy ? t('register.busy') : t('register.create')}
         </button>
       }

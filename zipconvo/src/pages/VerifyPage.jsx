@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { useAuth } from '../auth'
 import AuthScreen from './AuthScreen'
 
@@ -53,6 +54,7 @@ export default function VerifyPage() {
       onSubmit={onSubmit}
       action={
         <button className="btn email" type="submit" disabled={busy}>
+          <ActionIcon name="check" />
           {busy ? t('verify.busy') : t('verify.verify')}
         </button>
       }

@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Op deze telefoon",
+    "open": "Offline",
+    "empty": "Er is nog niets opgeslagen op deze telefoon.",
     "lead": "Kies opgeslagen gesprekken om te beluisteren.",
     "download": "Download voor offline",
     "saving": "Opslaan…",

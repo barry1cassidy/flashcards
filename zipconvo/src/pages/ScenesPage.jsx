@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import { api, getCachedUser } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
@@ -491,6 +492,7 @@ export default function ScenesPage() {
         ) : null}
         {error ? <p className="error">{translateError(error)}</p> : null}
         <button className="btn email" type="submit" disabled={busy}>
+          <ActionIcon name="plus" />
           {busy ? t('scenes.writing') : t('scenes.generate')}
         </button>
       </form>

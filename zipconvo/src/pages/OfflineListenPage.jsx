@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import ActionIcon from '../ActionIcon'
 import AudioTrack from '../AudioTrack'
 import { rememberIrishClips } from '../hostedSpeech'
 import { languageName } from '../languages'
@@ -149,7 +150,7 @@ export default function OfflineListenPage() {
 
   return (
     <main className="screen listen-player">
-      <button className="back" type="button" onClick={() => { stop(); navigate('/') }}>
+      <button className="back" type="button" onClick={() => { stop(); navigate('/offline') }}>
         {t('offline.back')}
       </button>
       {conversations === null ? <p className="empty">{t('loading')}</p> : null}
@@ -227,6 +228,7 @@ export default function OfflineListenPage() {
             <>
               <div className="listen-play-bar">
                 <button className="btn email" type="button" onClick={play}>
+                  <ActionIcon name="headphones" />
                   {t('listen.play')}
                 </button>
               </div>

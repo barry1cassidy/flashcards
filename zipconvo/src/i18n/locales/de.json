@@ -24,6 +24,8 @@
   },
   "offline": {
     "onPhone": "Auf diesem Telefon",
+    "open": "Offline",
+    "empty": "Auf diesem Telefon ist noch nichts gespeichert.",
     "lead": "Wähle gespeicherte Gespräche zum Anhören.",
     "download": "Für offline herunterladen",
     "saving": "Wird gespeichert…",
