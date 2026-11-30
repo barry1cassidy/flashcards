@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
+import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
 import { getOfflinePack, saveOfflineConversation } from '../offlinePacks'
+import { isProLicensed } from '../pro'
+import { usePinPractice } from '../scrollPractice'
 import SpeakButton from './SpeakButton'
 
 export default function PracticePage() {
@@ -14,6 +17,8 @@ export default function PracticePage() {
   const sample = Boolean(slug)
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const { user } = useAuth()
+  const pro = isProLicensed(user)
   const [conversation, setConversation] = useState(null)
   const [error, setError] = useState('')
   const [turn, setTurn] = useState(0)
@@ -27,6 +32,8 @@ export default function PracticePage() {
   const [offlinePack, setOfflinePack] = useState(null)
   const [savingOffline, setSavingOffline] = useState(false)
   const [offlineError, setOfflineError] = useState('')
+  const playing = Boolean(conversation) && !rating && !finished
+  const { turnRef, barRef } = usePinPractice(turn, revealed, playing, id || slug || '')
 
   useEffect(() => {
     if (sample || !id) {
@@ -263,43 +270,39 @@ export default function PracticePage() {
               })}
             </p>
           </div>
-          {sample ? null : (
-          <section className="conv-cards">
-            <h2>{t('cards.title')}</h2>
-            {conversation.deckId && deck === undefined ? <p>{t('loading')}</p> : null}
+          {sample || !pro ? null : (
+          <div className="practice-study">
+            {conversation.deckId && deck === undefined ? <p className="empty">{t('loading')}</p> : null}
             {deck ? (
               <>
-                <p>{t('cards.count', { count: deck.cardCount })}</p>
-                <div className="conv-cards-actions">
-                  <Link className="btn email" to={`/conversations/${id}/cards/study`}>
-                    <ActionIcon name="cards" />
-                    {t('cards.study')}
-                  </Link>
-                  <Link className="btn google" to={`/conversations/${id}/cards/edit`}>
-                    <ActionIcon name="pencil" />
-                    {t('cards.edit')}
-                  </Link>
-                </div>
+                <Link className="practice-study-line" to={`/conversations/${id}/cards/study`}>
+                  <ActionIcon name="cards" />
+                  {t('cards.studyCount', { count: deck.cardCount })}
+                </Link>
+                <Link className="practice-study-edit" to={`/conversations/${id}/cards/edit`}>
+                  {t('cards.edit')}
+                </Link>
               </>
             ) : null}
             {deck === null ? (
-              <>
-                <p>{t('cards.makeLead')}</p>
-                {makeError ? <p className="error">{translateError(makeError)}</p> : null}
-                <button className="btn email" type="button" disabled={making} onClick={makeDeck}>
-                  <ActionIcon name="plus" />
-                  {making ? t('cards.makeBusy') : t('cards.make')}
-                </button>
-              </>
+              <button className="practice-study-line" type="button" disabled={making} onClick={makeDeck}>
+                <ActionIcon name="cards" />
+                {making ? t('cards.makeBusy') : t('cards.makeLines')}
+              </button>
             ) : null}
-          </section>
+            {makeError ? <p className="error">{translateError(makeError)}</p> : null}
+          </div>
           )}
           <div className="chat" aria-live="polite">
             {shown.map((item, index) => {
               const yours = item.role === 'you'
               const open = !yours || index < turn || revealed
               return (
-                <article key={`${item.speaker}-${index}`} className={`turn ${yours ? 'you' : 'them'}`}>
+                <article
+                  key={`${item.speaker}-${index}`}
+                  ref={index === turn ? turnRef : null}
+                  className={`turn ${yours ? 'you' : 'them'}`}
+                >
                   <p className="speaker">{item.speaker}</p>
                   {yours ? (
                     <>
@@ -320,7 +323,7 @@ export default function PracticePage() {
               )
             })}
           </div>
-          <div className="practice-bar">
+          <div className="practice-bar" ref={barRef}>
             {current?.role === 'you' && !revealed ? (
               <button className="btn email" type="button" onClick={() => setRevealed(true)}>
                 <ActionIcon name="eye" />

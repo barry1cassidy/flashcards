@@ -31,6 +31,8 @@ export default function LanguageStudioPractice() {
   const [rating, setRating] = useState(false)
   const [saving, setSaving] = useState(false)
   const barRef = useRef(null)
+  const turnRef = useRef(null)
+  const seenPractice = useRef(null)
 
   useEffect(() => {
     if (!pro) {
@@ -62,13 +64,22 @@ export default function LanguageStudioPractice() {
     if (!playing) {
       return undefined
     }
-    function pinLatest() {
-      barRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' })
+    const key = `${id || slug || ''}:${turn}:${revealed}`
+    if (seenPractice.current === key) {
+      return undefined
     }
-    pinLatest()
-    const frame = requestAnimationFrame(pinLatest)
+    const previous = seenPractice.current
+    seenPractice.current = key
+    if (previous == null || !String(previous).startsWith(`${id || slug || ''}:`)) {
+      return undefined
+    }
+    function pin() {
+      scrollPracticeIntoView(turnRef.current, barRef.current)
+    }
+    pin()
+    const frame = requestAnimationFrame(pin)
     return () => cancelAnimationFrame(frame)
-  }, [playing, turn, revealed])
+  }, [playing, turn, revealed, id, slug])
 
   if (!pro) {
     return (
@@ -180,7 +191,11 @@ export default function LanguageStudioPractice() {
               const yours = item.role === 'you'
               const open = !yours || index < turn || revealed
               return (
-                <div key={`${item.speaker}-${index}`} className={`studio-bubble${yours ? ' is-you' : ' is-them'}`}>
+                <div
+                  key={`${item.speaker}-${index}`}
+                  ref={index === turn ? turnRef : null}
+                  className={`studio-bubble${yours ? ' is-you' : ' is-them'}`}
+                >
                   <p className="studio-speaker">{item.speaker}</p>
                   {yours ? (
                     <>
@@ -229,6 +244,57 @@ export default function LanguageStudioPractice() {
       ) : null}
     </div>
   )
+}
+
+function scrollPracticeIntoView(turnNode, barNode) {
+  const anchor = barNode || turnNode
+  if (!anchor) {
+    return
+  }
+  const scroller = scrollingAncestor(anchor)
+  const view = visibleBounds(scroller)
+  const barBottom = anchor.getBoundingClientRect().bottom
+  let delta = barBottom - view.bottom + 16
+  if (turnNode) {
+    const projectedTop = turnNode.getBoundingClientRect().top - Math.max(delta, 0)
+    if (projectedTop < view.top + 8) {
+      delta = turnNode.getBoundingClientRect().top - view.top - 8
+    }
+  }
+  if (Math.abs(delta) <= 1) {
+    return
+  }
+  if (isPageScroller(scroller)) {
+    window.scrollBy(0, delta)
+  } else {
+    scroller.scrollTop += delta
+  }
+}
+
+function isPageScroller(scroller) {
+  return scroller === document.scrollingElement || scroller === document.documentElement || scroller === document.body
+}
+
+function visibleBounds(scroller) {
+  if (isPageScroller(scroller)) {
+    const header = document.querySelector('.app-header')
+    const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0
+    return { top, bottom: window.innerHeight }
+  }
+  const rect = scroller.getBoundingClientRect()
+  return { top: rect.top, bottom: rect.bottom }
+}
+
+function scrollingAncestor(node) {
+  let current = node.parentElement
+  while (current && current !== document.body && current !== document.documentElement) {
+    const overflow = getComputedStyle(current).overflowY
+    if ((overflow === 'auto' || overflow === 'scroll') && current.scrollHeight > current.clientHeight + 1) {
+      return current
+    }
+    current = current.parentElement
+  }
+  return document.scrollingElement || document.documentElement
 }
 
 function StudioLine({ text, lang, emphasis = false, muted = false }) {

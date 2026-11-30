@@ -5,6 +5,7 @@ import ActionIcon from '../ActionIcon'
 import { rememberIrishClips } from '../hostedSpeech'
 import { languageName } from '../languages'
 import { getOfflinePack } from '../offlinePacks'
+import { usePinPractice } from '../scrollPractice'
 import SpeakButton from './SpeakButton'
 
 export default function OfflinePracticePage() {
@@ -15,6 +16,8 @@ export default function OfflinePracticePage() {
   const [turn, setTurn] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [finished, setFinished] = useState(false)
+  const playing = Boolean(conversation) && !finished
+  const { turnRef, barRef } = usePinPractice(turn, revealed, playing, id || '')
 
   useEffect(() => {
     let cancelled = false
@@ -101,7 +104,11 @@ export default function OfflinePracticePage() {
               const yours = item.role === 'you'
               const open = !yours || index < turn || revealed
               return (
-                <article key={`${item.speaker}-${index}`} className={`turn ${yours ? 'you' : 'them'}`}>
+                <article
+                  key={`${item.speaker}-${index}`}
+                  ref={index === turn ? turnRef : null}
+                  className={`turn ${yours ? 'you' : 'them'}`}
+                >
                   <p className="speaker">{item.speaker}</p>
                   <Spoken text={item.nativeText} lang={conversation.nativeLanguage} className="line" />
                   {open ? (
@@ -111,7 +118,7 @@ export default function OfflinePracticePage() {
               )
             })}
           </div>
-          <div className="practice-bar">
+          <div className="practice-bar" ref={barRef}>
             {!revealed && shown.at(-1)?.role === 'you' ? (
               <button className="btn email" type="button" onClick={() => setRevealed(true)}>
                 <ActionIcon name="eye" />
