@@ -26,7 +26,7 @@
     "onPhone": "Bu telefonda",
     "open": "Çevrimdışı",
     "empty": "Bu telefonda henüz bir şey kayıtlı değil.",
-    "lead": "Dinlemek için kayıtlı konuşmaları seçin.",
+    "lead": "Kayıtlı bir konuşmayı çalışın veya dinleyin.",
     "download": "Çevrimdışı için indir",
     "saving": "Kaydediliyor…",
     "saved": "Bu cihazda kayıtlı",
@@ -36,7 +36,8 @@
     "removeAsk": "Bu konuşma bu telefondan kaldırılsın mı?",
     "cancel": "Vazgeç",
     "back": "Geri",
-    "missing": "Bu konuşma bu telefonda yok."
+    "missing": "Bu konuşma bu telefonda yok.",
+    "delete": "Sil"
   },
   "login": {
     "title": "Giriş yap",

@@ -26,7 +26,7 @@
     "onPhone": "Op deze telefoon",
     "open": "Offline",
     "empty": "Er is nog niets opgeslagen op deze telefoon.",
-    "lead": "Kies opgeslagen gesprekken om te beluisteren.",
+    "lead": "Oefen of beluister een opgeslagen gesprek.",
     "download": "Download voor offline",
     "saving": "Opslaan…",
     "saved": "Opgeslagen op dit apparaat",
@@ -36,7 +36,8 @@
     "removeAsk": "Dit gesprek van deze telefoon verwijderen?",
     "cancel": "Annuleren",
     "back": "Terug",
-    "missing": "Dit gesprek staat niet op deze telefoon."
+    "missing": "Dit gesprek staat niet op deze telefoon.",
+    "delete": "Verwijderen"
   },
   "login": {
     "title": "Inloggen",

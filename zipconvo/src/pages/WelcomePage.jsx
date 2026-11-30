@@ -110,8 +110,7 @@ export default function WelcomePage() {
         </span>
         {hasOffline ? (
           <Link className="offline-nav-btn" to="/offline" aria-label={t('offline.onPhone')}>
-            <ActionIcon name="headphones" />
-            <span>{t('offline.open')}</span>
+            <ActionIcon name="download" />
           </Link>
         ) : null}
       </header>

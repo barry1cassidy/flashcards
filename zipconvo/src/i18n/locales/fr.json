@@ -26,7 +26,7 @@
     "onPhone": "Sur ce téléphone",
     "open": "Hors ligne",
     "empty": "Rien n’est encore enregistré sur ce téléphone.",
-    "lead": "Choisissez les conversations enregistrées à écouter.",
+    "lead": "Pratiquez ou écoutez une conversation enregistrée.",
     "download": "Télécharger pour le hors-ligne",
     "saving": "Enregistrement…",
     "saved": "Enregistré sur cet appareil",
@@ -36,7 +36,8 @@
     "removeAsk": "Retirer cette conversation de ce téléphone ?",
     "cancel": "Annuler",
     "back": "Retour",
-    "missing": "Cette conversation n’est pas sur ce téléphone."
+    "missing": "Cette conversation n’est pas sur ce téléphone.",
+    "delete": "Supprimer"
   },
   "login": {
     "title": "Se connecter",

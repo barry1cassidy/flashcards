@@ -246,10 +246,10 @@ export default function PracticePage() {
                 type="button"
                 disabled={savingOffline || !(conversation.turns || []).length}
                 aria-pressed={Boolean(offlinePack)}
+                aria-label={savingOffline ? t('offline.saving') : offlinePack ? t('offline.saved') : t('offline.download')}
                 onClick={downloadOffline}
               >
-                <DownloadIcon />
-                <span>{savingOffline ? t('offline.saving') : offlinePack ? t('offline.saved') : t('offline.download')}</span>
+                <ActionIcon name="download" />
               </button>
             )}
             {offlineError ? <p className="error">{translateError(offlineError)}</p> : null}
@@ -336,16 +336,6 @@ export default function PracticePage() {
         </>
       )}
     </main>
-  )
-}
-
-function DownloadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 4v10" />
-      <path d="M8 10l4 4 4-4" />
-      <path d="M5 18h14" />
-    </svg>
   )
 }
 

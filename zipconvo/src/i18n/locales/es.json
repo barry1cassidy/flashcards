@@ -26,7 +26,7 @@
     "onPhone": "En este teléfono",
     "open": "Sin conexión",
     "empty": "Todavía no hay nada guardado en este teléfono.",
-    "lead": "Elige conversaciones guardadas para escucharlas.",
+    "lead": "Practica o escucha una conversación guardada.",
     "download": "Descargar para usar sin conexión",
     "saving": "Guardando…",
     "saved": "Guardado en este dispositivo",
@@ -36,7 +36,8 @@
     "removeAsk": "¿Quitar esta conversación de este teléfono?",
     "cancel": "Cancelar",
     "back": "Volver",
-    "missing": "Esta conversación no está en este teléfono."
+    "missing": "Esta conversación no está en este teléfono.",
+    "delete": "Eliminar"
   },
   "login": {
     "title": "Entrar",

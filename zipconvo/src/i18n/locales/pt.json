@@ -26,7 +26,7 @@
     "onPhone": "Neste telefone",
     "open": "Offline",
     "empty": "Ainda não há nada salvo neste telefone.",
-    "lead": "Escolha conversas salvas para ouvir.",
+    "lead": "Pratique ou ouça uma conversa salva.",
     "download": "Baixar para usar offline",
     "saving": "Salvando…",
     "saved": "Salvo neste dispositivo",
@@ -36,7 +36,8 @@
     "removeAsk": "Remover esta conversa deste telefone?",
     "cancel": "Cancelar",
     "back": "Voltar",
-    "missing": "Esta conversa não está neste telefone."
+    "missing": "Esta conversa não está neste telefone.",
+    "delete": "Excluir"
   },
   "login": {
     "title": "Entrar",

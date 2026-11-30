@@ -26,7 +26,7 @@
     "onPhone": "Auf diesem Telefon",
     "open": "Offline",
     "empty": "Auf diesem Telefon ist noch nichts gespeichert.",
-    "lead": "Wähle gespeicherte Gespräche zum Anhören.",
+    "lead": "Übe oder höre ein gespeichertes Gespräch.",
     "download": "Für offline herunterladen",
     "saving": "Wird gespeichert…",
     "saved": "Auf diesem Gerät gespeichert",
@@ -36,7 +36,8 @@
     "removeAsk": "Dieses Gespräch von diesem Telefon entfernen?",
     "cancel": "Abbrechen",
     "back": "Zurück",
-    "missing": "Dieses Gespräch ist nicht auf diesem Telefon."
+    "missing": "Dieses Gespräch ist nicht auf diesem Telefon.",
+    "delete": "Löschen"
   },
   "login": {
     "title": "Anmelden",

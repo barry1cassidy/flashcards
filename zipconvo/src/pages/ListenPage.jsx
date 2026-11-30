@@ -249,6 +249,8 @@ function ListenPlayer({ id, sampleSlug, group }) {
   const [error, setError] = useState('')
   const [playback, setPlayback] = useState(null)
   const [optionsOpen, setOptionsOpen] = useState(false)
+  const [grades, setGrades] = useState({})
+  const [gradingId, setGradingId] = useState('')
   const [prefs, setPrefs] = useState(() => listenPrefsFromUser(user))
   const prefsRef = useRef(prefs)
   const sessionRef = useRef(null)
@@ -387,6 +389,25 @@ function ListenPlayer({ id, sampleSlug, group }) {
     session.start()
   }
 
+  async function grade(id, status) {
+    if (gradingId) {
+      return
+    }
+    setGradingId(id)
+    setError('')
+    try {
+      await api(`/api/language-studio/conversations/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      })
+      setGrades((current) => ({ ...current, [id]: status }))
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setGradingId('')
+    }
+  }
+
   function stop() {
     sessionRef.current?.stop()
     sessionRef.current = null
@@ -427,6 +448,38 @@ function ListenPlayer({ id, sampleSlug, group }) {
               <button className="listen-restart" type="button" onClick={play}>
                 {t('listen.again')}
               </button>
+              {sampleSlug ? null : (
+                <div className="listen-grades">
+                  {conversations.map((item) => (
+                    <div key={item.id}>
+                      {conversations.length > 1 ? <h3>{item.title}</h3> : <p>{t('practice.how')}</p>}
+                      {grades[item.id] ? (
+                        <p className="listen-prompt">
+                          {grades[item.id] === 'LEARNED' ? t('grades.learned') : t('grades.practicing')}
+                        </p>
+                      ) : (
+                        <div className="rate-list">
+                          {[
+                            { status: 'LEARNING', label: t('grades.practicing'), hint: t('grades.practicingHint') },
+                            { status: 'LEARNED', label: t('grades.learned'), hint: t('grades.learnedHint') },
+                          ].map((option) => (
+                            <button
+                              key={option.status}
+                              className={`rate-choice grade-${option.status.toLowerCase()}`}
+                              type="button"
+                              disabled={Boolean(gradingId)}
+                              onClick={() => grade(item.id, option.status)}
+                            >
+                              <span>{option.label}</span>
+                              <small>{option.hint}</small>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           ) : active ? (
             <section className="listen-stage" aria-live="polite">

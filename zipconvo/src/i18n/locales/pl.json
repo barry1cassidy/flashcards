@@ -26,7 +26,7 @@
     "onPhone": "Na tym telefonie",
     "open": "Offline",
     "empty": "Na tym telefonie nie ma jeszcze nic zapisanego.",
-    "lead": "Wybierz zapisane rozmowy do odsłuchania.",
+    "lead": "Ćwicz lub odsłuchaj zapisaną rozmowę.",
     "download": "Pobierz do trybu offline",
     "saving": "Zapisywanie…",
     "saved": "Zapisano na tym urządzeniu",
@@ -36,7 +36,8 @@
     "removeAsk": "Usunąć tę rozmowę z tego telefonu?",
     "cancel": "Anuluj",
     "back": "Wstecz",
-    "missing": "Tej rozmowy nie ma na tym telefonie."
+    "missing": "Tej rozmowy nie ma na tym telefonie.",
+    "delete": "Usuń"
   },
   "login": {
     "title": "Zaloguj się",

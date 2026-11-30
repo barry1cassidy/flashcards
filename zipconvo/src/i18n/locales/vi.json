@@ -26,7 +26,7 @@
     "onPhone": "Trên điện thoại này",
     "open": "Ngoại tuyến",
     "empty": "Chưa có gì được lưu trên điện thoại này.",
-    "lead": "Chọn hội thoại đã lưu để nghe.",
+    "lead": "Luyện tập hoặc nghe một hội thoại đã lưu.",
     "download": "Tải để dùng ngoại tuyến",
     "saving": "Đang lưu…",
     "saved": "Đã lưu trên thiết bị này",
@@ -36,7 +36,8 @@
     "removeAsk": "Xóa hội thoại này khỏi điện thoại?",
     "cancel": "Hủy",
     "back": "Quay lại",
-    "missing": "Hội thoại này không có trên điện thoại này."
+    "missing": "Hội thoại này không có trên điện thoại này.",
+    "delete": "Xóa"
   },
   "login": {
     "title": "Đăng nhập",

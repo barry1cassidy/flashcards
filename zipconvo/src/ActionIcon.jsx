@@ -9,6 +9,15 @@ export default function ActionIcon({ name }) {
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
   }
+  if (name === 'download') {
+    return (
+      <svg {...common}>
+        <path d="M12 4v10" />
+        <path d="M8 10l4 4 4-4" />
+        <path d="M5 18h14" />
+      </svg>
+    )
+  }
   if (name === 'headphones') {
     return (
       <svg {...common}>

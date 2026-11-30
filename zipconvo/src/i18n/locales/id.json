@@ -26,7 +26,7 @@
     "onPhone": "Di ponsel ini",
     "open": "Offline",
     "empty": "Belum ada yang tersimpan di ponsel ini.",
-    "lead": "Pilih percakapan tersimpan untuk didengarkan.",
+    "lead": "Latih atau dengarkan percakapan yang tersimpan.",
     "download": "Unduh untuk offline",
     "saving": "Menyimpan…",
     "saved": "Tersimpan di perangkat ini",
@@ -36,7 +36,8 @@
     "removeAsk": "Hapus percakapan ini dari ponsel ini?",
     "cancel": "Batal",
     "back": "Kembali",
-    "missing": "Percakapan ini tidak ada di ponsel ini."
+    "missing": "Percakapan ini tidak ada di ponsel ini.",
+    "delete": "Hapus"
   },
   "login": {
     "title": "Masuk",

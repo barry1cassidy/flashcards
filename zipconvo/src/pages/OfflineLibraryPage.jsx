@@ -15,11 +15,9 @@ export default function OfflineLibraryPage() {
     let cancelled = false
     listOfflinePacks()
       .then((found) => {
-        if (cancelled) {
-          return
+        if (!cancelled) {
+          setPacks(found)
         }
-        setPacks(found)
-        setSelected(found.map((pack) => pack.id))
       })
       .catch(() => {
         if (!cancelled) {
@@ -54,46 +52,66 @@ export default function OfflineLibraryPage() {
       {packs === null ? <p className="empty">{t('loading')}</p> : null}
       {packs && packs.length === 0 ? <p className="empty">{t('offline.empty')}</p> : null}
       {packs && packs.length > 0 ? (
-        <section className="offline-library">
-          <ul>
-            {packs.map((pack) => (
-              <li key={pack.id}>
-                <label>
-                  <input type="checkbox" checked={selected.includes(pack.id)} onChange={() => toggle(pack.id)} />
-                  <span>{pack.title}</span>
-                </label>
-                <button className="btn google" type="button" onClick={() => navigate(`/offline/practice/${pack.id}`)}>
-                  <ActionIcon name="chat" />
-                  {t('offline.practice')}
+        <ul className="offline-library">
+          {packs.map((pack) => {
+            const on = selected.includes(pack.id)
+            return (
+            <li key={pack.id} className={on ? 'is-on' : ''}>
+              <div className="offline-title">
+                <button
+                  className="listen-check"
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={t('listen.select', { title: pack.title })}
+                  onClick={() => toggle(pack.id)}
+                >
+                  <span className="listen-check-mark" aria-hidden="true">
+                    {on ? (
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 12.5l4.2 4.2L19 7.5" />
+                      </svg>
+                    ) : null}
+                  </span>
                 </button>
-                {pendingRemove === pack.id ? (
-                  <div className="offline-confirm">
-                    <p>{t('offline.removeAsk')}</p>
-                    <button className="btn email" type="button" onClick={() => remove(pack.id)}>
-                      {t('offline.remove')}
-                    </button>
-                    <button className="btn google" type="button" onClick={() => setPendingRemove(null)}>
-                      {t('offline.cancel')}
-                    </button>
-                  </div>
-                ) : (
-                  <button className="text-button" type="button" onClick={() => setPendingRemove(pack.id)}>
+                <h2>{pack.title}</h2>
+              </div>
+              {pendingRemove === pack.id ? (
+                <div className="offline-confirm">
+                  <p>{t('offline.removeAsk')}</p>
+                  <button className="btn email" type="button" onClick={() => remove(pack.id)}>
                     {t('offline.remove')}
                   </button>
-                )}
-              </li>
-            ))}
-          </ul>
-          <button
-            className="btn email"
-            type="button"
-            disabled={selected.length === 0}
-            onClick={() => navigate(`/offline/listen?ids=${selected.join(',')}`)}
-          >
+                  <button className="btn google" type="button" onClick={() => setPendingRemove(null)}>
+                    {t('offline.cancel')}
+                  </button>
+                </div>
+              ) : (
+                <div className="offline-actions">
+                  <button className="btn google" type="button" onClick={() => navigate(`/offline/practice/${pack.id}`)}>
+                    <ActionIcon name="chat" />
+                    {t('offline.practice')}
+                  </button>
+                  <button className="btn email" type="button" onClick={() => navigate(`/offline/listen?ids=${pack.id}`)}>
+                    <ActionIcon name="headphones" />
+                    {t('offline.listen')}
+                  </button>
+                  <button className="btn google" type="button" onClick={() => setPendingRemove(pack.id)}>
+                    {t('offline.delete')}
+                  </button>
+                </div>
+              )}
+            </li>
+            )
+          })}
+        </ul>
+      ) : null}
+      {selected.length > 1 ? (
+        <div className="listen-group-bar">
+          <button className="btn email" type="button" onClick={() => navigate(`/offline/listen?ids=${selected.join(',')}`)}>
             <ActionIcon name="headphones" />
-            {t('offline.listen')}
+            {t('listen.playCount', { count: selected.length })}
           </button>
-        </section>
+        </div>
       ) : null}
     </main>
   )
