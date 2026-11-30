@@ -95,23 +95,17 @@ function contextForTap() {
 }
 
 function pop(context) {
-  const length = Math.max(1, Math.floor(context.sampleRate * 0.028))
-  const buffer = context.createBuffer(1, length, context.sampleRate)
-  const data = buffer.getChannelData(0)
-  for (let i = 0; i < length; i += 1) {
-    const fade = Math.exp(-i / (context.sampleRate * 0.0035))
-    data[i] = (Math.random() * 2 - 1) * fade
-  }
-  const source = context.createBufferSource()
-  source.buffer = buffer
-  const filter = context.createBiquadFilter()
-  filter.type = 'bandpass'
-  filter.frequency.value = 1600
-  filter.Q.value = 0.7
+  const t = context.currentTime
+  const tone = context.createOscillator()
   const gain = context.createGain()
-  gain.gain.value = 0.09
-  source.connect(filter)
-  filter.connect(gain)
+  tone.type = 'sine'
+  tone.frequency.setValueAtTime(740, t)
+  tone.frequency.exponentialRampToValueAtTime(260, t + 0.05)
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(0.11, t + 0.008)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09)
+  tone.connect(gain)
   gain.connect(context.destination)
-  source.start()
+  tone.start(t)
+  tone.stop(t + 0.1)
 }
