@@ -80,9 +80,9 @@ textarea {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  border: 1px solid #e6ebf3;
-  background: #fff;
-  color: var(--ink);
+  border: 1.5px solid #5b78e8;
+  background: #eef2ff;
+  color: #5b78e8;
   text-decoration: none;
 }
 
@@ -599,15 +599,37 @@ html[data-theme='dark'] .start-title {
 }
 
 .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   align-self: flex-start;
   min-height: 44px;
-  margin: 0 0 4px -8px;
-  padding: 0 8px;
+  margin: 0 0 4px;
+  padding: 0;
   border: 0;
   background: none;
-  color: #4d618f;
+  color: #5b78e8;
   font-weight: 750;
   cursor: pointer;
+}
+
+.back::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-inline-start: 2px;
+}
+
+.back:disabled {
+  opacity: 0.5;
+}
+
+.cards-confirm .back::before {
+  content: none;
 }
 
 .chat {
@@ -2533,6 +2555,13 @@ html[data-theme='dark'] .listen-check-mark {
   border-color: rgba(244, 246, 251, 0.28);
 }
 
+html[data-theme='dark'] .offline-nav-btn {
+  background: transparent;
+  border-color: #8aa2ff;
+  color: #8aa2ff;
+}
+
+html[data-theme='dark'] .offline-library li,
 html[data-theme='dark'] .conversation-card,
 html[data-theme='dark'] .scene-card,
 html[data-theme='dark'] .scene-own,
@@ -3007,7 +3036,8 @@ html[data-theme='dark'] .turn.you {
 }
 
 html[data-theme='dark'] .turn .speaker,
-html[data-theme='dark'] .back {
+html[data-theme='dark'] .back,
+html[data-theme='dark'] .offline-langs {
   color: #c5d0ff;
 }
 
@@ -3108,9 +3138,12 @@ html[data-theme='dark'] .listen-transport button.is-primary {
 }
 
 .offline-library {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .offline-library ul {
@@ -3125,7 +3158,14 @@ html[data-theme='dark'] .listen-transport button.is-primary {
 .offline-library li {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  padding: 8px 14px 14px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.offline-library li.is-on {
+  box-shadow: inset 0 0 0 2px #7c97f6;
 }
 
 .offline-library label {
@@ -3151,6 +3191,20 @@ html[data-theme='dark'] .listen-transport button.is-primary {
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.offline-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.offline-langs {
+  margin: 0;
+  color: #4d618f;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .offline-library li.is-on .listen-check-mark {

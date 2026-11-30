@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
+import { languageName } from '../languages'
 import { listOfflinePacks, removeOfflinePack } from '../offlinePacks'
 
 export default function OfflineLibraryPage() {
@@ -73,7 +74,12 @@ export default function OfflineLibraryPage() {
                     ) : null}
                   </span>
                 </button>
-                <h2>{pack.title}</h2>
+                <div className="offline-heading">
+                  <h2>{pack.title}</h2>
+                  <p className="offline-langs">
+                    {languageName(pack.nativeLanguage)} → {languageName(pack.targetLanguage)}
+                  </p>
+                </div>
               </div>
               {pendingRemove === pack.id ? (
                 <div className="offline-confirm">
