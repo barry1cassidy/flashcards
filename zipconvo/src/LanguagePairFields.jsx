@@ -10,6 +10,7 @@ export default function LanguagePairFields({ native, target, onNative, onTarget 
       <ChoiceMenu
         id="i-speak"
         className="field"
+        accent
         label={t('start.iSpeak')}
         value={native}
         options={options}
@@ -18,6 +19,7 @@ export default function LanguagePairFields({ native, target, onNative, onTarget 
       <ChoiceMenu
         id="im-learning"
         className="field"
+        accent
         label={t('start.imLearning')}
         value={target}
         options={options}

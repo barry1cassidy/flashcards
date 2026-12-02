@@ -151,13 +151,14 @@ export default function ConversationsPage() {
       </div>
 
       <section className="home-band home-band-study">
-        <StarterShelf pair={savedPair} />
+        <StarterShelf pair={savedPair} showPair={pairs.length < 2} />
       </section>
 
       {pairs.length > 1 ? (
         <ChoiceMenu
           id="conversation-pair"
           className="field"
+          accent
           label={t('conversations.languagePair')}
           value={pairKey}
           options={pairs.map((pair) => ({
@@ -333,14 +334,16 @@ function StartHome({ pro, pair }) {
   )
 }
 
-function StarterShelf({ pair }) {
+function StarterShelf({ pair, showPair = true }) {
   const { t } = useTranslation()
   return (
     <div className="starter-shelf is-home">
-      <Link className="start-choice is-pair" to="/languages">
-        <strong>{languageName(pair.nativeLanguage)} → {languageName(pair.targetLanguage)}</strong>
-        <span>{t('start.changeLanguages')}</span>
-      </Link>
+      {showPair ? (
+        <Link className="start-choice is-pair" to="/languages">
+          <strong>{languageName(pair.nativeLanguage)} → {languageName(pair.targetLanguage)}</strong>
+          <span>{t('start.changeLanguages')}</span>
+        </Link>
+      ) : null}
       <div className="starter-actions">
         <Link className="start-choice is-words" to="/words">
           <strong>{t('start.firstWords')}</strong>

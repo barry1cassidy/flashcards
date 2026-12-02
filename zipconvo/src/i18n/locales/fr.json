@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Retour aux conversations",
-    "how": "Comment s’est passée cette conversation ?",
-    "gradeWhole": "{{title}}. Notez toute la scène, pas chaque réplique.",
-    "note": "Entièrement apprise est celle qui reste avec vous. Une conversation plus tard peut ramener ces mots. Je m’entraîne encore garde la scène dans la liste que vous travaillez.",
+    "how": "Comment ça s’est passé ?",
+    "gradeWhole": "Notez toute la scène, pas chaque réplique.",
+    "note": "Les conversations maîtrisées peuvent être choisies quand vous créez une nouvelle conversation. Je m’entraîne encore garde celle-ci dans la liste que vous travaillez encore.",
     "turn": "Tour {{current}} sur {{total}}. Vous jouez {{role}}. {{native}} est le sens ; {{target}} est la réplique à dire.",
     "sayThenReveal": "Dites le {{language}}, puis révélez.",
     "reveal": "Révéler le {{language}}",

@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Volver a las conversaciones",
-    "how": "¿Cómo te fue esa conversación?",
-    "gradeWhole": "{{title}}. Califica la escena entera, no cada frase.",
-    "note": "Totalmente aprendida es la que se queda contigo. Una conversación posterior puede recuperar esas palabras. Sigo practicando deja la escena en la lista que estás repasando.",
+    "how": "¿Cómo te fue?",
+    "gradeWhole": "Califica la escena entera, no cada frase.",
+    "note": "Las conversaciones dominadas se pueden elegir al crear una conversación nueva. Sigo practicando deja esta en la lista en la que todavía trabajas.",
     "turn": "Turno {{current}} de {{total}}. Tú eres {{role}}. {{native}} es el significado; {{target}} es la frase que hay que decir.",
     "sayThenReveal": "Di el {{language}} y luego revela.",
     "reveal": "Revelar {{language}}",

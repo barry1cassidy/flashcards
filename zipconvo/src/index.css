@@ -375,6 +375,14 @@ html[data-theme='dark'] .start-title {
   line-height: 1.4;
 }
 
+.screen-copy p.rate-scene {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -461,22 +469,33 @@ html[data-theme='dark'] .start-title {
 }
 
 .listen-row {
-  flex-direction: row;
+  position: relative;
+  flex-direction: column;
   align-items: stretch;
   gap: 0;
   padding: 0;
+  overflow: hidden;
+}
+
+.listen-row.is-on {
+  box-shadow: 0 0 0 2px #7c97f6;
 }
 
 .listen-check {
-  flex-shrink: 0;
-  width: 52px;
-  min-height: 44px;
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  inset-inline-start: 8px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  background: transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
   color: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
+  box-shadow: 0 1px 4px rgba(27, 36, 51, 0.18);
 }
 
 .listen-check-mark {
@@ -504,15 +523,16 @@ html[data-theme='dark'] .start-title {
 }
 
 .listen-row-main {
-  flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 16px 16px 16px 0;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
+}
+
+.listen-row .conversation-scene,
+.listen-row .conversation-cover {
+  height: 88px;
 }
 
 .listen-group-bar {
@@ -556,15 +576,22 @@ html[data-theme='dark'] .start-title {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
 }
 
 .card-title h2 {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
   font-size: 18px;
   letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .pill {
+  flex-shrink: 0;
   padding: 3px 8px;
   border-radius: 999px;
   background: #e7edff;
@@ -1766,6 +1793,56 @@ button.start-more {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.choice-field.is-accent .choice-trigger,
+.choice-field.is-accent .choice-option.is-selected {
+  border-color: transparent;
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.choice-field.is-accent .choice-trigger:hover,
+.choice-field.is-accent .choice-trigger[aria-expanded='true'],
+.choice-field.is-accent .choice-option.is-selected:hover,
+.choice-field.is-accent .choice-option.is-selected:focus-visible {
+  border-color: transparent;
+  background: #e4e9ff;
+  filter: brightness(1.04);
+}
+
+.choice-field.is-accent .choice-chevron,
+.choice-field.is-accent .choice-trigger .choice-check,
+.choice-field.is-accent .choice-option.is-selected .choice-check {
+  color: #2c3a66;
+  stroke: currentColor;
+}
+
+.choice-field.is-accent .choice-list {
+  gap: 2px;
+}
+
+.choice-field.is-accent .choice-option + .choice-option {
+  box-shadow: none;
+}
+
+html[data-theme='dark'] .choice-field.is-accent .choice-trigger,
+html[data-theme='dark'] .choice-field.is-accent .choice-option.is-selected {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .choice-field.is-accent .choice-trigger:hover,
+html[data-theme='dark'] .choice-field.is-accent .choice-trigger[aria-expanded='true'],
+html[data-theme='dark'] .choice-field.is-accent .choice-option.is-selected:hover,
+html[data-theme='dark'] .choice-field.is-accent .choice-option.is-selected:focus-visible {
+  background: #2c3a66;
+}
+
+html[data-theme='dark'] .choice-field.is-accent .choice-chevron,
+html[data-theme='dark'] .choice-field.is-accent .choice-trigger .choice-check,
+html[data-theme='dark'] .choice-field.is-accent .choice-option.is-selected .choice-check {
+  color: #c5d0ff;
 }
 
 .error {

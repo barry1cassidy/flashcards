@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Terug naar gesprekken",
-    "how": "Hoe ging dat gesprek?",
-    "gradeWhole": "{{title}}. Beoordeel de hele scène, niet elke zin.",
-    "note": "Helemaal geleerd is degene die bij je blijft. Een later gesprek kan die woorden terugbrengen. Nog aan het oefenen houdt de scène in de lijst die je doorwerkt.",
+    "how": "Hoe ging het?",
+    "gradeWhole": "Beoordeel de hele scène, niet elke zin.",
+    "note": "Beheerste gesprekken kun je kiezen als je een nieuw gesprek maakt. Nog aan het oefenen houdt deze in de lijst waar je nog aan werkt.",
     "turn": "Beurt {{current}} van {{total}}. Jij speelt {{role}}. {{native}} is de betekenis; {{target}} is de zin om te zeggen.",
     "sayThenReveal": "Zeg het {{language}} en onthul daarna.",
     "reveal": "{{language}} onthullen",

@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Konuşmalara dön",
-    "how": "O konuşma nasıldı?",
-    "gradeWhole": "{{title}}. Her satırı değil, sahnenin tamamını değerlendir.",
-    "note": "Tam öğrenildi, yanında kalanıdır. Sonraki bir konuşma o sözcükleri geri getirebilir. Hâlâ pratik yapıyorum, sahneyi üzerinde çalıştığın listede tutar.",
+    "how": "Nasıl geçti?",
+    "gradeWhole": "Her satırı değil, sahnenin tamamını değerlendir.",
+    "note": "Tam öğrenilen konuşmalar, yeni bir konuşma oluştururken seçilebilir. Hâlâ pratik yapıyorum, bunu hâlâ üzerinde çalıştığın listede tutar.",
     "turn": "Tur {{current}} / {{total}}. {{role}} rolündesin. {{native}} anlamdır; {{target}} söylenecek cümledir.",
     "sayThenReveal": "{{language}} söyle, sonra göster.",
     "reveal": "{{language}} göster",

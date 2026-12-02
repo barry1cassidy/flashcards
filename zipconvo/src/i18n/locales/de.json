@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Zurück zu den Gesprächen",
-    "how": "Wie lief dieses Gespräch?",
-    "gradeWhole": "{{title}}. Bewerte die ganze Szene, nicht jede Zeile.",
-    "note": "Vollständig gelernt bleibt bei dir. Ein späteres Gespräch kann diese Wörter zurückbringen. Noch am Üben lässt die Szene in der Liste, die du durcharbeitest.",
+    "how": "Wie lief es?",
+    "gradeWhole": "Bewerte die ganze Szene, nicht jede Zeile.",
+    "note": "Beherrschte Gespräche kannst du auswählen, wenn du ein neues Gespräch erstellst. Noch am Üben lässt dieses in der Liste, an der du noch arbeitest.",
     "turn": "Zug {{current}} von {{total}}. Du spielst {{role}}. {{native}} ist die Bedeutung; {{target}} ist der Satz, den du sagen sollst.",
     "sayThenReveal": "Sag das {{language}}, dann aufdecken.",
     "reveal": "{{language}} aufdecken",

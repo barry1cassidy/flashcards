@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Về danh sách hội thoại",
-    "how": "Cuộc hội thoại đó thế nào?",
-    "gradeWhole": "{{title}}. Đánh giá cả cảnh, không phải từng câu.",
-    "note": "Đã học vững là phần ở lại với bạn. Một hội thoại sau có thể đưa những từ đó trở lại. Vẫn đang luyện giữ cảnh trong danh sách bạn đang xem.",
+    "how": "Thế nào rồi?",
+    "gradeWhole": "Đánh giá cả cảnh, không phải từng câu.",
+    "note": "Hội thoại đã học vững có thể được chọn khi bạn tạo hội thoại mới. Vẫn đang luyện giữ hội thoại này trong danh sách bạn vẫn đang luyện.",
     "turn": "Lượt {{current}} / {{total}}. Bạn đóng {{role}}. {{native}} là nghĩa; {{target}} là câu cần nói.",
     "sayThenReveal": "Nói bằng {{language}}, rồi hiện ra.",
     "reveal": "Hiện {{language}}",

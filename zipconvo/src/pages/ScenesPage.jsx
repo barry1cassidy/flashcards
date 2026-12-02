@@ -169,6 +169,7 @@ export default function ScenesPage() {
           <div className="scene-langs">
             <ChoiceMenu
               id="sample-native"
+              accent
               label={t('scenes.iSpeak')}
               value={sampleNative}
               options={sampleLanguages.map((language) => ({ value: language.code, label: language.name }))}
@@ -176,6 +177,7 @@ export default function ScenesPage() {
             />
             <ChoiceMenu
               id="sample-target"
+              accent
               label={t('scenes.learning')}
               value={sampleTarget}
               options={sampleLanguages.map((language) => ({ value: language.code, label: language.name }))}
@@ -335,6 +337,7 @@ export default function ScenesPage() {
         <div className="scene-langs">
           <ChoiceMenu
             id="scene-native"
+            accent
             label={t('scenes.iSpeak')}
             value={nativeLanguage}
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
@@ -346,6 +349,7 @@ export default function ScenesPage() {
           />
           <ChoiceMenu
             id="scene-target"
+            accent
             label={t('scenes.learning')}
             value={targetLanguage}
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}

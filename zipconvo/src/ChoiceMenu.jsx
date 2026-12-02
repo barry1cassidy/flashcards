@@ -10,6 +10,7 @@ export default function ChoiceMenu({
   onChange,
   disabled = false,
   className = '',
+  accent = false,
 }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
@@ -124,7 +125,7 @@ export default function ChoiceMenu({
       : { 'aria-label': spokenName.join(', ') }
 
   return (
-    <div className={`choice-field${className ? ` ${className}` : ''}`} ref={rootRef}>
+    <div className={`choice-field${accent ? ' is-accent' : ''}${className ? ` ${className}` : ''}`} ref={rootRef}>
       {label ? (
         <label id={labelId} htmlFor={id}>
           {label}
@@ -149,6 +150,11 @@ export default function ChoiceMenu({
         <span className="choice-value" id={valueId}>
           {currentLabel}
         </span>
+        {accent && selected ? (
+          <svg className="choice-check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        ) : null}
         <span className="choice-chevron" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M6 9l6 6 6-6" />

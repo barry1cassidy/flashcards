@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "返回对话",
-    "how": "这段对话怎么样？",
-    "gradeWhole": "{{title}}。给整段场景打分，而不是每一句。",
-    "note": "完全学会的会留在你这里。以后的对话可以把这些词带回来。仍在练习会把场景留在你正在过的列表里。",
+    "how": "这次怎么样？",
+    "gradeWhole": "给整段场景打分，而不是每一句。",
+    "note": "完全学会的对话可以在创建新对话时选用。仍在练习会把这条留在你还在练习的列表里。",
     "turn": "第 {{current}} 轮，共 {{total}} 轮。你扮演{{role}}。{{native}}是意思；{{target}}是要说的句子。",
     "sayThenReveal": "先说{{language}}，再显示。",
     "reveal": "显示{{language}}",

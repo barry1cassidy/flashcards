@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Voltar às conversas",
-    "how": "Como foi essa conversa?",
-    "gradeWhole": "{{title}}. Avalie a cena inteira, não cada fala.",
-    "note": "Totalmente aprendida é a que fica com você. Uma conversa depois pode trazer essas palavras de volta. Ainda praticando deixa a cena na lista que você está percorrendo.",
+    "how": "Como foi?",
+    "gradeWhole": "Avalie a cena inteira, não cada fala.",
+    "note": "Conversas dominadas podem ser escolhidas quando você cria uma conversa nova. Ainda praticando deixa esta na lista em que você ainda está trabalhando.",
     "turn": "Turno {{current}} de {{total}}. Você faz o papel de {{role}}. {{native}} é o significado; {{target}} é a fala para dizer.",
     "sayThenReveal": "Diga o {{language}} e depois revele.",
     "reveal": "Revelar {{language}}",

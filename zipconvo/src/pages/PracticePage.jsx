@@ -205,7 +205,8 @@ export default function PracticePage() {
         <div className="rate">
           <div className="screen-copy">
             <h1>{t('practice.how')}</h1>
-            <p>{t('practice.gradeWhole', { title: conversation.title })}</p>
+            <p className="rate-scene">{conversation.title}</p>
+            <p>{t('practice.gradeWhole')}</p>
           </div>
           <div className="rate-list">
             {[

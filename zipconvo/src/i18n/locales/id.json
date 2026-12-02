@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Kembali ke percakapan",
-    "how": "Bagaimana percakapan itu?",
-    "gradeWhole": "{{title}}. Nilai seluruh adegan, bukan setiap baris.",
-    "note": "Sudah dikuasai adalah yang tetap bersama Anda. Percakapan berikutnya bisa mengembalikan kata-kata itu. Masih berlatih menyimpan adegan di daftar yang sedang Anda kerjakan.",
+    "how": "Bagaimana hasilnya?",
+    "gradeWhole": "Nilai seluruh adegan, bukan setiap baris.",
+    "note": "Percakapan yang sudah dikuasai bisa dipilih saat Anda membuat percakapan baru. Masih berlatih menyimpan yang ini di daftar yang masih Anda kerjakan.",
     "turn": "Giliran {{current}} dari {{total}}. Anda berperan sebagai {{role}}. {{native}} adalah artinya; {{target}} adalah kalimat yang diucapkan.",
     "sayThenReveal": "Ucapkan dalam {{language}}, lalu tampilkan.",
     "reveal": "Tampilkan {{language}}",

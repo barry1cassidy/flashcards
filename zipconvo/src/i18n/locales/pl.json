@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Wróć do rozmów",
-    "how": "Jak poszła ta rozmowa?",
-    "gradeWhole": "{{title}}. Oceń całą scenę, nie każdą kwestię.",
-    "note": "W pełni opanowana zostaje z tobą. Późniejsza rozmowa może przywrócić te słowa. Nadal ćwiczę zostawia scenę na liście, którą przerabiasz.",
+    "how": "Jak poszło?",
+    "gradeWhole": "Oceń całą scenę, nie każdą kwestię.",
+    "note": "Opanowane rozmowy można wybrać, gdy tworzysz nową rozmowę. Nadal ćwiczę zostawia tę na liście, nad którą jeszcze pracujesz.",
     "turn": "Tura {{current}} z {{total}}. Grasz {{role}}. {{native}} to znaczenie; {{target}} to kwestia do powiedzenia.",
     "sayThenReveal": "Powiedz po {{language}}, a potem odkryj.",
     "reveal": "Odkryj {{language}}",

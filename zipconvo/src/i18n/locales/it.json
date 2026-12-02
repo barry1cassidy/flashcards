@@ -200,9 +200,9 @@
   },
   "practice": {
     "backToList": "Torna alle conversazioni",
-    "how": "Com’è andata quella conversazione?",
-    "gradeWhole": "{{title}}. Valuta l’intera scena, non ogni battuta.",
-    "note": "Pienamente imparata è quella che resta con te. Una conversazione successiva può riportare quelle parole. Sto ancora praticando lascia la scena nell’elenco che stai ripassando.",
+    "how": "Com’è andata?",
+    "gradeWhole": "Valuta l’intera scena, non ogni battuta.",
+    "note": "Le conversazioni padroneggiate si possono scegliere quando crei una nuova conversazione. Sto ancora praticando tiene questa nell’elenco su cui stai ancora lavorando.",
     "turn": "Turno {{current}} di {{total}}. Interpreti {{role}}. {{native}} è il significato; {{target}} è la battuta da dire.",
     "sayThenReveal": "Di’ il {{language}}, poi rivela.",
     "reveal": "Rivela {{language}}",

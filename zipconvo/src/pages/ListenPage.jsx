@@ -13,7 +13,9 @@ import AudioTrack from '../AudioTrack'
 import ListenOptions, { ListenOptionsToggle, listenPrefsSummary } from './ListenOptions'
 import { createListenSession } from '../listenSession'
 import { canListenSpeak } from '../listenSpeech'
-import { placeLabel, SAMPLE_LANGUAGES, samplePairOk } from '../studio'
+import ConversationCover from '../ConversationCover'
+import { customCover } from '../covers'
+import { placeLabel, SAMPLE_LANGUAGES, samplePairOk, sceneImage } from '../studio'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
 
@@ -173,6 +175,7 @@ function ListenList() {
         <ChoiceMenu
           id="listen-pair"
           className="field"
+          accent
           label={t('conversations.languagePair')}
           value={pairKey}
           options={pairs.map((pair) => ({
@@ -192,8 +195,10 @@ function ListenList() {
       <div className="conversation-list">
         {items.map((item) => {
           const on = selected.includes(item.id)
+          const image = sceneImage(item.scenario)
+          const cover = image ? null : customCover(item.id)
           return (
-            <div key={item.id} className={`conversation-card listen-row${on ? ' is-on' : ''}`}>
+            <div key={item.id} className={`conversation-card listen-row has-scene${on ? ' is-on' : ''}`}>
               <button
                 className="listen-check"
                 type="button"
@@ -210,14 +215,19 @@ function ListenList() {
                 </span>
               </button>
               <Link className="listen-row-main" to={`/listen/${item.id}`}>
-                <div className="card-title">
-                  <h2>{item.title}</h2>
-                  <span className="pill">{item.level}</span>
+                {image ? <img className="conversation-scene" src={image} alt="" /> : (
+                  <ConversationCover motif={cover.motif} palette={cover.palette} />
+                )}
+                <div className="card-copy">
+                  <div className="card-title">
+                    <h2>{item.title}</h2>
+                    <span className="pill">{item.level}</span>
+                  </div>
+                  <p className="card-meta">
+                    {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
+                  </p>
+                  <span className="card-action"><ActionIcon name="headphones" />{t('listen.action')}</span>
                 </div>
-                <p className="card-meta">
-                  {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
-                </p>
-                <span className="card-action"><ActionIcon name="headphones" />{t('listen.action')}</span>
               </Link>
             </div>
           )
