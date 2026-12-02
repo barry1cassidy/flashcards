@@ -43,8 +43,6 @@ public final class StudioSampleLanguages {
         if (nativeLanguage == null || targetLanguage == null || nativeLanguage.equalsIgnoreCase(targetLanguage)) {
             return false;
         }
-        boolean nativeEnglish = ENGLISH.equals(nativeLanguage);
-        boolean targetEnglish = ENGLISH.equals(targetLanguage);
-        return nativeEnglish != targetEnglish && supported(nativeLanguage) && supported(targetLanguage);
+        return supported(nativeLanguage) && supported(targetLanguage);
     }
 }

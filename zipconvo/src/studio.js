@@ -46,9 +46,7 @@ export function samplePairOk(nativeLanguage, targetLanguage) {
   if (!nativeLanguage || !targetLanguage || nativeLanguage === targetLanguage) {
     return false
   }
-  const nativeEnglish = nativeLanguage === 'en-US'
-  const targetEnglish = targetLanguage === 'en-US'
-  return nativeEnglish !== targetEnglish && SAMPLE_LANGUAGES.includes(nativeLanguage) && SAMPLE_LANGUAGES.includes(targetLanguage)
+  return SAMPLE_LANGUAGES.includes(nativeLanguage) && SAMPLE_LANGUAGES.includes(targetLanguage)
 }
 
 export function placeLabel(scenario) {

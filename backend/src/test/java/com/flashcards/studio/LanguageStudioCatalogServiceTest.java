@@ -54,10 +54,10 @@ class LanguageStudioCatalogServiceTest {
     }
 
     @Test
-    void samplesAreToAndFromEnglish() {
-        ApiException error = assertThrows(ApiException.class, () -> catalogService.list(USER_ID, "es-ES", "fr-FR"));
+    void samplesRejectLanguagesOutsideTheCatalog() {
+        ApiException error = assertThrows(ApiException.class, () -> catalogService.list(USER_ID, "sv-SE", "fr-FR"));
         assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
-        assertEquals("Samples are to and from English", error.getMessage());
+        assertEquals("Sample scenes aren't available for this language pair", error.getMessage());
     }
 
     @Test

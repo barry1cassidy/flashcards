@@ -239,9 +239,15 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
         <div className="study-session">
           <div className="flip-stage">
             <div className="flip-toolbar">
-              <p className="flip-kicker">
-                {flipped ? languageName(targetLanguage) : languageName(nativeLanguage)}
-              </p>
+              <div className="card-heading">
+                <p className="flip-kicker">
+                  {flipped ? languageName(targetLanguage) : languageName(nativeLanguage)}
+                </p>
+                <SpeakButton
+                  text={flipped ? card.back : card.front}
+                  lang={flipped ? targetLanguage : nativeLanguage}
+                />
+              </div>
               {card.hint ? (
                 <button className="hint-btn" type="button" onClick={() => setHintOpen((open) => !open)}>
                   {hintOpen ? t('cards.hideHint') : t('cards.showHint')}
@@ -267,21 +273,12 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
                     }
                   }}
                 >
-                  <div className="flip-speak-row">
-                    <strong>{card.front}</strong>
-                    <SpeakButton text={card.front} lang={nativeLanguage} />
-                  </div>
+                  <strong>{card.front}</strong>
                   <span className="flip-cue">{t('cards.tap')}</span>
                 </div>
                 <div className="flip-face flip-face-back" aria-hidden={!flipped}>
-                  <div className="flip-speak-row">
-                    <p className="flip-prompt">{card.front}</p>
-                    <SpeakButton text={card.front} lang={nativeLanguage} />
-                  </div>
-                  <div className="flip-speak-row">
-                    <strong>{card.back}</strong>
-                    <SpeakButton text={card.back} lang={targetLanguage} />
-                  </div>
+                  <p className="flip-prompt">{card.front}</p>
+                  <strong>{card.back}</strong>
                 </div>
               </div>
             </div>

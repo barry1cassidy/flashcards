@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 import { Preferences } from '@capacitor/preferences'
+import { LANGUAGES } from './languages'
 
 const STORAGE_KEY = 'zipconvo.languagePair'
 
@@ -76,6 +77,13 @@ export function restoreLanguagePair() {
     window.setTimeout(resolve, 1500)
   })
   return Promise.race([restore, timeout])
+}
+
+export function defaultLanguagePair(locale) {
+  const code = String(locale || 'en').slice(0, 2).toLowerCase()
+  const native = LANGUAGES.find((language) => language.code.toLowerCase().startsWith(code))?.code || 'en-US'
+  const target = native === 'en-US' ? 'es-ES' : 'en-US'
+  return { nativeLanguage: native, targetLanguage: target }
 }
 
 export function pickLanguagePair(pairs, saved) {

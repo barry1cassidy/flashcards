@@ -14,8 +14,9 @@ class StudioSampleLanguagesTest {
     }
 
     @Test
-    void rejectsPairsWithoutEnglish() {
-        assertFalse(StudioSampleLanguages.supportedPair("es-ES", "fr-FR"));
+    void allowsAnyTwoSampleLanguages() {
+        assertTrue(StudioSampleLanguages.supportedPair("es-ES", "fr-FR"));
+        assertTrue(StudioSampleLanguages.supportedPair("es-ES", "zh-CN"));
         assertFalse(StudioSampleLanguages.supportedPair("en-US", "en-US"));
         assertFalse(StudioSampleLanguages.supportedPair("sv-SE", "en-US"));
     }

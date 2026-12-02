@@ -14,9 +14,12 @@ const TAP_SELECTOR = [
   'summary',
 ].join(',')
 
+const MOVE_LIMIT = 12
+
 let installed = false
 let audio
 let lastAt = 0
+let gesture = null
 
 export function installTapSound() {
   if (installed || !Capacitor.isNativePlatform()) {
@@ -24,15 +27,60 @@ export function installTapSound() {
   }
   installed = true
   document.addEventListener('pointerdown', onPointerDown, true)
+  document.addEventListener('pointermove', onPointerMove, true)
+  document.addEventListener('pointerup', onPointerUp, true)
+  document.addEventListener('pointercancel', onPointerCancel, true)
   document.addEventListener('keydown', onKeyDown, true)
   document.addEventListener('change', onChange, true)
 }
 
 function onPointerDown(event) {
-  if (event.button !== 0 || !tapped(event.target)) {
+  if (event.button !== 0 || !event.isPrimary) {
+    return
+  }
+  if (!tapped(event.target)) {
+    gesture = null
+    return
+  }
+  gesture = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+  }
+}
+
+function onPointerMove(event) {
+  if (!gesture || event.pointerId !== gesture.id) {
+    return
+  }
+  if (moved(event)) {
+    gesture = null
+  }
+}
+
+function onPointerUp(event) {
+  if (!gesture || event.pointerId !== gesture.id) {
+    return
+  }
+  const scrolled = moved(event)
+  gesture = null
+  if (scrolled || !tapped(event.target)) {
     return
   }
   play()
+}
+
+function onPointerCancel(event) {
+  if (!gesture || event.pointerId !== gesture.id) {
+    return
+  }
+  gesture = null
+}
+
+function moved(event) {
+  const dx = event.clientX - gesture.x
+  const dy = event.clientY - gesture.y
+  return dx * dx + dy * dy > MOVE_LIMIT * MOVE_LIMIT
 }
 
 function onKeyDown(event) {

@@ -11,6 +11,11 @@ import SettingsPage from './pages/SettingsPage'
 import OfflineLibraryPage from './pages/OfflineLibraryPage'
 import OfflineListenPage from './pages/OfflineListenPage'
 import OfflinePracticePage from './pages/OfflinePracticePage'
+import OnboardingPage from './pages/OnboardingPage'
+import LanguagesPage from './pages/LanguagesPage'
+import FirstWordsPage from './pages/FirstWordsPage'
+import StarterPage from './pages/StarterPage'
+import StarterStudyPage from './pages/StarterStudyPage'
 import PracticePage from './pages/PracticePage'
 import RegisterPage from './pages/RegisterPage'
 import ScenesPage from './pages/ScenesPage'
@@ -30,6 +35,12 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
           <Route path="/conversations" element={<ConversationsPage />} />
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route path="/languages" element={<LanguagesPage />} />
+          <Route path="/words" element={<FirstWordsPage />} />
+          <Route path="/words/study" element={<StarterStudyPage />} />
+          <Route path="/starter" element={<StarterPage />} />
+          <Route path="/starter/:deck" element={<StarterStudyPage />} />
           <Route path="/conversations/:id" element={<PracticePage />} />
           <Route path="/conversations/:id/cards" element={<ConversationCardsPage />} />
           <Route path="/conversations/:id/cards/study" element={<ConversationCardsPage />} />

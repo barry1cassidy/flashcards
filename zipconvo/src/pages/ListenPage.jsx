@@ -13,7 +13,7 @@ import AudioTrack from '../AudioTrack'
 import ListenOptions, { ListenOptionsToggle, listenPrefsSummary } from './ListenOptions'
 import { createListenSession } from '../listenSession'
 import { canListenSpeak } from '../listenSpeech'
-import { placeLabel, SAMPLE_LANGUAGES } from '../studio'
+import { placeLabel, SAMPLE_LANGUAGES, samplePairOk } from '../studio'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
 
@@ -134,8 +134,11 @@ function ListenList() {
   const picked = items.filter((item) => selected.includes(item.id))
 
   if (!loading && !error && pairs.length === 0) {
-    const target = sampleTargetFor(i18n.language)
-    const query = `native=en-US&target=${encodeURIComponent(target)}`
+    const saved = readLanguagePair(user?.id)
+    const sample = samplePairOk(saved?.nativeLanguage, saved?.targetLanguage)
+      ? saved
+      : { nativeLanguage: 'en-US', targetLanguage: sampleTargetFor(i18n.language) }
+    const query = `native=${encodeURIComponent(sample.nativeLanguage)}&target=${encodeURIComponent(sample.targetLanguage)}`
     return (
       <main className="screen start-home">
         <div className="screen-copy">

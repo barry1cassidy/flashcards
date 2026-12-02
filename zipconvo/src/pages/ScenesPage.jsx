@@ -21,8 +21,12 @@ export default function ScenesPage() {
   const pro = isProLicensed(user)
   const [params, setParams] = useSearchParams()
   const [scene, setScene] = useState(null)
-  const [sampleNative, setSampleNative] = useState('en-US')
-  const [sampleTarget, setSampleTarget] = useState('es-ES')
+  const rememberedSample = readLanguagePair(user?.id || getCachedUser()?.id)
+  const sampleStart = samplePairOk(rememberedSample?.nativeLanguage, rememberedSample?.targetLanguage)
+    ? rememberedSample
+    : { nativeLanguage: 'en-US', targetLanguage: 'es-ES' }
+  const [sampleNative, setSampleNative] = useState(sampleStart.nativeLanguage)
+  const [sampleTarget, setSampleTarget] = useState(sampleStart.targetLanguage)
   const [samples, setSamples] = useState([])
   const [pairs, setPairs] = useState([])
   const remembered = readLanguagePair(user?.id || getCachedUser()?.id)

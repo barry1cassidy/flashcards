@@ -360,6 +360,14 @@ html[data-theme='dark'] .start-title {
   font-weight: 760;
 }
 
+.conversation-home {
+  padding-top: 18px;
+}
+
+.conversation-home .screen-copy {
+  margin-bottom: 20px;
+}
+
 .screen-copy p {
   margin: 8px 0 0;
   color: var(--muted);
@@ -434,6 +442,10 @@ html[data-theme='dark'] .start-title {
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+}
+
+.conversation-home .conversation-list {
+  margin-top: 20px;
 }
 
 .conversation-card {
@@ -1027,7 +1039,7 @@ button.start-more {
 
 .screen.is-fit.start-home {
   justify-content: flex-start;
-  gap: 8px;
+  gap: 12px;
   overflow: auto;
 }
 
@@ -1066,6 +1078,250 @@ button.start-more {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.2;
+}
+
+.starter-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.starter-shelf.is-home {
+  gap: 8px;
+}
+
+.starter-shelf.is-home .starter-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.starter-shelf.is-home .start-choice {
+  border: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  justify-content: center;
+}
+
+.starter-shelf.is-home .is-pair {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.starter-shelf.is-home .is-pair strong {
+  min-width: 0;
+}
+
+.starter-shelf.is-home .is-pair span {
+  flex-shrink: 0;
+  color: #3d4f8f;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.starter-shelf.is-home .is-words,
+.starter-shelf.is-home .is-cards {
+  align-items: center;
+  text-align: center;
+}
+
+.starter-shelf.is-home .is-words {
+  background: #d7f6ea;
+  color: #14523a;
+}
+
+.starter-shelf.is-home .is-cards {
+  background: #5b78e8;
+  color: #fff;
+}
+
+.start-home .start-steps li {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.start-home .start-steps span {
+  display: none;
+}
+
+.start-home .start-steps {
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.start-home .start-sample {
+  gap: 6px;
+  padding: 8px;
+}
+
+.start-home .start-sample img {
+  height: 40px;
+}
+
+.start-home .start-pro {
+  margin-top: 4px;
+  gap: 6px;
+  padding: 16px 12px 8px;
+}
+
+.start-home .home-band,
+.conversation-home .home-band {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 18px;
+}
+
+.start-home .home-band-study,
+.conversation-home .home-band-study {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(91, 120, 232, 0.28);
+}
+
+.start-home .home-band-try {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.start-home .home-band-try .start-steps,
+.start-home .home-band-try .start-sample,
+.start-home .home-band-try .start-more {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.start-home .home-band-try .start-steps {
+  min-height: 0;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.start-home .home-band-try .start-sample,
+.start-home .home-band-try .start-more {
+  padding: 0;
+}
+
+.start-home .home-band-try .start-more {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.start-home .start-pro-examples img,
+.start-home .start-pro-own {
+  height: 36px;
+}
+
+.start-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.starter-shelf.is-start {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.starter-shelf.is-start .start-choice {
+  border: 0;
+  padding: 14px 16px;
+}
+
+.starter-shelf.is-start .is-hear {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.starter-shelf.is-start .is-hear span {
+  color: #3d4f8f;
+}
+
+.starter-shelf.is-start .is-words {
+  background: #d7f6ea;
+  color: #14523a;
+}
+
+.starter-shelf.is-start .is-words span {
+  color: #1d6b4a;
+}
+
+.starter-shelf.is-start .is-cards {
+  background: #5b78e8;
+  color: #fff;
+}
+
+.starter-shelf.is-start .is-cards span {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.onboard-skip {
+  margin-top: 8px;
+}
+
+.start-choice span,
+.start-note {
+  color: var(--muted);
+}
+
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.word-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.word-side strong,
+.word-side > span {
+  overflow-wrap: anywhere;
+}
+
+.word-row .word-side:last-child {
+  color: var(--muted);
 }
 
 .start-sample,
@@ -2567,6 +2823,8 @@ html[data-theme='dark'] .scene-card,
 html[data-theme='dark'] .scene-own,
 html[data-theme='dark'] .start-steps li,
 html[data-theme='dark'] .start-sample,
+html[data-theme='dark'] .start-choice,
+html[data-theme='dark'] .word-row,
 html[data-theme='dark'] .start-pro,
 html[data-theme='dark'] .scene-learned,
 html[data-theme='dark'] .scene-advanced-toggle,
@@ -2600,6 +2858,77 @@ html[data-theme='dark'] .btn.google {
 html[data-theme='dark'] .start-pro {
   background: #121820;
   box-shadow: inset 0 0 0 1px rgba(126, 217, 184, 0.45);
+}
+
+html[data-theme='dark'] .starter-shelf.is-home .is-pair {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-home .is-pair span {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-home .is-words {
+  background: #1a4334;
+  color: #d7f6ea;
+}
+
+html[data-theme='dark'] .starter-shelf.is-home .is-cards {
+  background: #5b78e8;
+  color: #fff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-hear {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-hear span {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-words {
+  background: #1a4334;
+  color: #d7f6ea;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-words span {
+  color: #b7ead4;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-cards {
+  background: #5b78e8;
+  color: #fff;
+}
+
+html[data-theme='dark'] .starter-shelf.is-start .is-cards span {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme='dark'] .start-home .start-steps {
+  background: #243044;
+}
+
+html[data-theme='dark'] .start-home .start-steps li {
+  background: transparent;
+}
+
+html[data-theme='dark'] .start-home .home-band-study,
+html[data-theme='dark'] .conversation-home .home-band-study {
+  background: #243044;
+  box-shadow: inset 0 0 0 1px rgba(138, 162, 255, 0.35);
+}
+
+html[data-theme='dark'] .start-home .home-band-try {
+  background: #1a2230;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+html[data-theme='dark'] .start-home .home-band-try .start-steps,
+html[data-theme='dark'] .start-home .home-band-try .start-sample,
+html[data-theme='dark'] .start-home .home-band-try .start-more {
+  background: transparent;
 }
 
 html[data-theme='dark'] .pro-strip {
@@ -2785,6 +3114,28 @@ a.btn {
   min-height: 44px;
 }
 
+.study-session .card-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.study-session .card-heading .speak-control {
+  display: contents;
+}
+
+.study-session .card-heading .speak-btn {
+  flex: 0 0 auto;
+}
+
+.study-session > .btn {
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
 .study-session .flip-speak-row {
   display: flex;
   align-items: flex-start;
@@ -2906,6 +3257,11 @@ a.btn {
 
 .study-session .flip-face-back {
   transform: rotateY(180deg);
+  cursor: pointer;
+}
+
+.study-session .flip-face-back[aria-hidden='true'] {
+  pointer-events: none;
 }
 
 .study-session .flip-face strong {

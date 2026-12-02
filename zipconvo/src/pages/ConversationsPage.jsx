@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -13,10 +13,10 @@ import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
 import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
 import { listOfflinePacks } from '../offlinePacks'
-import { SAMPLE_LANGUAGES, gradeClass, gradeLabel, placeLabel, sceneImage } from '../studio'
+import { gradeClass, gradeLabel, placeLabel, samplePairOk, sceneImage } from '../studio'
 
 export default function ConversationsPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { user } = useAuth()
   const pro = isProLicensed(user)
   const [pairs, setPairs] = useState([])
@@ -115,6 +115,7 @@ export default function ConversationsPage() {
   const showGroups = practicing.length > 0 && learned.length > 0
   const visible = showGroups ? (group === 'learned' ? learned : practicing) : items
   const selected = pairs.find((item) => pairKeyOf(item) === pairKey)
+  const savedPair = readLanguagePair(user?.id)
 
   function choosePair(next) {
     setPairKey(next)
@@ -124,25 +125,34 @@ export default function ConversationsPage() {
     }
   }
 
+  if (!savedPair) {
+    return <Navigate to="/onboarding" replace />
+  }
+
   if (!loading && !error && items.length === 0 && pairs.length === 0) {
-    return <StartHome pro={pro} language={i18n.language} />
+    return <StartHome pro={pro} pair={savedPair} />
   }
 
   return (
-    <main className="screen">
+    <main className="screen conversation-home">
       <div className="screen-copy">
         <h1>{t('conversations.title')}</h1>
-        {selected ? (
+        {selected &&
+        (selected.nativeLanguage !== savedPair.nativeLanguage ||
+          selected.targetLanguage !== savedPair.targetLanguage) ? (
           <p>
             {t('conversations.pair', {
               native: languageName(selected.nativeLanguage),
               target: languageName(selected.targetLanguage),
             })}
           </p>
-        ) : (
-          <p>{t('conversations.start')}</p>
-        )}
+        ) : null}
+        {!selected ? <p>{t('conversations.start')}</p> : null}
       </div>
+
+      <section className="home-band home-band-study">
+        <StarterShelf pair={savedPair} />
+      </section>
 
       {pairs.length > 1 ? (
         <ChoiceMenu
@@ -237,10 +247,10 @@ function Filter({ status, label, count, group, setGroup }) {
   )
 }
 
-function StartHome({ pro, language }) {
+function StartHome({ pro, pair }) {
   const { t } = useTranslation()
-  const target = sampleTargetFor(language)
-  const query = `native=en-US&target=${encodeURIComponent(target)}`
+  const sampleOk = samplePairOk(pair.nativeLanguage, pair.targetLanguage)
+  const query = `native=${encodeURIComponent(pair.nativeLanguage)}&target=${encodeURIComponent(pair.targetLanguage)}`
   if (pro) {
     return (
       <main className="screen is-fit start-home">
@@ -248,6 +258,7 @@ function StartHome({ pro, language }) {
           <h1 className="start-title">{t('conversations.proEmptyTitle')}</h1>
           <p>{t('conversations.proEmptyLede')}</p>
         </div>
+        <StarterShelf pair={pair} />
         <div className="start-actions">
           <Link className="btn email" to="/scenes">
             <ActionIcon name="plus" />
@@ -264,54 +275,81 @@ function StartHome({ pro, language }) {
         <h1 className="start-title">{t('conversations.startTitle')}</h1>
         <p>{t('conversations.startLede')}</p>
       </div>
-      <ol className="start-steps">
-        <li>
-          <StepIcon name="hear" />
-          <strong>{t('conversations.stepHear')}</strong>
-          <span>{t('conversations.stepHearHint')}</span>
-        </li>
-        <li>
-          <StepIcon name="say" />
-          <strong>{t('conversations.stepSay')}</strong>
-          <span>{t('conversations.stepSayHint')}</span>
-        </li>
-        <li>
-          <StepIcon name="see" />
-          <strong>{t('conversations.stepSee')}</strong>
-          <span>{t('conversations.stepSeeHint')}</span>
-        </li>
-      </ol>
-      <section className="start-sample">
-        <img src="/scenes/scene-cafe.jpg" alt="" />
-        <div>
-          <p className="start-kicker">{t('conversations.sampleKicker')}</p>
-          <h2>{t('scenes.cafeTitle')}</h2>
-          <p>
-            {t('conversations.sampleBody', {
-              native: languageName('en-US'),
-              target: languageName(target),
-            })}
-          </p>
-        </div>
-        <Link className="btn email" to={`/samples/cafe?${query}`}>
-          <ActionIcon name="chat" />
-          {t('conversations.startSample')}
+      <section className="home-band home-band-study">
+        <StarterShelf pair={pair} />
+      </section>
+      <section className="home-band home-band-try">
+        <ol className="start-steps">
+          <li>
+            <StepIcon name="hear" />
+            <strong>{t('conversations.stepHear')}</strong>
+            <span>{t('conversations.stepHearHint')}</span>
+          </li>
+          <li>
+            <StepIcon name="say" />
+            <strong>{t('conversations.stepSay')}</strong>
+            <span>{t('conversations.stepSayHint')}</span>
+          </li>
+          <li>
+            <StepIcon name="see" />
+            <strong>{t('conversations.stepSee')}</strong>
+            <span>{t('conversations.stepSeeHint')}</span>
+          </li>
+        </ol>
+        {sampleOk ? (
+          <section className="start-sample">
+            <img src="/scenes/scene-cafe.jpg" alt="" />
+            <div>
+              <p className="start-kicker">{t('conversations.sampleKicker')}</p>
+              <h2>{t('scenes.cafeTitle')}</h2>
+              <p>
+                {t('conversations.sampleBody', {
+                  native: languageName(pair.nativeLanguage),
+                  target: languageName(pair.targetLanguage),
+                })}
+              </p>
+            </div>
+            <Link className="btn email" to={`/samples/cafe?${query}`}>
+              <ActionIcon name="chat" />
+              {t('conversations.startSample')}
+            </Link>
+          </section>
+        ) : null}
+        <Link className="start-more" to="/scenes">
+          <span className="start-more-photos">
+            <img src="/scenes/scene-airport.jpg" alt="" />
+            <img src="/scenes/scene-restaurant.jpg" alt="" />
+            <img src="/scenes/scene-taxi.jpg" alt="" />
+            <img src="/scenes/scene-hotel.jpg" alt="" />
+          </span>
+          <span className="start-more-copy">
+            <strong>{t('conversations.moreScenes')}</strong>
+            <span>{t('conversations.moreScenesHint')}</span>
+          </span>
         </Link>
       </section>
-      <Link className="start-more" to="/scenes">
-        <span className="start-more-photos">
-          <img src="/scenes/scene-airport.jpg" alt="" />
-          <img src="/scenes/scene-restaurant.jpg" alt="" />
-          <img src="/scenes/scene-taxi.jpg" alt="" />
-          <img src="/scenes/scene-hotel.jpg" alt="" />
-        </span>
-        <span className="start-more-copy">
-          <strong>{t('conversations.moreScenes')}</strong>
-          <span>{t('conversations.moreScenesHint')}</span>
-        </span>
-      </Link>
       <StartPro />
     </main>
+  )
+}
+
+function StarterShelf({ pair }) {
+  const { t } = useTranslation()
+  return (
+    <div className="starter-shelf is-home">
+      <Link className="start-choice is-pair" to="/languages">
+        <strong>{languageName(pair.nativeLanguage)} → {languageName(pair.targetLanguage)}</strong>
+        <span>{t('start.changeLanguages')}</span>
+      </Link>
+      <div className="starter-actions">
+        <Link className="start-choice is-words" to="/words">
+          <strong>{t('start.firstWords')}</strong>
+        </Link>
+        <Link className="start-choice is-cards" to="/starter">
+          <strong>{t('start.starterCards')}</strong>
+        </Link>
+      </div>
+    </div>
   )
 }
 
@@ -351,13 +389,5 @@ function StepIcon({ name }) {
       <path d="M5 17.5h9" />
     </svg>
   )
-}
-
-function sampleTargetFor(language) {
-  const code = String(language || 'en').slice(0, 2).toLowerCase()
-  if (code === 'en') {
-    return 'es-ES'
-  }
-  return SAMPLE_LANGUAGES.find((item) => item.toLowerCase().startsWith(code)) || 'es-ES'
 }
 

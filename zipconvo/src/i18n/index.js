@@ -81,6 +81,21 @@ export function detectLocale() {
   return deviceLocale()
 }
 
+export function localeForSpeech(code) {
+  if (!code) {
+    return null
+  }
+  const normalized = String(code).trim().toLowerCase().replaceAll('_', '-')
+  if (LOCALE_CODES.has(normalized)) {
+    return normalized
+  }
+  const prefix = normalized.split('-')[0]
+  if (LOCALE_CODES.has(prefix)) {
+    return prefix
+  }
+  return null
+}
+
 export function localeBcp47(code = currentLocale()) {
   const locale = LOCALES.find((item) => item.code === normalizeLocale(code))
   return locale?.bcp47 || 'en-US'

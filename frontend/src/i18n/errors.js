@@ -70,6 +70,7 @@ const ERROR_KEYS = {
   'Choose two different languages': 'errors.studioLanguages',
   'Choose a scenario': 'errors.studioScenario',
   'Samples are to and from English': 'errors.studioSamplePair',
+  "Sample scenes aren't available for this language pair": 'errors.studioSamplePair',
   'Sample not found': 'errors.studioSampleNotFound',
   'Choose a fluency level': 'errors.studioLevel',
   'Keep the extra details under 240 characters': 'errors.studioCustomPrompt',

@@ -238,7 +238,7 @@ public class LanguageStudioCatalogService {
         String nativeCode = CardLanguages.normalize(nativeLanguage, CardLanguages.fromUserLocale(user.getLocale()));
         String targetCode = CardLanguages.normalize(targetLanguage, CardLanguages.DEFAULT);
         if (!StudioSampleLanguages.supportedPair(nativeCode, targetCode)) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Samples are to and from English");
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Sample scenes aren't available for this language pair");
         }
         return new Pair(nativeCode, targetCode);
     }
