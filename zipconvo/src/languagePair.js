@@ -82,12 +82,17 @@ export function saveLanguagePair(userId, nativeLanguage, targetLanguage, patch =
   if (typeof patch.starterOpen === 'boolean') {
     starterOpen[key] = patch.starterOpen
   }
+  const pinyin = { ...(current.pinyin || {}) }
+  if (typeof patch.pinyin === 'boolean') {
+    pinyin[key] = patch.pinyin
+  }
   const next = {
     userId,
     nativeLanguage,
     targetLanguage,
     levels,
     starterOpen,
+    pinyin,
     showAllLevels: typeof patch.showAllLevels === 'boolean' ? patch.showAllLevels : Boolean(current.showAllLevels),
   }
   const value = JSON.stringify(next)

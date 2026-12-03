@@ -4,6 +4,8 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { readLanguagePair } from '../languagePair'
 import { languageName } from '../languages'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import SpeakButton from './SpeakButton'
 import { starterDecks, starterWords } from '../starterCatalog'
 
@@ -20,11 +22,13 @@ export default function StarterStudyPage() {
     return <Navigate to="/onboarding" replace />
   }
   const words = starterWords(deckId, pair.nativeLanguage, pair.targetLanguage)
+  const pinyinOn = pairShowsPinyin(user?.id, pair.nativeLanguage, pair.targetLanguage)
   const known = starterDecks().some((item) => item.id === deckId) || deckId === 'words'
   if (!known) {
     return <Navigate to="/starter" replace />
   }
   const word = words[index]
+  const frontReading = pinyinOf(word?.front, pair.targetLanguage, pinyinOn)
   const title = deckId === 'words'
     ? t('start.firstWords')
     : t(starterDecks().find((item) => item.id === deckId)?.titleKey || 'start.starterCards')
@@ -80,7 +84,9 @@ export default function StarterStudyPage() {
                     }
                   }}
                 >
-                  <strong>{word.front}</strong>
+                  <strong>
+                    <PinyinText text={word.front} reading={frontReading} />
+                  </strong>
                   <span className="flip-cue">{t('cards.tap')}</span>
                 </div>
                 <div
@@ -96,7 +102,9 @@ export default function StarterStudyPage() {
                     }
                   }}
                 >
-                  <p className="flip-prompt">{word.front}</p>
+                  <p className="flip-prompt">
+                    <PinyinText text={word.front} reading={frontReading} />
+                  </p>
                   <strong>{word.back}</strong>
                 </div>
               </div>

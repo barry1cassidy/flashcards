@@ -504,6 +504,8 @@
     "skip": "Passer pour l’instant",
     "changeLanguages": "Changer de langues",
     "save": "Enregistrer",
+    "pinyin": "Afficher le pinyin",
+    "pinyinHint": "La prononciation après les caractères. La voix lit toujours les caractères.",
     "sheetLede": "{{target}}, avec le sens en {{native}}.",
     "flipThese": "Les retourner",
     "starterLede": "Retournez-les ici.",

@@ -504,6 +504,8 @@
     "skip": "Bỏ qua lúc này",
     "changeLanguages": "Đổi ngôn ngữ",
     "save": "Lưu",
+    "pinyin": "Hiện pinyin",
+    "pinyinHint": "Cách đọc sau chữ Hán. Giọng nói vẫn đọc chữ Hán.",
     "sheetLede": "{{target}}, với nghĩa bằng {{native}}.",
     "flipThese": "Lật những thẻ này",
     "starterLede": "Lật chúng ở đây.",

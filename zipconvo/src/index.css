@@ -2150,6 +2150,46 @@ button.start-more {
   color: #3d4f8f;
 }
 
+.pinyin-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pinyin-choice span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pinyin-choice.is-on {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.pinyin-choice.is-on span {
+  color: #3d4f8f;
+}
+
+.pinyin {
+  font-weight: 650;
+  font-size: 0.72em;
+  letter-spacing: 0;
+  color: #3d4f8f;
+}
+
 .starter-toggle {
   align-self: flex-start;
   min-height: 44px;
@@ -3042,6 +3082,41 @@ html[data-theme='dark'] .btn.danger {
   background: #3e56c8;
 }
 
+.busy-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 88px;
+  border-radius: 12px;
+  background: #eef1f6;
+  color: #3d4f8f;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.busy-mark-spin {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(91, 120, 232, 0.28);
+  border-top-color: #5b78e8;
+  border-radius: 50%;
+  animation: busy-spin 0.8s linear infinite;
+}
+
+@keyframes busy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busy-mark-spin {
+    animation: none;
+    border-color: #5b78e8;
+  }
+}
+
 .listen-controls {
   display: grid;
   gap: 8px;
@@ -3399,6 +3474,20 @@ html[data-theme='dark'] .level-choices button.is-on {
 }
 
 html[data-theme='dark'] .level-choices button.is-on span {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .pinyin-choice {
+  background: #243044;
+}
+
+html[data-theme='dark'] .pinyin-choice.is-on {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .pinyin-choice.is-on span,
+html[data-theme='dark'] .pinyin {
   color: #c5d0ff;
 }
 
@@ -4072,6 +4161,11 @@ html[data-theme='dark'] .listen-restart {
 
 html[data-theme='dark'] .listen-track {
   background: #1b2433;
+}
+
+html[data-theme='dark'] .busy-mark {
+  background: #1b2433;
+  color: #c5d0ff;
 }
 
 html[data-theme='dark'] .listen-track span {

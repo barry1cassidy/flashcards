@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
+import AudioTrack from '../AudioTrack'
+import BusyMark from '../BusyMark'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
@@ -10,7 +12,6 @@ import { translateError } from '../i18n/errors'
 import { fluencyLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels } from '../languagePair'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, formatSleepLeft, listenPrefsFromUser, listenPrefsToApi } from '../listenPrefs'
-import AudioTrack from '../AudioTrack'
 import ListenOptions, { ListenOptionsToggle, listenPrefsSummary } from './ListenOptions'
 import { createListenSession } from '../listenSession'
 import { canListenSpeak } from '../listenSpeech'
@@ -19,6 +20,8 @@ import { customCover } from '../covers'
 import { placeLabel, SAMPLE_LANGUAGES, samplePairOk, sceneImage } from '../studio'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 
 export default function ListenPage() {
   const { id, slug } = useParams()
@@ -363,6 +366,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
   const finished = phase === 'done' || phase === 'slept'
   const paused = phase === 'paused' || phase === 'blocked'
   const speaking = Boolean(playback) && !playback.voiceUnsupported && (phase === 'announce' || phase === 'question' || phase === 'answer')
+  const waiting = phase === 'preparing' || Boolean(playback?.waiting)
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -453,6 +457,9 @@ function ListenPlayer({ id, sampleSlug, group }) {
 
   const line = playback?.line || ''
   const showPrompt = phase === 'answer' && playback?.prompt && playback.prompt !== line
+  const pinyinOn = pairShowsPinyin(user?.id, conversation?.nativeLanguage, conversation?.targetLanguage)
+  const lineReading = pinyinOf(line, playback?.lineLang, pinyinOn)
+  const promptReading = pinyinOf(playback?.prompt, playback?.promptLang, pinyinOn)
 
   return (
     <main className="screen listen-player">
@@ -520,10 +527,22 @@ function ListenPlayer({ id, sampleSlug, group }) {
             </section>
           ) : active ? (
             <section className="listen-stage" aria-live="polite">
-              <p className="listen-phase">{phaseLabel}</p>
-              <AudioTrack text={line || conversation.title} progress={playback?.progress || 0} active={speaking} />
-              {showPrompt ? <p className="listen-prompt">{playback.prompt}</p> : null}
-              <h2>{line}</h2>
+              {waiting ? <BusyMark label={t('loading')} /> : (
+                <>
+                  <p className="listen-phase">{phaseLabel}</p>
+                  <AudioTrack text={line || conversation.title} progress={playback?.progress || 0} active={speaking} />
+                </>
+              )}
+              {showPrompt ? (
+                <p className="listen-prompt">
+                  <PinyinText text={playback.prompt} reading={promptReading} />
+                </p>
+              ) : null}
+              {line ? (
+                <h2>
+                  <PinyinText text={line} reading={lineReading} />
+                </h2>
+              ) : null}
               {phase === 'blocked' ? <p className="listen-prompt">{t('listen.blocked')}</p> : null}
               {playback?.voiceUnsupported ? <p className="speak-voice-note">{t('practice.voiceUnsupported')}</p> : null}
             </section>

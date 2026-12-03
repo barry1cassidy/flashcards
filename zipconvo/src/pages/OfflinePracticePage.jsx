@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
+import { useAuth } from '../auth'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import { rememberIrishClips } from '../hostedSpeech'
 import { languageName } from '../languages'
 import { getOfflinePack } from '../offlinePacks'
@@ -12,6 +15,7 @@ export default function OfflinePracticePage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const { user } = useAuth()
   const [conversation, setConversation] = useState(undefined)
   const [turn, setTurn] = useState(0)
   const [revealed, setRevealed] = useState(false)
@@ -62,6 +66,7 @@ export default function OfflinePracticePage() {
 
   const turns = conversation.turns || []
   const shown = turns.slice(0, turn + 1)
+  const pinyinOn = pairShowsPinyin(user?.id, conversation.nativeLanguage, conversation.targetLanguage)
 
   function next() {
     if (turn + 1 >= turns.length) {
@@ -115,6 +120,7 @@ export default function OfflinePracticePage() {
                     <Spoken
                       text={item.targetText}
                       lang={conversation.targetLanguage}
+                      reading={pinyinOf(item.targetText, conversation.targetLanguage, pinyinOn)}
                       className={`meaning${yours && index === turn && revealed ? ' is-meaning' : ''}`}
                     />
                   ) : null}
@@ -141,13 +147,15 @@ export default function OfflinePracticePage() {
   )
 }
 
-function Spoken({ text, lang, className }) {
+function Spoken({ text, lang, className, reading = '' }) {
   if (!text) {
     return null
   }
   return (
     <p className={className}>
-      <span>{text}</span>
+      <span>
+        <PinyinText text={text} reading={reading} />
+      </span>
       <SpeakButton text={text} lang={lang} />
     </p>
   )

@@ -504,6 +504,8 @@
     "skip": "Nu overslaan",
     "changeLanguages": "Talen wijzigen",
     "save": "Opslaan",
+    "pinyin": "Pinyin tonen",
+    "pinyinHint": "De uitspraak achter de tekens. De stem leest nog steeds de tekens.",
     "sheetLede": "{{target}}, met de betekenis in het {{native}}.",
     "flipThese": "Deze omdraaien",
     "starterLede": "Draai ze hier om.",

@@ -9,6 +9,8 @@ import { languageName } from '../languages'
 import { getOfflinePack, saveOfflineConversation } from '../offlinePacks'
 import { isProLicensed } from '../pro'
 import { usePinPractice } from '../scrollPractice'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import SpeakButton from './SpeakButton'
 
 export default function PracticePage() {
@@ -159,6 +161,7 @@ export default function PracticePage() {
   }
 
   const turns = conversation.turns || []
+  const pinyinOn = pairShowsPinyin(user?.id, conversation.nativeLanguage, conversation.targetLanguage)
   const last = turn + 1 >= turns.length
   const shown = turns.slice(0, turn + 1)
   const current = shown[turn]
@@ -312,6 +315,7 @@ export default function PracticePage() {
                         <SpokenLine
                           text={item.targetText}
                           lang={conversation.targetLanguage}
+                          reading={pinyinOf(item.targetText, conversation.targetLanguage, pinyinOn)}
                           className="meaning"
                           arriving={index === turn && revealed}
                         />
@@ -321,7 +325,12 @@ export default function PracticePage() {
                     </>
                   ) : (
                     <>
-                      <SpokenLine text={item.targetText} lang={conversation.targetLanguage} className="line" />
+                      <SpokenLine
+                        text={item.targetText}
+                        lang={conversation.targetLanguage}
+                        reading={pinyinOf(item.targetText, conversation.targetLanguage, pinyinOn)}
+                        className="line"
+                      />
                       <SpokenLine text={item.nativeText} lang={conversation.nativeLanguage} className="meaning" />
                     </>
                   )}
@@ -348,10 +357,12 @@ export default function PracticePage() {
   )
 }
 
-function SpokenLine({ text, lang, className, arriving = false }) {
+function SpokenLine({ text, lang, className, arriving = false, reading = '' }) {
   return (
     <div className={`spoken-line${arriving ? ' is-meaning' : ''}`}>
-      <p className={className}>{text}</p>
+      <p className={className}>
+        <PinyinText text={text} reading={reading} />
+      </p>
       <SpeakButton text={text} lang={lang} />
     </div>
   )

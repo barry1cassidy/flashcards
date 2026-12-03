@@ -504,6 +504,8 @@
     "skip": "先跳过",
     "changeLanguages": "更改语言",
     "save": "保存",
+    "pinyin": "显示拼音",
+    "pinyinHint": "汉字后面显示读音。语音仍读汉字。",
     "sheetLede": "{{target}}，意思用{{native}}表示。",
     "flipThese": "翻转这些",
     "starterLede": "在这里翻转。",

@@ -504,6 +504,8 @@
     "skip": "今は飛ばす",
     "changeLanguages": "言語を変更",
     "save": "保存",
+    "pinyin": "拼音を表示",
+    "pinyinHint": "漢字のうしろに読み方を表示します。音声は漢字を読みます。",
     "sheetLede": "{{target}}。意味は{{native}}です。",
     "flipThese": "めくる",
     "starterLede": "ここでめくります。",

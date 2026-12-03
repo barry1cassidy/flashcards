@@ -504,6 +504,8 @@
     "skip": "Lewati dulu",
     "changeLanguages": "Ubah bahasa",
     "save": "Simpan",
+    "pinyin": "Tampilkan pinyin",
+    "pinyinHint": "Pelafalan setelah karakter. Suara tetap membaca karakter.",
     "sheetLede": "{{target}}, dengan arti dalam {{native}}.",
     "flipThese": "Balik kartu ini",
     "starterLede": "Balik kartunya di sini.",

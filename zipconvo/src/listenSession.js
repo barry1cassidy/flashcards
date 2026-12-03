@@ -26,6 +26,8 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
   let resumeResolve = null
   let shownLine = ''
   let shownPrompt = ''
+  let shownLang = ''
+  let shownPromptLang = ''
   let shownPhase = 'question'
   let voiceUnsupported = false
   let sleepTimer = 0
@@ -95,6 +97,12 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     if (Object.hasOwn(extra, 'prompt')) {
       shownPrompt = extra.prompt
     }
+    if (Object.hasOwn(extra, 'lineLang')) {
+      shownLang = extra.lineLang || ''
+    }
+    if (Object.hasOwn(extra, 'promptLang')) {
+      shownPromptLang = extra.promptLang || ''
+    }
     if (Object.hasOwn(extra, 'phase') && extra.phase) {
       shownPhase = extra.phase
     }
@@ -109,9 +117,12 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       multi,
       line: shownLine,
       prompt: shownPrompt,
+      lineLang: shownLang,
+      promptLang: shownPromptLang,
       phase: shownPhase,
       sleepDeadline,
       voiceUnsupported,
+      waiting: false,
       ...extra,
     })
     if (extra.phase) {
@@ -187,6 +198,22 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
 
   const controls = {}
 
+  function lineLangs(card, phase) {
+    if (!card) {
+      return { lineLang: '', promptLang: '' }
+    }
+    if (phase === 'answer') {
+      return { lineLang: sideLang(card, secondSide), promptLang: sideLang(card, firstSide) }
+    }
+    if (phase === 'question' || phase === 'gap') {
+      return { lineLang: sideLang(card, firstSide), promptLang: '' }
+    }
+    if (phase === 'announce') {
+      return { lineLang: card.frontLanguage || '', promptLang: '' }
+    }
+    return { lineLang: '', promptLang: '' }
+  }
+
   function showNativeLine(event) {
     const cardIndex = Number(event.cardIndex)
     if (Number.isFinite(cardIndex) && cardIndex >= 0 && cardIndex < cards.length) {
@@ -194,13 +221,18 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       lastDeck = cards[cardIndex]?.deckId ?? lastDeck
     }
     const line = event.line || ''
+    const phase = event.phase || 'question'
+    const card = Number.isFinite(cardIndex) && cards[cardIndex] ? cards[cardIndex] : null
+    const spoken = lineLangs(card, phase)
     const estimate = Math.max(700, ((line.length / 13) * 1000) / (options.rate || 1))
     const started = performance.now()
     window.clearInterval(lineTimer)
     publish({
-      phase: event.phase || 'question',
+      phase,
       line,
       prompt: event.prompt || '',
+      lineLang: spoken.lineLang,
+      promptLang: spoken.promptLang,
       progress: 0,
       voiceUnsupported: event.action === 'unsupported',
     })
@@ -259,10 +291,19 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     const startedGeneration = generation
     const card = cards[index]
     let now = immediate
-    const say = async (text, lang, phase, line, prompt) => {
+    const say = async (text, lang, phase, line, prompt, promptLang = '') => {
       const useNow = now
       now = false
-      publish({ phase, line, prompt, progress: 0, voiceUnsupported: false })
+      publish({
+        phase,
+        line,
+        prompt,
+        lineLang: lang,
+        promptLang,
+        progress: 0,
+        voiceUnsupported: false,
+        waiting: isIrish(lang),
+      })
       if (!Capacitor.isNativePlatform()) {
         bed.audible(false)
         await setListenKeepAlive(false)
@@ -272,13 +313,21 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
           signal,
           immediate: useNow,
           rate: options.rate,
-          onProgress: (progress) => publish({ phase, line, prompt, progress }),
+          onProgress: (progress) => publish({
+            phase,
+            line,
+            prompt,
+            lineLang: lang,
+            promptLang,
+            progress,
+            waiting: isIrish(lang) && !(Number(progress) > 0),
+          }),
         })
       } catch (error) {
         if (error?.message !== 'voice-unsupported') {
           throw error
         }
-        publish({ phase, line, prompt, progress: 1, voiceUnsupported: true })
+        publish({ phase, line, prompt, lineLang: lang, promptLang, progress: 1, voiceUnsupported: true })
       } finally {
         if (!Capacitor.isNativePlatform()) {
           bed.audible(true)
@@ -303,7 +352,7 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       if (!text) {
         return true
       }
-      await say(text, sideLang(card, side), phase, text, prompt)
+      await say(text, sideLang(card, side), phase, text, prompt, prompt ? sideLang(card, firstSide) : '')
       if (!keepGoing()) {
         return false
       }
@@ -315,7 +364,7 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       if (!keepGoing()) {
         return false
       }
-      await say(text, sideLang(card, side), phase, text, prompt)
+      await say(text, sideLang(card, side), phase, text, prompt, prompt ? sideLang(card, firstSide) : '')
       return keepGoing()
     }
     if (question) {
@@ -326,7 +375,14 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
     }
     if (answer && answer !== question) {
       if (question) {
-        publish({ phase: 'gap', line: question, prompt: '', progress: 1 })
+        publish({
+          phase: 'gap',
+          line: question,
+          prompt: '',
+          lineLang: sideLang(card, firstSide),
+          promptLang: '',
+          progress: 1,
+        })
         await waitCue(options.waitMs, signal)
         if (!keepGoing()) {
           return false
@@ -465,6 +521,9 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
         rebuildNative = false
         const script = buildNativeScript(index)
         const signal = abort.signal
+        if (script.lines.some((line) => isIrish(line.lang))) {
+          publish({ phase: 'preparing', progress: 0, waiting: true })
+        }
         try {
           await attachIrishAudio(script.lines, signal)
         } catch (error) {
@@ -527,6 +586,10 @@ export function createListenSession({ cards, options: inputOptions, onChange }) 
       return
     }
     running = true
+    const hosted = cards.some((card) => isIrish(card.frontLanguage) || isIrish(card.backLanguage))
+    if (hosted) {
+      publish({ phase: 'preparing', progress: 0, waiting: true })
+    }
     if (!sleepArmed) {
       armSleep(false)
     } else if (sleepDeadline > Date.now() && !sleepTimer) {

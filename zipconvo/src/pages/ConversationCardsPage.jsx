@@ -6,6 +6,8 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import SpeakButton from './SpeakButton'
 
 export default function ConversationCardsPage() {
@@ -64,7 +66,16 @@ export default function ConversationCardsPage() {
     return <MakeAndOpen conversation={conversation} onBack={back} />
   }
   if (mode === 'edit') {
-    return <EditView deckId={conversation.deckId} title={conversation.title} onBack={back} onDeleted={back} />
+    return (
+      <EditView
+        deckId={conversation.deckId}
+        title={conversation.title}
+        nativeLanguage={conversation.nativeLanguage}
+        targetLanguage={conversation.targetLanguage}
+        onBack={back}
+        onDeleted={back}
+      />
+    )
   }
   if (mode === 'study') {
     return (
@@ -121,6 +132,7 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
   const { t } = useTranslation()
   const { user } = useAuth()
   const dueToday = user?.restudyWait === 'IMMEDIATE'
+  const pinyinOn = pairShowsPinyin(user?.id, nativeLanguage, targetLanguage)
   const [run, setRun] = useState(0)
   const [session, setSession] = useState(null)
   const [index, setIndex] = useState(0)
@@ -160,6 +172,7 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
 
   const cards = session?.cards || []
   const card = cards[index]
+  const backReading = pinyinOf(card?.back, targetLanguage, pinyinOn)
 
   async function rate(rating) {
     if (!card || busy) {
@@ -278,7 +291,9 @@ function StudyView({ deckId, title, nativeLanguage, targetLanguage, onBack }) {
                 </div>
                 <div className="flip-face flip-face-back" aria-hidden={!flipped}>
                   <p className="flip-prompt">{card.front}</p>
-                  <strong>{card.back}</strong>
+                  <strong>
+                    <PinyinText text={card.back} reading={backReading} />
+                  </strong>
                 </div>
               </div>
             </div>
@@ -343,8 +358,10 @@ function reviewHint(t, days, { thisSession = false, dueToday = false } = {}) {
   return t('cards.reviewInDays', { count: days })
 }
 
-function EditView({ deckId, title, onBack, onDeleted }) {
+function EditView({ deckId, title, nativeLanguage, targetLanguage, onBack, onDeleted }) {
   const { t } = useTranslation()
+  const { user } = useAuth()
+  const pinyinOn = pairShowsPinyin(user?.id, nativeLanguage, targetLanguage)
   const [deck, setDeck] = useState(null)
   const [cards, setCards] = useState([])
   const [name, setName] = useState('')
@@ -587,7 +604,9 @@ function EditView({ deckId, title, onBack, onDeleted }) {
             }}
           >
             <strong>{card.front}</strong>
-            <span>{card.back}</span>
+            <span>
+              <PinyinText text={card.back} reading={pinyinOf(card.back, targetLanguage, pinyinOn)} />
+            </span>
             {card.hint ? (
               <span className="card-hint">
                 {t('cards.hint')}: {card.hint}

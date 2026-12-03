@@ -504,6 +504,8 @@
     "skip": "Şimdilik geç",
     "changeLanguages": "Dilleri değiştir",
     "save": "Kaydet",
+    "pinyin": "Pinyin göster",
+    "pinyinHint": "Karakterlerden sonra telaffuz. Ses yine karakterleri okur.",
     "sheetLede": "{{target}}, anlamı {{native}} dilinde.",
     "flipThese": "Bunları çevir",
     "starterLede": "Onları burada çevir.",

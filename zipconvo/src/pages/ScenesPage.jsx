@@ -9,6 +9,8 @@ import { translateError } from '../i18n/errors'
 import { LANGUAGES, languageName } from '../languages'
 import { isProLicensed } from '../pro'
 import { pickLanguagePair, readLanguagePair, saveLanguagePair, fluencyLevel } from '../languagePair'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import { LEVELS, SAMPLE_LANGUAGES, SCENES, generateConversation, samplePairOk } from '../studio'
 import ProStrip, { MoreScenes } from '../ProStrip'
 
@@ -502,7 +504,16 @@ export default function ScenesPage() {
                 <div className="scene-word" key={`${term.nativeText}-${term.targetText}`}>
                   <span>
                     {term.nativeText}
-                    <small>{term.targetText}</small>
+                    <small>
+                      <PinyinText
+                        text={term.targetText}
+                        reading={pinyinOf(
+                          term.targetText,
+                          targetLanguage,
+                          pairShowsPinyin(user?.id, nativeLanguage, targetLanguage),
+                        )}
+                      />
+                    </small>
                   </span>
                   <button type="button" onClick={() => setTerms((current) => current.filter((item) => item !== term))}>
                     {t('scenes.removeWord')}

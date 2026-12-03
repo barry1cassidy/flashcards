@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { readLanguagePair } from '../languagePair'
 import { languageName } from '../languages'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import SpeakButton from './SpeakButton'
 import { starterWords } from '../starterCatalog'
 
@@ -15,6 +17,7 @@ export default function FirstWordsPage() {
     return <Navigate to="/onboarding" replace />
   }
   const words = starterWords('words', pair.nativeLanguage, pair.targetLanguage)
+  const pinyinOn = pairShowsPinyin(user?.id, pair.nativeLanguage, pair.targetLanguage)
   return (
     <main className="screen">
       <button className="back" type="button" onClick={() => navigate('/conversations')}>
@@ -35,7 +38,9 @@ export default function FirstWordsPage() {
           <li key={word.id} className="word-row">
             <span className="word-side">
               <SpeakButton text={word.front} lang={pair.targetLanguage} />
-              <strong>{word.front}</strong>
+              <strong>
+                <PinyinText text={word.front} reading={pinyinOf(word.front, pair.targetLanguage, pinyinOn)} />
+              </strong>
             </span>
             <span className="word-side">
               <span>{word.back}</span>

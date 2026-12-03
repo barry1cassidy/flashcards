@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import AudioTrack from '../AudioTrack'
+import BusyMark from '../BusyMark'
+import { useAuth } from '../auth'
 import { rememberIrishClips } from '../hostedSpeech'
+import PinyinText from '../PinyinText'
+import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, defaultListenPrefs, formatSleepLeft } from '../listenPrefs'
 import { createListenSession } from '../listenSession'
@@ -15,6 +19,7 @@ export default function OfflineListenPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { t } = useTranslation()
+  const { user } = useAuth()
   const [conversations, setConversations] = useState(null)
   const [playback, setPlayback] = useState(null)
   const [optionsOpen, setOptionsOpen] = useState(false)
@@ -127,6 +132,7 @@ export default function OfflineListenPage() {
   const finished = phase === 'done' || phase === 'slept'
   const paused = phase === 'paused' || phase === 'blocked'
   const speaking = Boolean(playback) && !playback.voiceUnsupported && (phase === 'announce' || phase === 'question' || phase === 'answer')
+  const waiting = phase === 'preparing' || Boolean(playback?.waiting)
   const conversation = conversations?.find((item) => item.id === playback?.card?.deckId) || conversations?.[0] || null
   const nativeName = languageName(conversation?.nativeLanguage || 'en-US')
   const targetName = languageName(conversation?.targetLanguage || 'es-ES')
@@ -147,6 +153,9 @@ export default function OfflineListenPage() {
   const sleepLeft = playback?.sleepDeadline > now ? playback.sleepDeadline - now : 0
   const line = playback?.line || ''
   const showPrompt = phase === 'answer' && playback?.prompt && playback.prompt !== line
+  const pinyinOn = pairShowsPinyin(user?.id, conversation?.nativeLanguage, conversation?.targetLanguage)
+  const lineReading = pinyinOf(line, playback?.lineLang, pinyinOn)
+  const promptReading = pinyinOf(playback?.prompt, playback?.promptLang, pinyinOn)
 
   return (
     <main className="screen listen-player">
@@ -183,10 +192,22 @@ export default function OfflineListenPage() {
             </section>
           ) : active ? (
             <section className="listen-stage" aria-live="polite">
-              <p className="listen-phase">{phaseLabel}</p>
-              <AudioTrack text={line || conversation.title} progress={playback?.progress || 0} active={speaking} />
-              {showPrompt ? <p className="listen-prompt">{playback.prompt}</p> : null}
-              <h2>{line}</h2>
+              {waiting ? <BusyMark label={t('loading')} /> : (
+                <>
+                  <p className="listen-phase">{phaseLabel}</p>
+                  <AudioTrack text={line || conversation.title} progress={playback?.progress || 0} active={speaking} />
+                </>
+              )}
+              {showPrompt ? (
+                <p className="listen-prompt">
+                  <PinyinText text={playback.prompt} reading={promptReading} />
+                </p>
+              ) : null}
+              {line ? (
+                <h2>
+                  <PinyinText text={line} reading={lineReading} />
+                </h2>
+              ) : null}
               {phase === 'blocked' ? <p className="listen-prompt">{t('listen.blocked')}</p> : null}
               {playback?.voiceUnsupported ? <p className="speak-voice-note">{t('practice.voiceUnsupported')}</p> : null}
             </section>

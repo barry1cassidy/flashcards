@@ -504,6 +504,8 @@
     "skip": "Skip for now",
     "changeLanguages": "Change Languages",
     "save": "Save",
+    "pinyin": "Show pinyin",
+    "pinyinHint": "Pronunciation after the characters. The voice still reads the characters.",
     "sheetLede": "{{target}}, with the meaning in {{native}}.",
     "flipThese": "Flip through these",
     "starterLede": "Flip them here.",

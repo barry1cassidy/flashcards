@@ -504,6 +504,8 @@
     "skip": "এখন বাদ দিন",
     "changeLanguages": "ভাষা বদলান",
     "save": "সংরক্ষণ",
+    "pinyin": "পিনয়িন দেখান",
+    "pinyinHint": "অক্ষরের পরে উচ্চারণ। কণ্ঠস্বর এখনও অক্ষর পড়ে।",
     "sheetLede": "{{target}}, অর্থ {{native}}-এ।",
     "flipThese": "এগুলো উল্টান",
     "starterLede": "এখানে উল্টান।",

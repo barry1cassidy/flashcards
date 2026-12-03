@@ -504,6 +504,8 @@
     "skip": "나중에",
     "changeLanguages": "언어 바꾸기",
     "save": "저장",
+    "pinyin": "병음 표시",
+    "pinyinHint": "한자 뒤에 발음을 보여 줍니다. 음성은 한자를 읽습니다.",
     "sheetLede": "{{target}}. 뜻은 {{native}}입니다.",
     "flipThese": "넘겨 보기",
     "starterLede": "여기서 넘기세요.",

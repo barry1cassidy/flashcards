@@ -504,6 +504,8 @@
     "skip": "تخطَّ الآن",
     "changeLanguages": "تغيير اللغات",
     "save": "حفظ",
+    "pinyin": "إظهار بينيين",
+    "pinyinHint": "النطق بعد الرموز. الصوت يقرأ الرموز.",
     "sheetLede": "{{target}}، والمعنى بـ{{native}}.",
     "flipThese": "اقلب هذه",
     "starterLede": "اقلب البطاقات هنا.",

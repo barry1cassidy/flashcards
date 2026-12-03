@@ -504,6 +504,8 @@
     "skip": "Pomiń na razie",
     "changeLanguages": "Zmień języki",
     "save": "Zapisz",
+    "pinyin": "Pokaż pinyin",
+    "pinyinHint": "Wymowa po znakach. Głos nadal czyta znaki.",
     "sheetLede": "{{target}}, ze znaczeniem po {{native}}.",
     "flipThese": "Przerzuć je",
     "starterLede": "Przerzucaj je tutaj.",

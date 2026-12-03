@@ -504,6 +504,8 @@
     "skip": "Salta per ora",
     "changeLanguages": "Cambia lingue",
     "save": "Salva",
+    "pinyin": "Mostra il pinyin",
+    "pinyinHint": "La pronuncia dopo i caratteri. La voce legge ancora i caratteri.",
     "sheetLede": "{{target}}, con il significato in {{native}}.",
     "flipThese": "Girale",
     "starterLede": "Girale qui.",
