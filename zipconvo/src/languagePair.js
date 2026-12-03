@@ -4,8 +4,33 @@ import { LANGUAGES } from './languages'
 
 const STORAGE_KEY = 'zipconvo.languagePair'
 
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+
 export function pairKeyOf(pair) {
   return `${pair.nativeLanguage}::${pair.targetLanguage}`
+}
+
+export function isBeginnerLevel(level) {
+  return level === 'A1' || level === 'A2'
+}
+
+export function fluencyLevel(saved, nativeLanguage, targetLanguage, serverLevel) {
+  const local = saved?.levels?.[pairKeyOf({ nativeLanguage, targetLanguage })]
+  if (LEVELS.includes(local)) {
+    return local
+  }
+  if (LEVELS.includes(serverLevel)) {
+    return serverLevel
+  }
+  return 'A2'
+}
+
+export function starterIsOpen(saved, nativeLanguage, targetLanguage) {
+  return Boolean(saved?.starterOpen?.[pairKeyOf({ nativeLanguage, targetLanguage })])
+}
+
+export function showsAllLevels(saved) {
+  return Boolean(saved?.showAllLevels)
 }
 
 function readRaw() {
@@ -43,15 +68,34 @@ export function readLanguagePair(userId) {
   return parsePair(readRaw(), userId)
 }
 
-export function saveLanguagePair(userId, nativeLanguage, targetLanguage) {
+export function saveLanguagePair(userId, nativeLanguage, targetLanguage, patch = {}) {
   if (!userId || !nativeLanguage || !targetLanguage || nativeLanguage === targetLanguage) {
-    return
+    return null
   }
-  const value = JSON.stringify({ userId, nativeLanguage, targetLanguage })
+  const current = parsePair(readRaw(), userId) || {}
+  const key = pairKeyOf({ nativeLanguage, targetLanguage })
+  const levels = { ...(current.levels || {}) }
+  if (LEVELS.includes(patch.level)) {
+    levels[key] = patch.level
+  }
+  const starterOpen = { ...(current.starterOpen || {}) }
+  if (typeof patch.starterOpen === 'boolean') {
+    starterOpen[key] = patch.starterOpen
+  }
+  const next = {
+    userId,
+    nativeLanguage,
+    targetLanguage,
+    levels,
+    starterOpen,
+    showAllLevels: typeof patch.showAllLevels === 'boolean' ? patch.showAllLevels : Boolean(current.showAllLevels),
+  }
+  const value = JSON.stringify(next)
   writeRaw(value)
   if (Capacitor.isNativePlatform()) {
     Preferences.set({ key: STORAGE_KEY, value }).catch(() => {})
   }
+  return next
 }
 
 // iOS can drop WebView localStorage. Preferences uses UserDefaults there and

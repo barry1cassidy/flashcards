@@ -25,15 +25,48 @@ export default function StarterPage() {
         <p>{t('start.starterLede')}</p>
       </div>
       {decks.length === 0 ? <p className="empty">{t('start.empty')}</p> : null}
-      <div className="starter-shelf">
+      <div className="starter-decks">
         {decks.map((deck) => (
-          <Link key={deck.id} className="start-choice" to={`/starter/${deck.id}`}>
-            <strong>{t(deck.titleKey)}</strong>
-            <span>{t(deck.hintKey)}</span>
+          <Link key={deck.id} className={`starter-deck is-${deck.id}`} to={`/starter/${deck.id}`}>
+            <span className="starter-deck-icon" aria-hidden="true">
+              <DeckIcon id={deck.id} />
+            </span>
+            <span className="starter-deck-copy">
+              <strong>{t(deck.titleKey)}</strong>
+              <span>{t(deck.hintKey)}</span>
+            </span>
           </Link>
         ))}
       </div>
       <p className="start-note">{t('start.zipdeck')}</p>
     </main>
+  )
+}
+
+function DeckIcon({ id }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  }
+  if (id === 'numbers') {
+    return <span className="starter-deck-digits">123</span>
+  }
+  if (id === 'around') {
+    return (
+      <svg {...common}>
+        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+        <circle cx="12" cy="11" r="2.2" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <path d="M5 6.5h10.5A1.5 1.5 0 0 1 17 8v5.2a1.5 1.5 0 0 1-1.5 1.5H8.2L5 17.5v-11z" />
+      <path d="M9 10.2h4.5" />
+    </svg>
   )
 }

@@ -5,8 +5,9 @@ import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
+import LevelFilter from '../LevelFilter'
 import { translateError } from '../i18n/errors'
-import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
+import { fluencyLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels } from '../languagePair'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, formatSleepLeft, listenPrefsFromUser, listenPrefsToApi } from '../listenPrefs'
 import AudioTrack from '../AudioTrack'
@@ -46,6 +47,7 @@ function ListenList() {
   const [selected, setSelected] = useState([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [prefs, setPrefs] = useState(() => readLanguagePair(user?.id))
 
   useEffect(() => {
     if (!pro) {
@@ -117,7 +119,7 @@ function ListenList() {
     setSelected([])
     const pair = pairs.find((item) => pairKeyOf(item) === next)
     if (pair) {
-      saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage)
+      setPrefs(saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage))
     }
   }
 
@@ -126,14 +128,28 @@ function ListenList() {
   }
 
   function playSelected() {
-    const ids = items.filter((item) => selected.includes(item.id)).map((item) => item.id)
+    const ids = visible.filter((item) => selected.includes(item.id)).map((item) => item.id)
     if (ids.length < 2) {
       return
     }
     navigate(`/listen?ids=${ids.map((item) => encodeURIComponent(item)).join(',')}`)
   }
 
-  const picked = items.filter((item) => selected.includes(item.id))
+  const savedPair = prefs || readLanguagePair(user?.id)
+  const selectedPair = pairs.find((item) => pairKeyOf(item) === pairKey)
+  const activePair = selectedPair || savedPair
+  const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selectedPair?.level)
+  const showAll = showsAllLevels(savedPair)
+  const visible = showAll || !activePair ? items : items.filter((item) => item.level === level)
+  const picked = visible.filter((item) => selected.includes(item.id))
+
+  function setShowAll(next) {
+    if (!activePair) {
+      return
+    }
+    setPrefs(saveLanguagePair(user?.id, activePair.nativeLanguage, activePair.targetLanguage, { showAllLevels: next }))
+    setSelected([])
+  }
 
   if (!loading && !error && pairs.length === 0) {
     const saved = readLanguagePair(user?.id)
@@ -176,6 +192,7 @@ function ListenList() {
           id="listen-pair"
           className="field"
           accent
+          badge={level}
           label={t('conversations.languagePair')}
           value={pairKey}
           options={pairs.map((pair) => ({
@@ -185,15 +202,22 @@ function ListenList() {
           onChange={choosePair}
         />
       ) : null}
+      {items.length > 0 ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
-      {!loading && !error && items.length === 0 ? (
+      {!loading && !error && visible.length === 0 ? (
         <p className="empty">
-          {t('listen.empty')} <Link to="/scenes">{t('listen.chooseScene')}</Link>
+          {items.length > 0
+            ? t('conversations.levelEmpty', { level })
+            : (
+              <>
+                {t('listen.empty')} <Link to="/scenes">{t('listen.chooseScene')}</Link>
+              </>
+            )}
         </p>
       ) : null}
       <div className="conversation-list">
-        {items.map((item) => {
+        {visible.map((item) => {
           const on = selected.includes(item.id)
           const image = sceneImage(item.scenario)
           const cover = image ? null : customCover(item.id)

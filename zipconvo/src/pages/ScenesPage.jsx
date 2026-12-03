@@ -8,7 +8,7 @@ import ChoiceMenu from '../ChoiceMenu'
 import { translateError } from '../i18n/errors'
 import { LANGUAGES, languageName } from '../languages'
 import { isProLicensed } from '../pro'
-import { pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
+import { pickLanguagePair, readLanguagePair, saveLanguagePair, fluencyLevel } from '../languagePair'
 import { LEVELS, SAMPLE_LANGUAGES, SCENES, generateConversation, samplePairOk } from '../studio'
 import ProStrip, { MoreScenes } from '../ProStrip'
 
@@ -32,7 +32,9 @@ export default function ScenesPage() {
   const remembered = readLanguagePair(user?.id || getCachedUser()?.id)
   const [nativeLanguage, setNativeLanguage] = useState(remembered?.nativeLanguage || 'en-US')
   const [targetLanguage, setTargetLanguage] = useState(remembered?.targetLanguage || 'es-ES')
-  const [level, setLevel] = useState('A2')
+  const [level, setLevel] = useState(() =>
+    fluencyLevel(remembered, remembered?.nativeLanguage, remembered?.targetLanguage),
+  )
   const [customPrompt, setCustomPrompt] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -87,7 +89,7 @@ export default function ScenesPage() {
         if (picked) {
           setNativeLanguage(picked.nativeLanguage)
           setTargetLanguage(picked.targetLanguage)
-          setLevel(picked.level || 'A2')
+          setLevel(fluencyLevel(readLanguagePair(user?.id), picked.nativeLanguage, picked.targetLanguage, picked.level))
         }
       })
       .catch(() => {})
@@ -108,6 +110,11 @@ export default function ScenesPage() {
     setTerms([])
     setDraftNative('')
     setDraftTarget('')
+    const saved = readLanguagePair(user?.id)
+    const match = pairs.find(
+      (pair) => pair.nativeLanguage === nativeLanguage && pair.targetLanguage === targetLanguage,
+    )
+    setLevel(fluencyLevel(saved, nativeLanguage, targetLanguage, match?.level))
     setScene(item)
   }
 
@@ -220,9 +227,13 @@ export default function ScenesPage() {
               <button className="scene-own" type="button" onClick={showCreateList}>
                 {t('scenes.createLink')}
               </button>
+              <StarterLinks />
             </div>
           ) : (
-            <ProStrip />
+            <div className="scene-foot is-stack">
+              <ProStrip />
+              <StarterLinks />
+            </div>
           )
         ) : (
           <div className="scene-foot is-stack">
@@ -230,6 +241,7 @@ export default function ScenesPage() {
             <button className="scene-own" type="button" onClick={() => openCreate({ id: 'custom' })}>
               {t('scenes.describeOwn')}
             </button>
+            <StarterLinks />
           </div>
         )}
       </main>
@@ -343,7 +355,8 @@ export default function ScenesPage() {
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
             onChange={(code) => {
               setNativeLanguage(code)
-              saveLanguagePair(user?.id, code, targetLanguage)
+              const next = saveLanguagePair(user?.id, code, targetLanguage)
+              setLevel(fluencyLevel(next, code, targetLanguage))
             }}
             disabled={busy}
           />
@@ -355,7 +368,8 @@ export default function ScenesPage() {
             options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
             onChange={(code) => {
               setTargetLanguage(code)
-              saveLanguagePair(user?.id, nativeLanguage, code)
+              const next = saveLanguagePair(user?.id, nativeLanguage, code)
+              setLevel(fluencyLevel(next, nativeLanguage, code))
             }}
             disabled={busy}
           />
@@ -521,4 +535,14 @@ function advancedSummary(t, length, sourceIds, terms, reviewing) {
     parts.push(t('scenes.wordCount', { count: terms.length }))
   }
   return parts.join(' · ')
+}
+
+function StarterLinks() {
+  const { t } = useTranslation()
+  return (
+    <div className="scene-starter">
+      <Link to="/words">{t('start.firstWords')}</Link>
+      <Link to="/starter">{t('start.starterCards')}</Link>
+    </div>
+  )
 }

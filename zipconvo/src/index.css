@@ -535,12 +535,16 @@ html[data-theme='dark'] .start-title {
   height: 88px;
 }
 
+.conversation-list:has(+ .listen-group-bar) {
+  padding-bottom: 8px;
+}
+
 .listen-group-bar {
   position: sticky;
   bottom: 0;
   z-index: 2;
   margin-top: auto;
-  padding: 12px 0 4px;
+  padding: 24px 0 8px;
   background: var(--bg);
 }
 
@@ -1141,9 +1145,17 @@ button.start-more {
 
 .starter-shelf.is-home .is-pair strong {
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.starter-shelf.is-home .is-pair span {
+.starter-shelf.is-home .is-pair .pill {
+  background: #fff;
+  color: #31406a;
+}
+
+.starter-shelf.is-home .is-pair span:not(.pill) {
   flex-shrink: 0;
   color: #3d4f8f;
   font-size: 13px;
@@ -1312,6 +1324,100 @@ button.start-more {
 .start-choice span,
 .start-note {
   color: var(--muted);
+}
+
+.starter-decks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.starter-deck {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+}
+
+.starter-deck-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.starter-deck-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.starter-deck-digits {
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.starter-deck-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.starter-deck-copy strong {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.starter-deck-copy span {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.starter-deck.is-greetings {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.starter-deck.is-greetings .starter-deck-icon {
+  color: #3d4f8f;
+}
+
+.starter-deck.is-greetings .starter-deck-copy span {
+  color: #3d4f8f;
+}
+
+.starter-deck.is-numbers {
+  background: #d7f6ea;
+  color: #14523a;
+}
+
+.starter-deck.is-numbers .starter-deck-icon {
+  color: #1d6b4a;
+}
+
+.starter-deck.is-numbers .starter-deck-copy span {
+  color: #1d6b4a;
+}
+
+.starter-deck.is-around {
+  background: #f8eee6;
+  color: #3a2c22;
+}
+
+.starter-deck.is-around .starter-deck-icon {
+  color: #8a5a42;
+}
+
+.starter-deck.is-around .starter-deck-copy span {
+  color: #8a5a42;
 }
 
 .word-list {
@@ -1793,6 +1899,125 @@ button.start-more {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.choice-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: #31406a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.level-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #e7ebf2;
+}
+
+.level-switch button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.level-switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #1b2433;
+}
+
+.level-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.level-choices button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-align: start;
+  cursor: pointer;
+}
+
+.level-choices button span {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.level-choices button.is-on {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.level-choices button.is-on span {
+  color: #3d4f8f;
+}
+
+.starter-toggle {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3d4f8f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: start;
+  cursor: pointer;
+}
+
+.scene-foot {
+  flex-wrap: wrap;
+}
+
+.scene-starter {
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.scene-starter a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.scene-starter a:first-child {
+  background: #d7f6ea;
+  color: #14523a;
+}
+
+.scene-starter a:last-child {
+  background: #5b78e8;
+  color: #fff;
 }
 
 .choice-field.is-accent .choice-trigger,
@@ -2942,7 +3167,7 @@ html[data-theme='dark'] .starter-shelf.is-home .is-pair {
   color: #e7ecff;
 }
 
-html[data-theme='dark'] .starter-shelf.is-home .is-pair span {
+html[data-theme='dark'] .starter-shelf.is-home .is-pair span:not(.pill) {
   color: #c5d0ff;
 }
 
@@ -2954,6 +3179,74 @@ html[data-theme='dark'] .starter-shelf.is-home .is-words {
 html[data-theme='dark'] .starter-shelf.is-home .is-cards {
   background: #5b78e8;
   color: #fff;
+}
+
+html[data-theme='dark'] .level-switch {
+  background: #243044;
+}
+
+html[data-theme='dark'] .level-switch button[aria-pressed='true'] {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+html[data-theme='dark'] .level-choices button {
+  background: #243044;
+}
+
+html[data-theme='dark'] .level-choices button.is-on {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .level-choices button.is-on span {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-toggle {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-deck.is-greetings {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .starter-deck.is-greetings .starter-deck-icon {
+  background: #1b2433;
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-deck.is-greetings .starter-deck-copy span {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .starter-deck.is-numbers {
+  background: #1a4334;
+  color: #d7f6ea;
+}
+
+html[data-theme='dark'] .starter-deck.is-numbers .starter-deck-icon {
+  background: #10281f;
+  color: #b7ead4;
+}
+
+html[data-theme='dark'] .starter-deck.is-numbers .starter-deck-copy span {
+  color: #b7ead4;
+}
+
+html[data-theme='dark'] .starter-deck.is-around {
+  background: #3a2e28;
+  color: #f8eee6;
+}
+
+html[data-theme='dark'] .starter-deck.is-around .starter-deck-icon {
+  background: #241c18;
+  color: #e2c4b0;
+}
+
+html[data-theme='dark'] .starter-deck.is-around .starter-deck-copy span {
+  color: #e2c4b0;
 }
 
 html[data-theme='dark'] .starter-shelf.is-start .is-hear {

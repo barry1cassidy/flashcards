@@ -5,13 +5,14 @@ import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
+import LevelFilter from '../LevelFilter'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
 import ConversationCover from '../ConversationCover'
 import { customCover } from '../covers'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
-import { pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
+import { fluencyLevel, isBeginnerLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, starterIsOpen } from '../languagePair'
 import { listOfflinePacks } from '../offlinePacks'
 import { gradeClass, gradeLabel, placeLabel, samplePairOk, sceneImage } from '../studio'
 
@@ -26,6 +27,7 @@ export default function ConversationsPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [savedIds, setSavedIds] = useState(() => new Set())
+  const [prefs, setPrefs] = useState(() => readLanguagePair(user?.id))
 
   useEffect(() => {
     let cancelled = false
@@ -110,18 +112,32 @@ export default function ConversationsPage() {
     }
   }, [pairKey, pairs])
 
-  const practicing = items.filter((item) => item.status !== 'LEARNED')
-  const learned = items.filter((item) => item.status === 'LEARNED')
-  const showGroups = practicing.length > 0 && learned.length > 0
-  const visible = showGroups ? (group === 'learned' ? learned : practicing) : items
   const selected = pairs.find((item) => pairKeyOf(item) === pairKey)
-  const savedPair = readLanguagePair(user?.id)
+  const savedPair = prefs || readLanguagePair(user?.id)
+  const activePair = selected || savedPair
+  const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selected?.level)
+  const showAll = showsAllLevels(savedPair)
+  const starterOpen = starterIsOpen(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage)
+  const leveled = showAll || !activePair ? items : items.filter((item) => item.level === level)
+  const practicing = leveled.filter((item) => item.status !== 'LEARNED')
+  const learned = leveled.filter((item) => item.status === 'LEARNED')
+  const showGroups = practicing.length > 0 && learned.length > 0
+  const visible = showGroups ? (group === 'learned' ? learned : practicing) : leveled
+  const hideStarter = pro && !isBeginnerLevel(level)
+  const showTiles = !hideStarter || starterOpen
+
+  function remember(patch) {
+    if (!activePair) {
+      return
+    }
+    setPrefs(saveLanguagePair(user?.id, activePair.nativeLanguage, activePair.targetLanguage, patch))
+  }
 
   function choosePair(next) {
     setPairKey(next)
     const pair = pairs.find((item) => pairKeyOf(item) === next)
     if (pair) {
-      saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage)
+      setPrefs(saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage))
     }
   }
 
@@ -130,7 +146,7 @@ export default function ConversationsPage() {
   }
 
   if (!loading && !error && items.length === 0 && pairs.length === 0) {
-    return <StartHome pro={pro} pair={savedPair} />
+    return <StartHome pro={pro} pair={savedPair} level={level} showTiles={showTiles} hideStarter={hideStarter} onToggleStarter={() => remember({ starterOpen: !starterOpen })} />
   }
 
   return (
@@ -150,15 +166,18 @@ export default function ConversationsPage() {
         {!selected ? <p>{t('conversations.start')}</p> : null}
       </div>
 
-      <section className="home-band home-band-study">
-        <StarterShelf pair={savedPair} showPair={pairs.length < 2} />
-      </section>
+      {pairs.length < 2 || showTiles ? (
+        <section className="home-band home-band-study">
+          <StarterShelf pair={savedPair} showPair={pairs.length < 2} showTiles={showTiles} level={level} />
+        </section>
+      ) : null}
 
       {pairs.length > 1 ? (
         <ChoiceMenu
           id="conversation-pair"
           className="field"
           accent
+          badge={level}
           label={t('conversations.languagePair')}
           value={pairKey}
           options={pairs.map((pair) => ({
@@ -167,6 +186,14 @@ export default function ConversationsPage() {
           }))}
           onChange={choosePair}
         />
+      ) : null}
+      {hideStarter ? (
+        <button className="starter-toggle" type="button" onClick={() => remember({ starterOpen: !starterOpen })}>
+          {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
+        </button>
+      ) : null}
+      {items.length > 0 ? (
+        <LevelFilter level={level} showAll={showAll} onChange={(next) => remember({ showAllLevels: next })} />
       ) : null}
 
       {showGroups ? (
@@ -196,8 +223,14 @@ export default function ConversationsPage() {
       {loading ? <p className="empty">{t('loading')}</p> : null}
       {!loading && !error && visible.length === 0 ? (
         <p className="empty">
-          {items.length === 0 ? t('conversations.empty') : t('conversations.filterEmpty')}{' '}
-          <Link to="/scenes">{t('conversations.chooseScene')}</Link>
+          {items.length > 0 && leveled.length === 0
+            ? t('conversations.levelEmpty', { level })
+            : (
+              <>
+                {items.length === 0 ? t('conversations.empty') : t('conversations.filterEmpty')}{' '}
+                <Link to="/scenes">{t('conversations.chooseScene')}</Link>
+              </>
+            )}
         </p>
       ) : null}
 
@@ -248,7 +281,7 @@ function Filter({ status, label, count, group, setGroup }) {
   )
 }
 
-function StartHome({ pro, pair }) {
+function StartHome({ pro, pair, level, showTiles = true, hideStarter = false, onToggleStarter }) {
   const { t } = useTranslation()
   const sampleOk = samplePairOk(pair.nativeLanguage, pair.targetLanguage)
   const query = `native=${encodeURIComponent(pair.nativeLanguage)}&target=${encodeURIComponent(pair.targetLanguage)}`
@@ -259,7 +292,12 @@ function StartHome({ pro, pair }) {
           <h1 className="start-title">{t('conversations.proEmptyTitle')}</h1>
           <p>{t('conversations.proEmptyLede')}</p>
         </div>
-        <StarterShelf pair={pair} />
+        <StarterShelf pair={pair} showTiles={showTiles} level={level} />
+        {hideStarter ? (
+          <button className="starter-toggle" type="button" onClick={onToggleStarter}>
+            {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
+          </button>
+        ) : null}
         <div className="start-actions">
           <Link className="btn email" to="/scenes">
             <ActionIcon name="plus" />
@@ -334,24 +372,29 @@ function StartHome({ pro, pair }) {
   )
 }
 
-function StarterShelf({ pair, showPair = true }) {
+function StarterShelf({ pair, showPair = true, showTiles = true, level }) {
   const { t } = useTranslation()
   return (
     <div className="starter-shelf is-home">
       {showPair ? (
         <Link className="start-choice is-pair" to="/languages">
-          <strong>{languageName(pair.nativeLanguage)} → {languageName(pair.targetLanguage)}</strong>
+          <strong>
+            {languageName(pair.nativeLanguage)} → {languageName(pair.targetLanguage)}
+            {level ? <span className="pill">{level}</span> : null}
+          </strong>
           <span>{t('start.changeLanguages')}</span>
         </Link>
       ) : null}
-      <div className="starter-actions">
-        <Link className="start-choice is-words" to="/words">
-          <strong>{t('start.firstWords')}</strong>
-        </Link>
-        <Link className="start-choice is-cards" to="/starter">
-          <strong>{t('start.starterCards')}</strong>
-        </Link>
-      </div>
+      {showTiles ? (
+        <div className="starter-actions">
+          <Link className="start-choice is-words" to="/words">
+            <strong>{t('start.firstWords')}</strong>
+          </Link>
+          <Link className="start-choice is-cards" to="/starter">
+            <strong>{t('start.starterCards')}</strong>
+          </Link>
+        </div>
+      ) : null}
     </div>
   )
 }

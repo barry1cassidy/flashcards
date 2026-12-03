@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { applyLocale, localeForSpeech } from '../i18n'
 import LanguagePairFields from '../LanguagePairFields'
+import LevelChoices from '../LevelChoices'
 import { defaultLanguagePair, readLanguagePair, saveLanguagePair } from '../languagePair'
 import { languageName } from '../languages'
 import { samplePairOk } from '../studio'
@@ -17,6 +18,7 @@ export default function OnboardingPage() {
   const initial = saved || defaultLanguagePair(i18n.language)
   const [native, setNative] = useState(initial.nativeLanguage)
   const [target, setTarget] = useState(initial.targetLanguage)
+  const [level, setLevel] = useState('A2')
   const [error, setError] = useState(false)
 
   if (step === 'done') {
@@ -28,7 +30,12 @@ export default function OnboardingPage() {
       setError(true)
       return
     }
-    saveLanguagePair(user.id, native, target)
+    setError(false)
+    setStep('level')
+  }
+
+  function continueLevel() {
+    saveLanguagePair(user.id, native, target, { level })
     const locale = localeForSpeech(native)
     if (locale) {
       applyLocale(locale)
@@ -37,12 +44,30 @@ export default function OnboardingPage() {
     setStep('start')
   }
 
+  if (step === 'level') {
+    return (
+      <main className="screen">
+        <button className="back" type="button" onClick={() => setStep('languages')}>
+          {t('back')}
+        </button>
+        <div className="screen-copy">
+          <h1>{t('start.levelTitle', { target: languageName(target) })}</h1>
+          <p>{t('start.levelLede')}</p>
+        </div>
+        <LevelChoices level={level} onChange={setLevel} />
+        <button className="btn email" type="button" onClick={continueLevel}>
+          {t('start.continue')}
+        </button>
+      </main>
+    )
+  }
+
   if (step === 'start') {
     const sampleOk = samplePairOk(native, target)
     const sample = `/samples/cafe?native=${encodeURIComponent(native)}&target=${encodeURIComponent(target)}`
     return (
       <main className="screen">
-        <button className="back" type="button" onClick={() => setStep('languages')}>
+        <button className="back" type="button" onClick={() => setStep('level')}>
           {t('back')}
         </button>
         <div className="screen-copy">
