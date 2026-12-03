@@ -302,14 +302,19 @@ export default function PracticePage() {
                 <article
                   key={`${item.speaker}-${index}`}
                   ref={index === turn ? turnRef : null}
-                  className={`turn ${yours ? 'you' : 'them'}`}
+                  className={`turn ${yours ? 'you' : 'them'}${index === turn ? ' is-arriving' : ''}`}
                 >
                   <p className="speaker">{item.speaker}</p>
                   {yours ? (
                     <>
                       <SpokenLine text={item.nativeText} lang={conversation.nativeLanguage} className="line" />
                       {open ? (
-                        <SpokenLine text={item.targetText} lang={conversation.targetLanguage} className="meaning" />
+                        <SpokenLine
+                          text={item.targetText}
+                          lang={conversation.targetLanguage}
+                          className="meaning"
+                          arriving={index === turn && revealed}
+                        />
                       ) : (
                         <p className="meaning">{t('practice.sayThenReveal', { language: languageName(conversation.targetLanguage) })}</p>
                       )}
@@ -343,9 +348,9 @@ export default function PracticePage() {
   )
 }
 
-function SpokenLine({ text, lang, className }) {
+function SpokenLine({ text, lang, className, arriving = false }) {
   return (
-    <div className="spoken-line">
+    <div className={`spoken-line${arriving ? ' is-meaning' : ''}`}>
       <p className={className}>{text}</p>
       <SpeakButton text={text} lang={lang} />
     </div>

@@ -828,6 +828,45 @@ html[data-theme='dark'] .start-title {
   background: #e5f8f0;
 }
 
+.turn.is-arriving {
+  animation: practice-arrive 280ms ease-out;
+}
+
+.spoken-line.is-meaning,
+.meaning.is-meaning {
+  animation: practice-meaning 220ms ease-out;
+}
+
+@keyframes practice-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes practice-meaning {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn.is-arriving,
+  .spoken-line.is-meaning,
+  .meaning.is-meaning {
+    animation: none;
+  }
+}
+
 .speaker {
   margin: 0;
   font-size: 13px;

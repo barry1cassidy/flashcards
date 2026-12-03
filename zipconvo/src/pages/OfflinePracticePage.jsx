@@ -107,12 +107,16 @@ export default function OfflinePracticePage() {
                 <article
                   key={`${item.speaker}-${index}`}
                   ref={index === turn ? turnRef : null}
-                  className={`turn ${yours ? 'you' : 'them'}`}
+                  className={`turn ${yours ? 'you' : 'them'}${index === turn ? ' is-arriving' : ''}`}
                 >
                   <p className="speaker">{item.speaker}</p>
                   <Spoken text={item.nativeText} lang={conversation.nativeLanguage} className="line" />
                   {open ? (
-                    <Spoken text={item.targetText} lang={conversation.targetLanguage} className="meaning" />
+                    <Spoken
+                      text={item.targetText}
+                      lang={conversation.targetLanguage}
+                      className={`meaning${yours && index === turn && revealed ? ' is-meaning' : ''}`}
+                    />
                   ) : null}
                 </article>
               )
