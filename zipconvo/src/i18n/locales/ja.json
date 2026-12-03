@@ -20,7 +20,15 @@
     "email": "アカウントを作成",
     "haveAccount": "すでにアカウントがありますか？",
     "logIn": "ログイン",
-    "newHere": "初めて"
+    "newHere": "初めて",
+    "slideHear": "両方を聞く",
+    "slideSay": "自分のセリフを言う",
+    "slideSee": "カードで見る",
+    "dotHear": "聞く",
+    "dotSay": "言う",
+    "dotSee": "見る",
+    "yourLine": "あなたのセリフ",
+    "slideList": "画面"
   },
   "offline": {
     "onPhone": "この端末",

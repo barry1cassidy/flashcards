@@ -20,7 +20,15 @@
     "email": "Account aanmaken",
     "haveAccount": "Heb je al een account?",
     "logIn": "Inloggen",
-    "newHere": "Nieuw hier"
+    "newHere": "Nieuw hier",
+    "slideHear": "Hoor beide kanten",
+    "slideSay": "Zeg je zin",
+    "slideSee": "Zie hem op een kaart",
+    "dotHear": "Horen",
+    "dotSay": "Zeggen",
+    "dotSee": "Zien",
+    "yourLine": "Jouw zin",
+    "slideList": "Plaatjes"
   },
   "offline": {
     "onPhone": "Op deze telefoon",

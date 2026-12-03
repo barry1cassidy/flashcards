@@ -20,7 +20,15 @@
     "email": "创建账号",
     "haveAccount": "已有账户？",
     "logIn": "登录",
-    "newHere": "第一次来"
+    "newHere": "第一次来",
+    "slideHear": "听两边",
+    "slideSay": "说出你的句子",
+    "slideSee": "在卡片上看到",
+    "dotHear": "听",
+    "dotSay": "说",
+    "dotSee": "看",
+    "yourLine": "你的句子",
+    "slideList": "画面"
   },
   "offline": {
     "onPhone": "在这台手机上",

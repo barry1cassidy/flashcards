@@ -20,7 +20,15 @@
     "email": "계정 만들기",
     "haveAccount": "이미 계정이 있나요?",
     "logIn": "로그인",
-    "newHere": "처음이세요"
+    "newHere": "처음이세요",
+    "slideHear": "양쪽을 듣기",
+    "slideSay": "내 대사 말하기",
+    "slideSee": "카드로 보기",
+    "dotHear": "듣기",
+    "dotSay": "말하기",
+    "dotSee": "보기",
+    "yourLine": "내 대사",
+    "slideList": "화면"
   },
   "offline": {
     "onPhone": "이 휴대전화",

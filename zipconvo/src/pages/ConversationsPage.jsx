@@ -312,7 +312,6 @@ function StartHome({ pro, pair, level, showTiles = true, hideStarter = false, on
     <main className="screen is-fit start-home">
       <div className="screen-copy">
         <h1 className="start-title">{t('conversations.startTitle')}</h1>
-        <p>{t('conversations.startLede')}</p>
       </div>
       <section className="home-band home-band-study">
         <StarterShelf pair={pair} />

@@ -20,7 +20,15 @@
     "email": "สร้างบัญชี",
     "haveAccount": "มีบัญชีอยู่แล้ว?",
     "logIn": "เข้าสู่ระบบ",
-    "newHere": "มาใหม่"
+    "newHere": "มาใหม่",
+    "slideHear": "ฟังทั้งสองฝ่าย",
+    "slideSay": "พูดประโยคของคุณ",
+    "slideSee": "ดูบนการ์ด",
+    "dotHear": "ฟัง",
+    "dotSay": "พูด",
+    "dotSee": "ดู",
+    "yourLine": "ประโยคของคุณ",
+    "slideList": "ภาพ"
   },
   "offline": {
     "onPhone": "บนโทรศัพท์นี้",

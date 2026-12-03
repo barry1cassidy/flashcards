@@ -20,7 +20,15 @@
     "email": "Buat akun",
     "haveAccount": "Sudah punya akun?",
     "logIn": "Masuk",
-    "newHere": "Baru di sini"
+    "newHere": "Baru di sini",
+    "slideHear": "Dengar kedua sisi",
+    "slideSay": "Ucapkan kalimatmu",
+    "slideSee": "Lihat di kartu",
+    "dotHear": "Dengar",
+    "dotSay": "Ucap",
+    "dotSee": "Lihat",
+    "yourLine": "Kalimatmu",
+    "slideList": "Gambar"
   },
   "offline": {
     "onPhone": "Di ponsel ini",

@@ -20,7 +20,15 @@
     "email": "أنشئ حساباً",
     "haveAccount": "لديك حساب بالفعل؟",
     "logIn": "تسجيل الدخول",
-    "newHere": "جديد هنا"
+    "newHere": "جديد هنا",
+    "slideHear": "اسمع الطرفين",
+    "slideSay": "قل جملتك",
+    "slideSee": "شاهدها على بطاقة",
+    "dotHear": "اسمع",
+    "dotSay": "قل",
+    "dotSee": "انظر",
+    "yourLine": "جملتك",
+    "slideList": "الصور"
   },
   "offline": {
     "onPhone": "على هذا الهاتف",

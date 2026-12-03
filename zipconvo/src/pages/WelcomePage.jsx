@@ -54,12 +54,58 @@ function Person({ tone }) {
   )
 }
 
+const SLIDES = ['hear', 'say', 'see']
+
+function WelcomeSlides({ slide }) {
+  const { t } = useTranslation()
+  return (
+    <div className="welcome-stage">
+      <div className="welcome-slide" hidden={slide !== 0}>
+        <div className="cast">
+          <div className="welcome-speaker">
+            <p className="bubble blue">¡Hola!</p>
+            <Person tone="blue" />
+          </div>
+          <div className="welcome-speaker">
+            <p className="bubble mint">Hello!</p>
+            <Person tone="mint" />
+          </div>
+        </div>
+        <span className="wave" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+        </span>
+        <p className="welcome-caption">{t('welcome.slideHear')}</p>
+      </div>
+      <div className="welcome-slide" hidden={slide !== 1}>
+        <div className="welcome-line">
+          <p className="welcome-place">Café</p>
+          <p className="welcome-said">Un café, por favor.</p>
+          <p className="welcome-yours">
+            <span>{t('welcome.yourLine')}</span>
+            A coffee, please.
+          </p>
+        </div>
+        <p className="welcome-caption">{t('welcome.slideSay')}</p>
+      </div>
+      <div className="welcome-slide" hidden={slide !== 2}>
+        <div className="welcome-card">
+          <p className="welcome-front">Hola</p>
+          <p className="welcome-back">Hello</p>
+        </div>
+        <p className="welcome-caption">{t('welcome.slideSee')}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function WelcomePage() {
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { user, ready, loginWithGoogle } = useAuth()
   const [error, setError] = useState('')
   const [hasOffline, setHasOffline] = useState(false)
+  const [slide, setSlide] = useState(0)
+  const [playing, setPlaying] = useState(true)
 
   useEffect(() => {
     let cancelled = false
@@ -78,6 +124,16 @@ export default function WelcomePage() {
       cancelled = true
     }
   }, [])
+
+  useEffect(() => {
+    if (!playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % SLIDES.length)
+    }, 3200)
+    return () => window.clearInterval(timer)
+  }, [playing])
 
   if (!ready) {
     return <main className="welcome" />
@@ -115,20 +171,21 @@ export default function WelcomePage() {
         ) : null}
       </header>
 
-      <div className="hello" aria-hidden="true">
-        <div className="cast">
-          <div className="speaker">
-            <p className="bubble blue">¡Hola!</p>
-            <Person tone="blue" />
-          </div>
-          <div className="speaker">
-            <p className="bubble mint">Hello!</p>
-            <Person tone="mint" />
-          </div>
-        </div>
-        <span className="wave">
-          <i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
-        </span>
+      <WelcomeSlides slide={slide} />
+      <div className="welcome-dots" role="group" aria-label={t('welcome.slideList')}>
+        {SLIDES.map((item, index) => (
+          <button
+            key={item}
+            type="button"
+            aria-current={slide === index ? 'true' : undefined}
+            onClick={() => {
+              setPlaying(false)
+              setSlide(index)
+            }}
+          >
+            {t(`welcome.dot${item[0].toUpperCase()}${item.slice(1)}`)}
+          </button>
+        ))}
       </div>
 
       <div className="copy">

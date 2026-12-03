@@ -20,7 +20,15 @@
     "email": "Hesap oluştur",
     "haveAccount": "Zaten hesabınız var mı?",
     "logIn": "Giriş yap",
-    "newHere": "Burada yeni"
+    "newHere": "Burada yeni",
+    "slideHear": "İki tarafı da dinle",
+    "slideSay": "Cümleni söyle",
+    "slideSee": "Kartta gör",
+    "dotHear": "Dinle",
+    "dotSay": "Söyle",
+    "dotSee": "Gör",
+    "yourLine": "Senin cümlen",
+    "slideList": "Görüntüler"
   },
   "offline": {
     "onPhone": "Bu telefonda",

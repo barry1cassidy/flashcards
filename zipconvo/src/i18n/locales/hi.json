@@ -20,7 +20,15 @@
     "email": "खाता बनाएँ",
     "haveAccount": "पहले से खाता है?",
     "logIn": "लॉग इन",
-    "newHere": "नए हैं"
+    "newHere": "नए हैं",
+    "slideHear": "दोनों तरफ सुनें",
+    "slideSay": "अपनी पंक्ति कहें",
+    "slideSee": "कार्ड पर देखें",
+    "dotHear": "सुनें",
+    "dotSay": "कहें",
+    "dotSee": "देखें",
+    "yourLine": "आपकी पंक्ति",
+    "slideList": "चित्र"
   },
   "offline": {
     "onPhone": "इस फ़ोन पर",

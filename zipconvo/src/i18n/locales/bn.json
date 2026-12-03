@@ -20,7 +20,15 @@
     "email": "একটি অ্যাকাউন্ট তৈরি করুন",
     "haveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
     "logIn": "লগ ইন",
-    "newHere": "নতুন এখানে"
+    "newHere": "নতুন এখানে",
+    "slideHear": "দুই পক্ষ শুনুন",
+    "slideSay": "আপনার লাইন বলুন",
+    "slideSee": "কার্ডে দেখুন",
+    "dotHear": "শুনুন",
+    "dotSay": "বলুন",
+    "dotSee": "দেখুন",
+    "yourLine": "আপনার লাইন",
+    "slideList": "ছবি"
   },
   "offline": {
     "onPhone": "এই ফোনে",

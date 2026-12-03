@@ -20,7 +20,15 @@
     "email": "Utwórz konto",
     "haveAccount": "Masz już konto?",
     "logIn": "Zaloguj się",
-    "newHere": "Nowy tutaj"
+    "newHere": "Nowy tutaj",
+    "slideHear": "Posłuchaj obu stron",
+    "slideSay": "Powiedz swoją kwestię",
+    "slideSee": "Zobacz ją na karcie",
+    "dotHear": "Słuchaj",
+    "dotSay": "Mów",
+    "dotSee": "Patrz",
+    "yourLine": "Twoja kwestia",
+    "slideList": "Obrazy"
   },
   "offline": {
     "onPhone": "Na tym telefonie",

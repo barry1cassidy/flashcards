@@ -20,7 +20,15 @@
     "email": "Tạo tài khoản",
     "haveAccount": "Đã có tài khoản?",
     "logIn": "Đăng nhập",
-    "newHere": "Mới đến"
+    "newHere": "Mới đến",
+    "slideHear": "Nghe cả hai phía",
+    "slideSay": "Nói câu của bạn",
+    "slideSee": "Xem trên thẻ",
+    "dotHear": "Nghe",
+    "dotSay": "Nói",
+    "dotSee": "Xem",
+    "yourLine": "Câu của bạn",
+    "slideList": "Hình"
   },
   "offline": {
     "onPhone": "Trên điện thoại này",

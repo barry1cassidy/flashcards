@@ -113,8 +113,141 @@ textarea {
   color: #9eb0f8;
 }
 
-.hello {
-  margin-top: 22px;
+.welcome-stage {
+  display: grid;
+  margin-top: 8px;
+}
+
+.welcome-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 228px;
+}
+
+.welcome-slide[hidden] {
+  display: none;
+}
+
+.welcome-speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-stage .wave {
+  margin: 0;
+  height: 40px;
+}
+
+.welcome-caption {
+  margin: 0;
+  color: #3d4f8f;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.welcome-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.welcome-dots button {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.welcome-dots button[aria-current='true'] {
+  background: #e4e9ff;
+  color: #1b2433;
+}
+
+.welcome-dots button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.welcome-line,
+.welcome-card {
+  width: min(100%, 280px);
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.welcome-place,
+.welcome-said,
+.welcome-yours,
+.welcome-front,
+.welcome-back {
+  margin: 0;
+}
+
+.welcome-place {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.welcome-said {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.welcome-yours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #14523a;
+  font-weight: 700;
+}
+
+.welcome-yours span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #d7f6ea;
+  color: #14523a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.welcome-front {
+  font-size: 34px;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.welcome-back {
+  margin-top: 4px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.welcome .copy {
+  margin-top: 4px;
+}
+
+.welcome .actions {
+  margin-top: 16px;
 }
 
 .cast {
@@ -1212,6 +1345,10 @@ button.start-more {
   margin-top: 4px;
   gap: 6px;
   padding: 16px 12px 8px;
+}
+
+.start-more + .start-pro {
+  margin-top: 28px;
 }
 
 .start-home .home-band,
@@ -3151,6 +3288,29 @@ html[data-theme='dark'] .listen-now,
 html[data-theme='dark'] .field input,
 html[data-theme='dark'] .field select,
 html[data-theme='dark'] .field textarea,
+html[data-theme='dark'] .welcome-caption {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .welcome-dots button[aria-current='true'] {
+  background: #2c3a66;
+  color: #e7ecff;
+}
+
+html[data-theme='dark'] .welcome-line,
+html[data-theme='dark'] .welcome-card {
+  background: #1c2433;
+}
+
+html[data-theme='dark'] .welcome-yours,
+html[data-theme='dark'] .welcome-yours span {
+  color: #d7f6ea;
+}
+
+html[data-theme='dark'] .welcome-yours span {
+  background: #1a4334;
+}
+
 html[data-theme='dark'] .btn.google {
   background: #243044;
   color: var(--ink);
