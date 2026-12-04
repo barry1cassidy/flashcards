@@ -162,9 +162,6 @@
     "differentLanguages": "İki farklı dil seç.",
     "describeRequired": "İstediğin konuşmayı anlat.",
     "writing": "Konuşma yazılıyor…",
-    "generate": "Oluştur · 1 kredi",
-    "useLearned": "Tam öğrenilen sahneleri kullan",
-    "ignoreLearned": "Tam öğrenilen sahneleri kullanma",
     "restaurantTitle": "Restoranda",
     "taxiTitle": "Taksi'de",
     "supermarketTitle": "Markette",
@@ -185,31 +182,103 @@
     "taxiLine": "Nereye gittiğini söyle ve ücreti sor.",
     "supermarketLine": "İhtiyacın olanı bul ve kasada öde.",
     "directionsLine": "Yakındaki bir yere nasıl gidileceğini sor.",
-    "advanced": "İleri",
-    "advancedHint": "Kısa sahne; yakın zamanda tam öğrendiğin derslerle.",
-    "length": "Uzunluk",
     "quick": "Kısa",
     "quickHint": "Yaklaşık 8 tur",
     "full": "Uzun",
     "fullHint": "Yaklaşık 12 tur",
-    "buildOn": "Bunların üstüne kur",
-    "buildOnHint": "En fazla 3 seç. Kapalı bırakırsan en son tam öğrendiğin 5 sahne kullanılır.",
-    "buildOnOff": "Hangilerini seçeceğini belirlemek için yukarıdaki tam öğrenilen sahneleri aç.",
-    "buildOnCount_one": "{{count}} seçilen sahne",
-    "buildOnCount_other": "{{count}} seçilen sahne",
-    "buildOnRecent": "Son tam öğrenilen sahneler",
     "noLearned": "Bu dillerde henüz tam öğrenilen sahne yok.",
-    "includeWords": "Bu sözcükleri ekle",
-    "includeWordsHint": "{{language}} dilinde bir sözcük yaz. Çeviriyi kontrol et, sonra ekle. Bir sözcük yalnızca konuşmaya uyarsa kullanılır.",
-    "wordIn": "{{language}} dilinde",
-    "summaryQuick": "Uzunluk: Kısa, yaklaşık 8 tur",
-    "summaryFull": "Uzunluk: Uzun, yaklaşık 12 tur",
-    "translate": "Çevir",
-    "addWord": "Sözcük ekle",
-    "wordCount_one": "{{count}} sözcük",
-    "wordCount_other": "{{count}} sözcük",
-    "wordLimitQuick": "Kısa bir sahne 2 sözcük içerebilir.",
-    "wordLimitFull": "Uzun bir sahne 4 sözcük içerebilir."
+    "ideas": {
+      "cafe": [
+        "Bir arkadaşın için sipariş ver",
+        "Wi-Fi’ı sor",
+        "İçeceğin yanlış geldi"
+      ],
+      "airport": [
+        "Uçuşun gecikti",
+        "Cam kenarı iste",
+        "Bavulun çok ağır"
+      ],
+      "doctor": [
+        "Kötü bir öksürüğün var",
+        "Reçeteyi sor",
+        "Kontrol randevusu al"
+      ],
+      "hotel": [
+        "Geç çıkış iste",
+        "Oda çok gürültülü",
+        "Yakında bir restoran sor"
+      ],
+      "pharmacy": [
+        "Baş ağrısı için bir şey",
+        "Ne sıklıkla alınacağını sor",
+        "Güneş yanığı için bir şey"
+      ],
+      "interview": [
+        "Son işini anlat",
+        "Çalışma saatlerini sor",
+        "İşi neden istediğini söyle"
+      ],
+      "restaurant": [
+        "Garsonun ne önerdiğini sor",
+        "Alerjin var",
+        "Hesabı bölüşün"
+      ],
+      "taxi": [
+        "Şoförden beklemesini iste",
+        "Daha hızlı bir yol seç",
+        "Kartla öde"
+      ],
+      "supermarket": [
+        "Glütensiz yiyecek bul",
+        "Yumurtaların yerini sor",
+        "Kasada fiyat yanlış"
+      ],
+      "directions": [
+        "Tren istasyonunu bul",
+        "Yürüyerek gidilir mi diye sor",
+        "Bir ATM bul"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Oluşturmaya geç",
+    "skip": "Atla",
+    "next": "İleri",
+    "change": "Değiştir",
+    "stepOf": "Adım {{step}} / {{total}}",
+    "whatLede": "Bir fikir seç ya da kendin yaz. Boş bırakırsan biz seçeriz.",
+    "describeLede": "Nerede olduğunu, kiminle konuştuğunu ve ne olduğunu söyle.",
+    "buildTitle": "Bildiklerinin üzerine kur",
+    "buildLede_one": "1 sahneyi tamamen öğrendin. Ondan bir iki kelimeyi yeniden kullanır, belki kaldığı yerden devam ederiz.",
+    "buildLede_other": "{{count}} sahneyi tamamen öğrendin. Her birinden bir iki kelimeyi yeniden kullanır, belki birini kaldığı yerden sürdürürüz.",
+    "howWordsTitle": "Bir iki kelime",
+    "howWords": "Bildiğin kelimeler yeni cümlelerde geri gelir.",
+    "howNextTitle": "Sonraki adım",
+    "howNext": "Kahve mi sipariş ettin? Sırada ödeme yapmak ya da Wi-Fi sormak olabilir.",
+    "recentTitle_one": "En son sahnem",
+    "recentTitle_other": "En son {{count}} sahnem",
+    "recentHint": "En son öğrendiğin sahneler.",
+    "pickTitle": "En fazla 3 seç",
+    "pickHint": "Temel alınacak sahneleri seç.",
+    "picked": "3 sahneden {{count}} seçildi",
+    "freshTitle": "Sıfırdan başla",
+    "freshHint": "Onları kullanmayan yeni bir sahne.",
+    "lengthTitle": "Ne kadar uzun?",
+    "lengthLede": "Kısa, bir kahve molasına sığar. Tam, daha çok karşılıklı konuşma sunar.",
+    "wordsTitle": "Eklenecek kelime var mı?",
+    "wordsLede": "{{native}} bir kelime yaz. {{target}} karşılığını ekleriz ve sadece sahneye uyuyorsa kullanırız.",
+    "wordIn": "Kelime ({{language}})",
+    "add": "Ekle",
+    "wordsLeft": "{{cap}} kelimeden {{left}} kaldı",
+    "reviewTitle": "Yazmaya hazır",
+    "reviewLede": "Değiştirmek için bir satıra dokun.",
+    "sumHappens": "Ne oluyor",
+    "weChoose": "Biz seçeriz",
+    "sumBuild": "Temel aldığı",
+    "sumLength": "Uzunluk",
+    "sumWords": "Kelimeler",
+    "none": "Yok",
+    "write": "Yaz · 1 kredi"
   },
   "practice": {
     "backToList": "Konuşmalara dön",

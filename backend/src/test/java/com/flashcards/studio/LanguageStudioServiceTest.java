@@ -147,7 +147,7 @@ class LanguageStudioServiceTest {
         assertTrue(context.contains("Cafe order"));
         assertTrue(context.contains("[pharmacy, A2]"));
         assertTrue(context.contains("Un café, s'il vous plaît."));
-        assertFalse(context.contains("Bien sûr."));
+        assertTrue(context.contains("YOU: Un café, s'il vous plaît."));
         verify(conversationRepository)
                 .findByUser_IdAndStatusAndNativeLanguageAndTargetLanguageOrderByLearnedAtDescUpdatedAtDesc(
                         eq(USER_ID),
@@ -189,16 +189,53 @@ class LanguageStudioServiceTest {
     void historyBlockRecyclesKnownWordsAndAvoidsInProgressScenes() {
         String block = LanguageStudioService.historyBlock(
                 "- Cafe order [cafe, A2]\n  Un café, s'il vous plaît.\n",
+                false,
                 "- Airport bag [airport, A2]\n  Où est mon sac ?\n");
 
         assertTrue(block.contains("still in progress"));
         assertTrue(block.contains("Do not recycle their phrases as known vocabulary"));
         assertTrue(block.contains("Airport bag"));
-        assertTrue(block.contains("3 to 6"));
+        assertTrue(block.contains("one or two words or short chunks from each scene"));
+        assertTrue(block.contains("never more than " + LanguageStudioService.LEARNED_WORDS_TOTAL + " in total"));
+        assertTrue(block.contains("most recently learned"));
+        assertTrue(block.contains("You may continue one"));
         assertTrue(block.contains("Un café, s'il vous plaît."));
         int inProgressAt = block.indexOf("Airport bag");
         int learnedAt = block.indexOf("Cafe order");
         assertTrue(inProgressAt >= 0 && learnedAt > inProgressAt);
+    }
+
+    @Test
+    void historyBlockPrefersContinuingAChosenScene() {
+        String block = LanguageStudioService.historyBlock("- Cafe order [cafe, A2]\n", true, "");
+
+        assertTrue(block.contains("chose these fully learned scenes"));
+        assertTrue(block.contains("Prefer to continue one chosen scene to its natural next step"));
+        assertFalse(block.contains("still in progress"));
+    }
+
+    @Test
+    void learnedContextIncludesRolesAndHowTheSceneEnded() {
+        LanguageConversation cafe = scene("Cafe order");
+        cafe.setYourRole("customer");
+        cafe.setTheirRole("barista");
+        LanguageTurn you = new LanguageTurn();
+        you.setRole(LanguageTurnRole.YOU);
+        you.setTargetText("Un café, s'il vous plaît.");
+        LanguageTurn them = new LanguageTurn();
+        them.setRole(LanguageTurnRole.THEM);
+        them.setTargetText("Ça fait trois euros.");
+        cafe.setTurns(List.of(you, them));
+        when(conversationRepository
+                        .findByUser_IdAndStatusAndNativeLanguageAndTargetLanguageOrderByLearnedAtDescUpdatedAtDesc(
+                                eq(USER_ID), eq(LanguageSceneStatus.LEARNED), eq("en-US"), eq("fr-FR"), any(Pageable.class)))
+                .thenReturn(List.of(cafe));
+
+        String context = studioService.learnedContext(USER_ID, "en-US", "fr-FR");
+
+        assertTrue(context.contains("learner is customer, other person is barista"));
+        assertTrue(context.contains("How it ended:"));
+        assertTrue(context.contains("THEM: Ça fait trois euros."));
     }
 
     private LanguageConversation scene(String title) {

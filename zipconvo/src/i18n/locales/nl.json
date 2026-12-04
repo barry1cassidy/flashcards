@@ -162,9 +162,6 @@
     "differentLanguages": "Kies twee verschillende talen.",
     "describeRequired": "Beschrijf het gesprek dat je wilt.",
     "writing": "Gesprek wordt geschreven…",
-    "generate": "Genereren · 1 tegoed",
-    "useLearned": "Beheerste scènes gebruiken",
-    "ignoreLearned": "Beheerste scènes niet gebruiken",
     "restaurantTitle": "In het restaurant",
     "taxiTitle": "In een taxi",
     "supermarketTitle": "In de supermarkt",
@@ -185,31 +182,103 @@
     "taxiLine": "Zeg waar je heen gaat en vraag naar het tarief.",
     "supermarketLine": "Zoek wat je nodig hebt en betaal bij de kassa.",
     "directionsLine": "Vraag hoe je ergens in de buurt komt.",
-    "advanced": "Geavanceerd",
-    "advancedHint": "Korte scène op basis van recente beheerste scènes.",
-    "length": "Lengte",
     "quick": "Kort",
     "quickHint": "Ongeveer 8 beurten",
     "full": "Volledig",
     "fullHint": "Ongeveer 12 beurten",
-    "buildOn": "Bouw hierop",
-    "buildOnHint": "Kies er maximaal 3. Laat ze uit om je 5 meest recente beheerste scènes te gebruiken.",
-    "buildOnOff": "Zet hierboven volledig beheerste scènes aan om te kiezen welke.",
-    "buildOnCount_one": "{{count}} gekozen scène",
-    "buildOnCount_other": "{{count}} gekozen scènes",
-    "buildOnRecent": "Recente beheerste scènes",
     "noLearned": "Nog geen beheerste scènes in deze talen.",
-    "includeWords": "Neem deze woorden op",
-    "includeWordsHint": "Typ een woord in {{language}}. Controleer de vertaling en voeg het toe. Een woord wordt alleen gebruikt als het in het gesprek past.",
-    "wordIn": "In {{language}}",
-    "summaryQuick": "Lengte: Kort, ongeveer 8 beurten",
-    "summaryFull": "Lengte: Volledig, ongeveer 12 beurten",
-    "translate": "Vertaal",
-    "addWord": "Woord toevoegen",
-    "wordCount_one": "{{count}} woord",
-    "wordCount_other": "{{count}} woorden",
-    "wordLimitQuick": "Een korte scène kan 2 woorden bevatten.",
-    "wordLimitFull": "Een volledige scène kan 4 woorden bevatten."
+    "ideas": {
+      "cafe": [
+        "Voor een vriend bestellen",
+        "Naar de wifi vragen",
+        "Je drankje klopt niet"
+      ],
+      "airport": [
+        "Je vlucht heeft vertraging",
+        "Om een raamplek vragen",
+        "Je koffer is te zwaar"
+      ],
+      "doctor": [
+        "Je hoest erg",
+        "Vragen over een recept",
+        "Een vervolgafspraak maken"
+      ],
+      "hotel": [
+        "Later uitchecken vragen",
+        "De kamer is te lawaaiig",
+        "Naar een restaurant in de buurt vragen"
+      ],
+      "pharmacy": [
+        "Iets tegen hoofdpijn",
+        "Vragen hoe vaak je het neemt",
+        "Iets tegen zonnebrand"
+      ],
+      "interview": [
+        "Over je vorige baan praten",
+        "Naar de werktijden vragen",
+        "Zeggen waarom je de baan wilt"
+      ],
+      "restaurant": [
+        "Vragen wat de ober aanraadt",
+        "Je hebt een allergie",
+        "De rekening delen"
+      ],
+      "taxi": [
+        "De chauffeur vragen te wachten",
+        "Een snellere route nemen",
+        "Met de kaart betalen"
+      ],
+      "supermarket": [
+        "Glutenvrij eten vinden",
+        "Vragen waar de eieren liggen",
+        "De prijs bij de kassa klopt niet"
+      ],
+      "directions": [
+        "Het station vinden",
+        "Vragen of het te lopen is",
+        "Een geldautomaat vinden"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Direct maken",
+    "skip": "Overslaan",
+    "next": "Volgende",
+    "change": "Wijzigen",
+    "stepOf": "Stap {{step}} van {{total}}",
+    "whatLede": "Kies een idee of schrijf je eigen. Laat het leeg en wij kiezen.",
+    "describeLede": "Zeg waar je bent, met wie je praat en wat er gebeurt.",
+    "buildTitle": "Bouw voort op wat je kent",
+    "buildLede_one": "Je hebt 1 scène helemaal geleerd. We gebruiken er een of twee woorden uit opnieuw en gaan misschien verder waar die ophield.",
+    "buildLede_other": "Je hebt {{count}} scènes helemaal geleerd. We gebruiken uit elke scène een of twee woorden opnieuw en gaan misschien verder waar er een ophield.",
+    "howWordsTitle": "Een woord of twee",
+    "howWords": "Woorden die je al kent, komen terug in nieuwe zinnen.",
+    "howNextTitle": "De volgende stap",
+    "howNext": "Koffie besteld? Daarna betaal je misschien of vraag je naar de wifi.",
+    "recentTitle_one": "Mijn nieuwste scène",
+    "recentTitle_other": "Mijn {{count}} nieuwste",
+    "recentHint": "De scènes die je het laatst hebt geleerd.",
+    "pickTitle": "Kies er tot 3",
+    "pickHint": "Kies de scènes om op voort te bouwen.",
+    "picked": "{{count}} van 3 gekozen",
+    "freshTitle": "Opnieuw beginnen",
+    "freshHint": "Een nieuwe scène die ze niet gebruikt.",
+    "lengthTitle": "Hoe lang?",
+    "lengthLede": "Kort past in een koffiepauze. Volledig heeft ruimte voor meer heen en weer.",
+    "wordsTitle": "Woorden toevoegen?",
+    "wordsLede": "Typ een woord in het {{native}}. Wij voegen het {{target}} toe en gebruiken het alleen als het in de scène past.",
+    "wordIn": "Woord in het {{language}}",
+    "add": "Toevoegen",
+    "wordsLeft": "Nog {{left}} van {{cap}} woorden",
+    "reviewTitle": "Klaar om te schrijven",
+    "reviewLede": "Tik op een regel om die te wijzigen.",
+    "sumHappens": "Wat er gebeurt",
+    "weChoose": "Wij kiezen",
+    "sumBuild": "Bouwt voort op",
+    "sumLength": "Lengte",
+    "sumWords": "Woorden",
+    "none": "Geen",
+    "write": "Schrijven · 1 credit"
   },
   "practice": {
     "backToList": "Terug naar gesprekken",

@@ -162,9 +162,6 @@
     "differentLanguages": "Scegli due lingue diverse.",
     "describeRequired": "Descrivi la conversazione che vuoi.",
     "writing": "Scrittura della conversazione…",
-    "generate": "Genera · 1 credito",
-    "useLearned": "Usa scene padroneggiate",
-    "ignoreLearned": "Non usare scene padroneggiate",
     "restaurantTitle": "Al ristorante",
     "taxiTitle": "In taxi",
     "supermarketTitle": "Al supermercato",
@@ -185,31 +182,105 @@
     "directionsLine": "Chiedi come arrivare in un posto vicino.",
     "translating": "Traduzione…",
     "removeWord": "Rimuovi",
-    "advanced": "Avanzate",
-    "advancedHint": "Scena rapida, usando le lezioni imparate di recente.",
-    "length": "Durata",
     "quick": "Rapida",
     "quickHint": "Circa 8 battute",
     "full": "Completa",
     "fullHint": "Circa 12 battute",
-    "buildOn": "Basati su queste",
-    "buildOnHint": "Scegline fino a 3. Se non ne scegli, si usano le 5 scene imparate più recenti.",
-    "buildOnOff": "Attiva sopra le scene completamente imparate per scegliere quali.",
-    "buildOnCount_one": "{{count}} scena scelta",
-    "buildOnCount_other": "{{count}} scene scelte",
-    "buildOnRecent": "Scene imparate recenti",
     "noLearned": "Non ci sono ancora scene imparate in queste lingue.",
-    "includeWords": "Includi queste parole",
-    "includeWordsHint": "Scrivi una parola in {{language}}. Controlla la traduzione, poi aggiungila. Una parola entra solo se sta bene nella conversazione.",
-    "wordIn": "In {{language}}",
-    "summaryQuick": "Durata: Rapida, circa 8 battute",
-    "summaryFull": "Durata: Completa, circa 12 battute",
-    "translate": "Traduci",
-    "addWord": "Aggiungi parola",
-    "wordCount_one": "{{count}} parola",
-    "wordCount_other": "{{count}} parole",
-    "wordLimitQuick": "Una scena rapida può includere 2 parole.",
-    "wordLimitFull": "Una scena completa può includere 4 parole."
+    "ideas": {
+      "cafe": [
+        "Ordinare per un amico",
+        "Chiedere del Wi-Fi",
+        "La bevanda è sbagliata"
+      ],
+      "airport": [
+        "Il volo è in ritardo",
+        "Chiedere il finestrino",
+        "La valigia è troppo pesante"
+      ],
+      "doctor": [
+        "Hai una brutta tosse",
+        "Chiedere della ricetta",
+        "Prenotare un controllo"
+      ],
+      "hotel": [
+        "Chiedere un check-out tardivo",
+        "La camera è rumorosa",
+        "Chiedere un ristorante vicino"
+      ],
+      "pharmacy": [
+        "Qualcosa per il mal di testa",
+        "Chiedere ogni quanto prenderlo",
+        "Qualcosa per le scottature"
+      ],
+      "interview": [
+        "Parlare dell’ultimo lavoro",
+        "Chiedere gli orari",
+        "Dire perché vuoi il lavoro"
+      ],
+      "restaurant": [
+        "Chiedere cosa consiglia il cameriere",
+        "Hai un’allergia",
+        "Dividere il conto"
+      ],
+      "taxi": [
+        "Chiedere all’autista di aspettare",
+        "Prendere una strada più veloce",
+        "Pagare con carta"
+      ],
+      "supermarket": [
+        "Trovare cibo senza glutine",
+        "Chiedere dove sono le uova",
+        "Il prezzo alla cassa è sbagliato"
+      ],
+      "directions": [
+        "Trovare la stazione",
+        "Chiedere se ci si arriva a piedi",
+        "Trovare un bancomat"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Vai alla creazione",
+    "skip": "Salta",
+    "next": "Avanti",
+    "change": "Cambia",
+    "stepOf": "Passo {{step}} di {{total}}",
+    "whatLede": "Scegli un’idea o scrivi la tua. Se lasci vuoto, scegliamo noi.",
+    "describeLede": "Di’ dove sei, con chi parli e cosa succede.",
+    "buildTitle": "Parti da ciò che sai",
+    "buildLede_one": "Hai imparato del tutto 1 scena. Riusiamo una o due parole e forse riprendiamo da dove si era fermata.",
+    "buildLede_other": "Hai imparato del tutto {{count}} scene. Riusiamo una o due parole da ciascuna e forse riprendiamo da dove una si era fermata.",
+    "buildLede_many": "Hai imparato del tutto {{count}} scene. Riusiamo una o due parole da ciascuna e forse riprendiamo da dove una si era fermata.",
+    "howWordsTitle": "Una o due parole",
+    "howWords": "Parole che conosci già tornano in frasi nuove.",
+    "howNextTitle": "Il passo successivo",
+    "howNext": "Hai ordinato un caffè? Ora potresti pagare o chiedere il Wi-Fi.",
+    "recentTitle_one": "La mia scena più recente",
+    "recentTitle_other": "Le mie {{count}} più recenti",
+    "recentTitle_many": "Le mie {{count}} più recenti",
+    "recentHint": "Le ultime scene che hai imparato.",
+    "pickTitle": "Scegline fino a 3",
+    "pickHint": "Scegli le scene su cui basarti.",
+    "picked": "{{count}} di 3 scelte",
+    "freshTitle": "Ricomincia da capo",
+    "freshHint": "Una scena nuova che non le usa.",
+    "lengthTitle": "Quanto lunga?",
+    "lengthLede": "Breve sta in una pausa caffè. Completa ha più scambi.",
+    "wordsTitle": "Parole da includere?",
+    "wordsLede": "Scrivi una parola in {{native}}. Aggiungiamo la traduzione in {{target}} e la usiamo solo se si adatta alla scena.",
+    "wordIn": "Parola in {{language}}",
+    "add": "Aggiungi",
+    "wordsLeft": "Restano {{left}} parole su {{cap}}",
+    "reviewTitle": "Pronta da scrivere",
+    "reviewLede": "Tocca una riga per cambiarla.",
+    "sumHappens": "Cosa succede",
+    "weChoose": "Scegliamo noi",
+    "sumBuild": "Si basa su",
+    "sumLength": "Durata",
+    "sumWords": "Parole",
+    "none": "Nessuna",
+    "write": "Scrivila · 1 credito"
   },
   "practice": {
     "backToList": "Torna alle conversazioni",

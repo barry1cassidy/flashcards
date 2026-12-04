@@ -162,9 +162,6 @@
     "differentLanguages": "Chọn hai ngôn ngữ khác nhau.",
     "describeRequired": "Mô tả cuộc trò chuyện bạn muốn.",
     "writing": "Đang viết hội thoại…",
-    "generate": "Tạo · 1 tín dụng",
-    "useLearned": "Dùng các cảnh đã học vững",
-    "ignoreLearned": "Không dùng các cảnh đã học vững",
     "restaurantTitle": "Ở nhà hàng",
     "taxiTitle": "Trên taxi",
     "supermarketTitle": "Ở siêu thị",
@@ -185,31 +182,103 @@
     "taxiLine": "Nói bạn đi đâu và hỏi giá.",
     "supermarketLine": "Tìm thứ bạn cần và trả tiền ở quầy.",
     "directionsLine": "Hỏi đường đến một nơi gần đó.",
-    "advanced": "Nâng cao",
-    "advancedHint": "Cảnh ngắn, dùng bài vừa học vững.",
-    "length": "Độ dài",
     "quick": "Ngắn",
     "quickHint": "Khoảng 8 lượt",
     "full": "Dài",
     "fullHint": "Khoảng 12 lượt",
-    "buildOn": "Dựa trên các cảnh này",
-    "buildOnHint": "Chọn tối đa 3. Bỏ chọn để dùng 5 cảnh đã học vững gần đây nhất.",
-    "buildOnOff": "Bật các cảnh đã học vững ở trên để chọn cảnh nào.",
-    "buildOnCount_one": "{{count}} cảnh đã chọn",
-    "buildOnCount_other": "{{count}} cảnh đã chọn",
-    "buildOnRecent": "Cảnh đã học vững gần đây",
     "noLearned": "Chưa có cảnh đã học vững trong các ngôn ngữ này.",
-    "includeWords": "Thêm các từ này",
-    "includeWordsHint": "Gõ một từ bằng {{language}}. Kiểm tra bản dịch, rồi thêm. Một từ chỉ được dùng khi hợp với hội thoại.",
-    "wordIn": "Bằng {{language}}",
-    "summaryQuick": "Độ dài: Ngắn, khoảng 8 lượt",
-    "summaryFull": "Độ dài: Dài, khoảng 12 lượt",
-    "translate": "Dịch",
-    "addWord": "Thêm từ",
-    "wordCount_one": "{{count}} từ",
-    "wordCount_other": "{{count}} từ",
-    "wordLimitQuick": "Cảnh ngắn thêm được 2 từ.",
-    "wordLimitFull": "Cảnh dài thêm được 4 từ."
+    "ideas": {
+      "cafe": [
+        "Gọi món cho bạn",
+        "Hỏi Wi-Fi",
+        "Đồ uống bị nhầm"
+      ],
+      "airport": [
+        "Chuyến bay bị trễ",
+        "Xin ghế cạnh cửa sổ",
+        "Hành lý quá nặng"
+      ],
+      "doctor": [
+        "Bạn ho nhiều",
+        "Hỏi về đơn thuốc",
+        "Hẹn tái khám"
+      ],
+      "hotel": [
+        "Xin trả phòng muộn",
+        "Phòng quá ồn",
+        "Hỏi nhà hàng gần đây"
+      ],
+      "pharmacy": [
+        "Thuốc đau đầu",
+        "Hỏi uống bao lâu một lần",
+        "Thuốc cho da cháy nắng"
+      ],
+      "interview": [
+        "Kể về công việc trước",
+        "Hỏi giờ làm việc",
+        "Nói vì sao bạn muốn công việc này"
+      ],
+      "restaurant": [
+        "Hỏi phục vụ gợi ý món gì",
+        "Bạn bị dị ứng",
+        "Chia hóa đơn"
+      ],
+      "taxi": [
+        "Nhờ tài xế chờ",
+        "Đi đường nhanh hơn",
+        "Trả bằng thẻ"
+      ],
+      "supermarket": [
+        "Tìm đồ không gluten",
+        "Hỏi trứng ở đâu",
+        "Quầy tính sai giá"
+      ],
+      "directions": [
+        "Tìm ga tàu",
+        "Hỏi có đi bộ được không",
+        "Tìm cây ATM"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Tạo ngay",
+    "skip": "Bỏ qua",
+    "next": "Tiếp",
+    "change": "Đổi",
+    "stepOf": "Bước {{step}}/{{total}}",
+    "whatLede": "Chọn một ý tưởng hoặc tự viết. Để trống thì chúng tôi chọn.",
+    "describeLede": "Cho biết bạn đang ở đâu, nói chuyện với ai và chuyện gì xảy ra.",
+    "buildTitle": "Dựa trên những gì bạn biết",
+    "buildLede_one": "Bạn đã học xong 1 cảnh. Chúng tôi dùng lại một hai từ trong đó, và có thể tiếp nối từ chỗ cảnh kết thúc.",
+    "buildLede_other": "Bạn đã học xong {{count}} cảnh. Chúng tôi dùng lại một hai từ trong mỗi cảnh, và có thể tiếp nối một cảnh từ chỗ nó kết thúc.",
+    "howWordsTitle": "Một hai từ",
+    "howWords": "Những từ bạn đã biết quay lại trong câu mới.",
+    "howNextTitle": "Bước tiếp theo",
+    "howNext": "Đã gọi cà phê? Tiếp theo bạn có thể trả tiền hoặc hỏi Wi-Fi.",
+    "recentTitle_one": "Cảnh mới nhất của tôi",
+    "recentTitle_other": "{{count}} cảnh mới nhất",
+    "recentHint": "Những cảnh bạn học xong gần đây nhất.",
+    "pickTitle": "Chọn tối đa 3",
+    "pickHint": "Chọn các cảnh làm nền.",
+    "picked": "Đã chọn {{count}}/3",
+    "freshTitle": "Bắt đầu mới",
+    "freshHint": "Một cảnh mới không dùng chúng.",
+    "lengthTitle": "Dài bao nhiêu?",
+    "lengthLede": "Ngắn vừa một lúc nghỉ uống cà phê. Đầy đủ có nhiều qua lại hơn.",
+    "wordsTitle": "Có từ nào muốn thêm?",
+    "wordsLede": "Nhập một từ bằng {{native}}. Chúng tôi thêm bản {{target}} và chỉ dùng khi hợp với cảnh.",
+    "wordIn": "Từ bằng {{language}}",
+    "add": "Thêm",
+    "wordsLeft": "Còn {{left}}/{{cap}} từ",
+    "reviewTitle": "Sẵn sàng viết",
+    "reviewLede": "Chạm vào dòng bất kỳ để đổi.",
+    "sumHappens": "Chuyện gì xảy ra",
+    "weChoose": "Chúng tôi chọn",
+    "sumBuild": "Dựa trên",
+    "sumLength": "Độ dài",
+    "sumWords": "Từ",
+    "none": "Không có",
+    "write": "Viết · 1 tín dụng"
   },
   "practice": {
     "backToList": "Về danh sách hội thoại",

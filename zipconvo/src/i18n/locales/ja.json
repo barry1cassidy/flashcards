@@ -162,9 +162,6 @@
     "differentLanguages": "別々の言語を二つ選んでください。",
     "describeRequired": "したい会話を書いてください。",
     "writing": "会話を書いています…",
-    "generate": "生成 · 1 クレジット",
-    "useLearned": "完全に覚えた場面を使う",
-    "ignoreLearned": "完全に覚えた場面は使わない",
     "restaurantTitle": "レストランで",
     "taxiTitle": "タクシーで",
     "supermarketTitle": "スーパーで",
@@ -185,31 +182,103 @@
     "taxiLine": "行き先を伝えて、料金を聞きます。",
     "supermarketLine": "必要なものを見つけて、レジで払います。",
     "directionsLine": "近くへの行き方を聞きます。",
-    "advanced": "詳細",
-    "advancedHint": "短い場面です。最近完全に覚えた内容を使います。",
-    "length": "長さ",
     "quick": "短い",
     "quickHint": "約8のセリフ",
     "full": "長い",
     "fullHint": "約12のセリフ",
-    "buildOn": "これらを元に",
-    "buildOnHint": "3つまで選べます。選ばなければ、最近完全に覚えた場面5つを使います。",
-    "buildOnOff": "上で完全に覚えた場面をオンにすると、使うものを選べます。",
-    "buildOnCount_one": "選択中 {{count}} 場面",
-    "buildOnCount_other": "選択中 {{count}} 場面",
-    "buildOnRecent": "最近完全に覚えた場面",
     "noLearned": "これらの言語には、完全に覚えた場面がまだありません。",
-    "includeWords": "これらの単語を入れる",
-    "includeWordsHint": "{{language}} で単語を入力します。訳を確認してから追加します。会話に合うときだけ使われます。",
-    "wordIn": "{{language}} で",
-    "summaryQuick": "長さ：短い、約8のセリフ",
-    "summaryFull": "長さ：長い、約12のセリフ",
-    "translate": "翻訳",
-    "addWord": "単語を追加",
-    "wordCount_one": "{{count}} 語",
-    "wordCount_other": "{{count}} 語",
-    "wordLimitQuick": "短い場面に入れられる単語は2つまでです。",
-    "wordLimitFull": "長い場面に入れられる単語は4つまでです。"
+    "ideas": {
+      "cafe": [
+        "友だちの分も注文する",
+        "Wi-Fiについて聞く",
+        "飲み物が違う"
+      ],
+      "airport": [
+        "フライトが遅れている",
+        "窓側の席を頼む",
+        "荷物が重すぎる"
+      ],
+      "doctor": [
+        "ひどい咳が出る",
+        "処方箋について聞く",
+        "次の予約を取る"
+      ],
+      "hotel": [
+        "レイトチェックアウトを頼む",
+        "部屋がうるさい",
+        "近くのレストランを聞く"
+      ],
+      "pharmacy": [
+        "頭痛の薬がほしい",
+        "飲む回数を聞く",
+        "日焼けの薬がほしい"
+      ],
+      "interview": [
+        "前の仕事について話す",
+        "勤務時間を聞く",
+        "志望理由を話す"
+      ],
+      "restaurant": [
+        "おすすめを聞く",
+        "アレルギーがある",
+        "割り勘にする"
+      ],
+      "taxi": [
+        "運転手に待ってもらう",
+        "早い道で行ってもらう",
+        "カードで払う"
+      ],
+      "supermarket": [
+        "グルテンフリーの食品を探す",
+        "卵の場所を聞く",
+        "レジで値段が違う"
+      ],
+      "directions": [
+        "駅を探す",
+        "歩いて行けるか聞く",
+        "ATMを探す"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "作成へ進む",
+    "skip": "スキップ",
+    "next": "次へ",
+    "change": "変更",
+    "stepOf": "ステップ {{step}}/{{total}}",
+    "whatLede": "アイデアを選ぶか、自分で書いてください。空欄ならこちらで選びます。",
+    "describeLede": "どこにいて、誰と話し、何が起きるかを書いてください。",
+    "buildTitle": "覚えたことを活かす",
+    "buildLede_one": "習得したシーンは1つです。そこから1〜2語を再利用し、終わったところから続けることもあります。",
+    "buildLede_other": "習得したシーンは{{count}}個です。各シーンから1〜2語を再利用し、どれかを終わったところから続けることもあります。",
+    "howWordsTitle": "1〜2語だけ",
+    "howWords": "知っている単語が新しいセリフに出てきます。",
+    "howNextTitle": "次の展開",
+    "howNext": "コーヒーを注文した？次は支払いやWi-Fiを聞く場面かも。",
+    "recentTitle_one": "最新のシーン",
+    "recentTitle_other": "最新の{{count}}シーン",
+    "recentHint": "最後に習得したシーン。",
+    "pickTitle": "最大3つ選ぶ",
+    "pickHint": "土台にするシーンを選びます。",
+    "picked": "{{count}}/3 選択",
+    "freshTitle": "ゼロから作る",
+    "freshHint": "それらを使わない新しいシーン。",
+    "lengthTitle": "長さは？",
+    "lengthLede": "ショートはコーヒー休憩にぴったり。フルはやりとりが多めです。",
+    "wordsTitle": "入れたい単語は？",
+    "wordsLede": "{{native}}で単語を入力してください。{{target}}を追加し、シーンに合うときだけ使います。",
+    "wordIn": "{{language}}の単語",
+    "add": "追加",
+    "wordsLeft": "残り {{left}}/{{cap}} 語",
+    "reviewTitle": "準備完了",
+    "reviewLede": "行をタップすると変更できます。",
+    "sumHappens": "内容",
+    "weChoose": "おまかせ",
+    "sumBuild": "土台",
+    "sumLength": "長さ",
+    "sumWords": "単語",
+    "none": "なし",
+    "write": "作成する · 1クレジット"
   },
   "practice": {
     "backToList": "会話一覧へ戻る",

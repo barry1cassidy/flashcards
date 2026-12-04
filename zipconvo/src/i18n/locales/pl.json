@@ -162,9 +162,6 @@
     "differentLanguages": "Wybierz dwa różne języki.",
     "describeRequired": "Opisz rozmowę, której chcesz.",
     "writing": "Pisanie rozmowy…",
-    "generate": "Generuj · 1 kredyt",
-    "useLearned": "Użyj opanowanych scen",
-    "ignoreLearned": "Nie używaj opanowanych scen",
     "restaurantTitle": "W restauracji",
     "taxiTitle": "W taksówce",
     "supermarketTitle": "W supermarkecie",
@@ -185,31 +182,107 @@
     "taxiLine": "Powiedz, dokąd jedziesz, i zapytaj o cenę.",
     "supermarketLine": "Znajdź to, czego potrzebujesz, i zapłać przy kasie.",
     "directionsLine": "Zapytaj, jak dojść gdzieś w pobliżu.",
-    "advanced": "Zaawansowane",
-    "advancedHint": "Krótka scena na podstawie ostatnich opanowanych scen.",
-    "length": "Długość",
     "quick": "Krótka",
     "quickHint": "Około 8 tur",
     "full": "Pełna",
     "fullHint": "Około 12 tur",
-    "buildOn": "Buduj na tych",
-    "buildOnHint": "Wybierz do 3. Zostaw je wyłączone, żeby użyć 5 ostatnich opanowanych scen.",
-    "buildOnOff": "Włącz powyżej w pełni opanowane sceny, żeby wybrać które.",
-    "buildOnCount_one": "{{count}} wybrana scena",
-    "buildOnCount_other": "{{count}} wybrane sceny",
-    "buildOnRecent": "Ostatnie opanowane sceny",
     "noLearned": "Nie ma jeszcze opanowanych scen w tych językach.",
-    "includeWords": "Uwzględnij te słowa",
-    "includeWordsHint": "Wpisz słowo po {{language}}. Sprawdź tłumaczenie i dodaj je. Słowo jest używane tylko wtedy, gdy pasuje do rozmowy.",
-    "wordIn": "Po {{language}}",
-    "summaryQuick": "Długość: Krótka, około 8 tur",
-    "summaryFull": "Długość: Pełna, około 12 tur",
-    "translate": "Przetłumacz",
-    "addWord": "Dodaj słowo",
-    "wordCount_one": "{{count}} słowo",
-    "wordCount_other": "{{count}} słowa",
-    "wordLimitQuick": "Krótka scena może zawierać 2 słowa.",
-    "wordLimitFull": "Pełna scena może zawierać 4 słowa."
+    "ideas": {
+      "cafe": [
+        "Zamów dla znajomego",
+        "Zapytaj o Wi-Fi",
+        "Dostałeś zły napój"
+      ],
+      "airport": [
+        "Twój lot jest opóźniony",
+        "Poproś o miejsce przy oknie",
+        "Bagaż jest za ciężki"
+      ],
+      "doctor": [
+        "Masz silny kaszel",
+        "Zapytaj o receptę",
+        "Umów wizytę kontrolną"
+      ],
+      "hotel": [
+        "Poproś o późniejsze wymeldowanie",
+        "W pokoju jest za głośno",
+        "Zapytaj o restaurację w pobliżu"
+      ],
+      "pharmacy": [
+        "Coś na ból głowy",
+        "Zapytaj, jak często to brać",
+        "Coś na oparzenie słoneczne"
+      ],
+      "interview": [
+        "Opowiedz o ostatniej pracy",
+        "Zapytaj o godziny pracy",
+        "Powiedz, dlaczego chcesz tę pracę"
+      ],
+      "restaurant": [
+        "Zapytaj, co poleca kelner",
+        "Masz alergię",
+        "Podzielcie rachunek"
+      ],
+      "taxi": [
+        "Poproś kierowcę, by zaczekał",
+        "Jedź szybszą trasą",
+        "Zapłać kartą"
+      ],
+      "supermarket": [
+        "Znajdź żywność bez glutenu",
+        "Zapytaj, gdzie są jajka",
+        "Zła cena przy kasie"
+      ],
+      "directions": [
+        "Znajdź dworzec",
+        "Zapytaj, czy da się dojść pieszo",
+        "Znajdź bankomat"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Przejdź do tworzenia",
+    "skip": "Pomiń",
+    "next": "Dalej",
+    "change": "Zmień",
+    "stepOf": "Krok {{step}} z {{total}}",
+    "whatLede": "Wybierz pomysł lub wpisz własny. Zostaw puste, a my wybierzemy.",
+    "describeLede": "Powiedz, gdzie jesteś, z kim rozmawiasz i co się dzieje.",
+    "buildTitle": "Wykorzystaj to, co już umiesz",
+    "buildLede_one": "Opanowane sceny: 1. Wykorzystamy z niej jedno lub dwa słowa i może pociągniemy ją dalej.",
+    "buildLede_other": "Opanowane sceny: {{count}}. Wykorzystamy jedno lub dwa słowa z każdej i może pociągniemy którąś dalej.",
+    "howWordsTitle": "Słowo lub dwa",
+    "howWords": "Słowa, które już znasz, wracają w nowych zdaniach.",
+    "howNextTitle": "Następny krok",
+    "howNext": "Zamówiłeś kawę? Teraz możesz zapłacić albo zapytać o Wi-Fi.",
+    "recentTitle_one": "Moja ostatnia scena",
+    "recentTitle_other": "Ostatnie sceny ({{count}})",
+    "recentHint": "Sceny opanowane najpóźniej.",
+    "pickTitle": "Wybierz do 3",
+    "pickHint": "Wybierz sceny, na których oprzeć nową.",
+    "picked": "Wybrano {{count}} z 3",
+    "freshTitle": "Zacznij od nowa",
+    "freshHint": "Nowa scena, która ich nie używa.",
+    "lengthTitle": "Jak długa?",
+    "lengthLede": "Krótka mieści się w przerwie na kawę. Pełna ma więcej wymiany zdań.",
+    "wordsTitle": "Dodać jakieś słowa?",
+    "wordsLede": "Wpisz słowo w języku: {{native}}. Dodamy tłumaczenie ({{target}}) i użyjemy go tylko, gdy pasuje do sceny.",
+    "wordIn": "Słowo ({{language}})",
+    "add": "Dodaj",
+    "wordsLeft": "Zostało słów: {{left}} z {{cap}}",
+    "reviewTitle": "Gotowe do napisania",
+    "reviewLede": "Dotknij wiersza, aby go zmienić.",
+    "sumHappens": "Co się dzieje",
+    "weChoose": "Wybierzemy my",
+    "sumBuild": "Opiera się na",
+    "sumLength": "Długość",
+    "sumWords": "Słowa",
+    "none": "Brak",
+    "write": "Napisz · 1 kredyt",
+    "buildLede_few": "Opanowane sceny: {{count}}. Wykorzystamy jedno lub dwa słowa z każdej i może pociągniemy którąś dalej.",
+    "recentTitle_few": "Ostatnie sceny ({{count}})",
+    "buildLede_many": "Opanowane sceny: {{count}}. Wykorzystamy jedno lub dwa słowa z każdej i może pociągniemy którąś dalej.",
+    "recentTitle_many": "Ostatnie sceny ({{count}})"
   },
   "practice": {
     "backToList": "Wróć do rozmów",

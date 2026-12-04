@@ -180,36 +180,105 @@
     "differentLanguages": "Choose two different languages.",
     "describeRequired": "Describe the conversation you want.",
     "writing": "Writing the conversation…",
-    "generate": "Generate · 1 credit",
-    "useLearned": "Use fully learned scenes",
-    "ignoreLearned": "Don't use fully learned scenes",
-    "advanced": "Advanced",
-    "advancedHint": "Quick scene, using your recent learned lessons.",
-    "length": "Length",
     "quick": "Quick",
     "quickHint": "About 8 lines",
     "full": "Full",
     "fullHint": "About 12 lines",
-    "buildOn": "Build on these",
-    "buildOnHint": "Pick up to 3. Leave them off to use your 5 most recent learned scenes.",
-    "buildOnOff": "Turn on fully learned scenes above to choose which ones.",
-    "buildOnCount_one": "{{count}} chosen scene",
-    "buildOnCount_other": "{{count}} chosen scenes",
-    "buildOnRecent": "Recent learned scenes",
     "noLearned": "No learned scenes in these languages yet.",
-    "includeWords": "Include these words",
-    "includeWordsHint": "Type a word in {{language}}. Check the translation, then add it. A word is used only when it fits the conversation.",
-    "wordIn": "In {{language}}",
-    "summaryQuick": "Length: Quick, about 8 lines",
-    "summaryFull": "Length: Full, about 12 lines",
-    "translate": "Translate",
     "translating": "Translating…",
-    "addWord": "Add word",
     "removeWord": "Remove",
-    "wordCount_one": "{{count}} word",
-    "wordCount_other": "{{count}} words",
-    "wordLimitQuick": "A quick scene can include 2 words.",
-    "wordLimitFull": "A full scene can include 4 words."
+    "ideas": {
+      "cafe": [
+        "Order for a friend",
+        "Ask about the Wi-Fi",
+        "Your drink is wrong"
+      ],
+      "airport": [
+        "Your flight is delayed",
+        "Ask for a window seat",
+        "Your bag is too heavy"
+      ],
+      "doctor": [
+        "You have a bad cough",
+        "Ask about a prescription",
+        "Book a follow-up visit"
+      ],
+      "hotel": [
+        "Ask for a late checkout",
+        "The room is too noisy",
+        "Ask for a restaurant nearby"
+      ],
+      "pharmacy": [
+        "Something for a headache",
+        "Ask how often to take it",
+        "Something for sunburn"
+      ],
+      "interview": [
+        "Talk about your last job",
+        "Ask about working hours",
+        "Say why you want the job"
+      ],
+      "restaurant": [
+        "Ask what the waiter recommends",
+        "You have an allergy",
+        "Split the bill"
+      ],
+      "taxi": [
+        "Ask the driver to wait",
+        "Take a faster route",
+        "Pay by card"
+      ],
+      "supermarket": [
+        "Find gluten-free food",
+        "Ask where the eggs are",
+        "The price is wrong at checkout"
+      ],
+      "directions": [
+        "Find the train station",
+        "Ask if you can walk there",
+        "Find a cash machine"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Skip to create",
+    "skip": "Skip",
+    "next": "Next",
+    "change": "Change",
+    "stepOf": "Step {{step}} of {{total}}",
+    "whatLede": "Pick an idea or write your own. Leave it empty and we choose.",
+    "describeLede": "Say where you are, who you talk to, and what happens.",
+    "buildTitle": "Build on what you know",
+    "buildLede_one": "You have fully learned 1 scene. We reuse a word or two from it, and we may pick up where it left off.",
+    "buildLede_other": "You have fully learned {{count}} scenes. We reuse a word or two from each, and we may pick up where one left off.",
+    "howWordsTitle": "A word or two",
+    "howWords": "Words you already know come back in new lines.",
+    "howNextTitle": "The next step",
+    "howNext": "Ordered a coffee? Next, you might pay or ask for the Wi-Fi.",
+    "recentTitle_one": "My most recent scene",
+    "recentTitle_other": "My {{count}} most recent",
+    "recentHint": "The scenes you learned last.",
+    "pickTitle": "Choose up to 3",
+    "pickHint": "Pick the scenes to build on.",
+    "picked": "{{count}} of 3 picked",
+    "freshTitle": "Start fresh",
+    "freshHint": "A new scene that does not use them.",
+    "lengthTitle": "How long?",
+    "lengthLede": "Quick fits a coffee break. Full has room for more back and forth.",
+    "wordsTitle": "Any words to include?",
+    "wordsLede": "Type a word in {{native}}. We add the {{target}}, and use it only when it fits the scene.",
+    "wordIn": "Word in {{language}}",
+    "add": "Add",
+    "wordsLeft": "{{left}} of {{cap}} words left",
+    "reviewTitle": "Ready to write it",
+    "reviewLede": "Tap any line to change it.",
+    "sumHappens": "What happens",
+    "weChoose": "We choose",
+    "sumBuild": "Builds on",
+    "sumLength": "Length",
+    "sumWords": "Words",
+    "none": "None",
+    "write": "Write it · 1 credit"
   },
   "practice": {
     "backToList": "Back to conversations",

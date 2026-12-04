@@ -162,9 +162,6 @@
     "differentLanguages": "请选择两种不同的语言。",
     "describeRequired": "请描述你想要的对话。",
     "writing": "正在写这段对话…",
-    "generate": "生成 · 1 点数",
-    "useLearned": "使用完全学会的场景",
-    "ignoreLearned": "不使用完全学会的场景",
     "restaurantTitle": "在餐厅",
     "taxiTitle": "在出租车上",
     "supermarketTitle": "在超市",
@@ -185,31 +182,103 @@
     "taxiLine": "说出要去哪里，并问车费。",
     "supermarketLine": "找到要买的东西，在收银台付款。",
     "directionsLine": "问怎么去附近的地方。",
-    "advanced": "高级",
-    "advancedHint": "短场景，用你最近完全学会的内容。",
-    "length": "长度",
     "quick": "短",
     "quickHint": "大约 8 句",
     "full": "长",
     "fullHint": "大约 12 句",
-    "buildOn": "基于这些",
-    "buildOnHint": "最多选 3 个。不选就用最近完全学会的 5 个场景。",
-    "buildOnOff": "先打开上方的完全学会场景，才能选择用哪些。",
-    "buildOnCount_one": "已选 {{count}} 个场景",
-    "buildOnCount_other": "已选 {{count}} 个场景",
-    "buildOnRecent": "最近完全学会的场景",
     "noLearned": "这些语言里还没有完全学会的场景。",
-    "includeWords": "包含这些词",
-    "includeWordsHint": "用 {{language}} 输入一个词。核对翻译，然后添加。只有适合这段对话时才会用上。",
-    "wordIn": "用 {{language}}",
-    "summaryQuick": "长度：短，大约 8 句",
-    "summaryFull": "长度：长，大约 12 句",
-    "translate": "翻译",
-    "addWord": "添加词",
-    "wordCount_one": "{{count}} 个词",
-    "wordCount_other": "{{count}} 个词",
-    "wordLimitQuick": "短场景最多包含 2 个词。",
-    "wordLimitFull": "长场景最多包含 4 个词。"
+    "ideas": {
+      "cafe": [
+        "帮朋友点单",
+        "问 Wi-Fi",
+        "饮料做错了"
+      ],
+      "airport": [
+        "航班延误了",
+        "要靠窗座位",
+        "行李超重了"
+      ],
+      "doctor": [
+        "咳得很厉害",
+        "问处方的事",
+        "预约复诊"
+      ],
+      "hotel": [
+        "要求延迟退房",
+        "房间太吵",
+        "问附近的餐厅"
+      ],
+      "pharmacy": [
+        "买治头痛的药",
+        "问多久吃一次",
+        "买治晒伤的药"
+      ],
+      "interview": [
+        "谈谈上一份工作",
+        "问工作时间",
+        "说说为什么想要这份工作"
+      ],
+      "restaurant": [
+        "问服务员推荐什么",
+        "你有过敏",
+        "AA 分账"
+      ],
+      "taxi": [
+        "请司机等一下",
+        "走更快的路",
+        "刷卡付款"
+      ],
+      "supermarket": [
+        "找无麸质食品",
+        "问鸡蛋在哪",
+        "结账时价格不对"
+      ],
+      "directions": [
+        "找火车站",
+        "问能不能走过去",
+        "找取款机"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "直接创建",
+    "skip": "跳过",
+    "next": "下一步",
+    "change": "更改",
+    "stepOf": "第 {{step}}/{{total}} 步",
+    "whatLede": "选一个想法或自己写。留空的话我们来选。",
+    "describeLede": "说说你在哪里、和谁说话、发生了什么。",
+    "buildTitle": "在已学内容上继续",
+    "buildLede_one": "你已完全学会 1 个场景。我们会复用其中一两个词，也可能从它结束的地方接着写。",
+    "buildLede_other": "你已完全学会 {{count}} 个场景。我们会从每个场景复用一两个词，也可能从其中一个结束的地方接着写。",
+    "howWordsTitle": "一两个词",
+    "howWords": "你已经会的词会出现在新句子里。",
+    "howNextTitle": "下一步剧情",
+    "howNext": "点过咖啡了？接下来可能是付钱或问 Wi-Fi。",
+    "recentTitle_one": "我最近的场景",
+    "recentTitle_other": "我最近的 {{count}} 个",
+    "recentHint": "你最后学会的场景。",
+    "pickTitle": "最多选 3 个",
+    "pickHint": "选择要延续的场景。",
+    "picked": "已选 {{count}}/3",
+    "freshTitle": "从头开始",
+    "freshHint": "一个不使用它们的新场景。",
+    "lengthTitle": "多长？",
+    "lengthLede": "简短版适合喝杯咖啡的时间。完整版有更多来回对话。",
+    "wordsTitle": "要加入哪些词吗？",
+    "wordsLede": "用{{native}}输入一个词。我们会加上{{target}}，只在适合场景时使用。",
+    "wordIn": "{{language}}词语",
+    "add": "添加",
+    "wordsLeft": "还可加 {{left}}/{{cap}} 个词",
+    "reviewTitle": "准备好了",
+    "reviewLede": "点按任意一行即可更改。",
+    "sumHappens": "内容",
+    "weChoose": "我们来选",
+    "sumBuild": "延续",
+    "sumLength": "长度",
+    "sumWords": "词语",
+    "none": "无",
+    "write": "开始写 · 1 积分"
   },
   "practice": {
     "backToList": "返回对话",

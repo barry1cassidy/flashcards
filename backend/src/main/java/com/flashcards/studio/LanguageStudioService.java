@@ -56,6 +56,9 @@ public class LanguageStudioService {
     private static final int LEARNED_CONTEXT_CHARS = 4000;
     static final int LEARNED_CONTEXT_SCENES = 5;
     private static final int LEARNED_CONTEXT_YOU_LINES = 4;
+    private static final int LEARNED_CONTEXT_ENDING_TURNS = 2;
+    static final int LEARNED_WORDS_PER_SCENE = 2;
+    static final int LEARNED_WORDS_TOTAL = 6;
     private static final int IN_PROGRESS_CONTEXT_CHARS = 2000;
     static final int IN_PROGRESS_CONTEXT_SCENES = 8;
     private static final int IN_PROGRESS_CONTEXT_YOU_LINES = 2;
@@ -172,8 +175,9 @@ public class LanguageStudioService {
         jobs.put(jobId, job);
         job.step("starting");
         String learned;
+        List<UUID> sourceIds = request.sourceIds() == null ? List.of() : request.sourceIds();
+        boolean chosenScenes = request.useLearned() && !sourceIds.isEmpty();
         if (request.useLearned()) {
-            List<UUID> sourceIds = request.sourceIds() == null ? List.of() : request.sourceIds();
             learned = sourceIds.isEmpty()
                     ? learnedContext(userId, nativeLanguage, targetLanguage)
                     : learnedContext(userId, nativeLanguage, targetLanguage, sourceIds);
@@ -195,6 +199,7 @@ public class LanguageStudioService {
                         terms,
                         request.useLearned(),
                         learned,
+                        chosenScenes,
                         inProgress);
             } finally {
                 activeByUser.remove(userId, jobId);
@@ -224,6 +229,7 @@ public class LanguageStudioService {
             List<StudioTerm> terms,
             boolean useLearned,
             String learned,
+            boolean chosenScenes,
             String inProgress) {
         job.step("callingModel");
         try {
@@ -243,6 +249,7 @@ public class LanguageStudioService {
                                     length,
                                     terms,
                                     learned,
+                                    chosenScenes,
                                     inProgress))
                             .call()
                             .content();
@@ -348,7 +355,7 @@ public class LanguageStudioService {
             }
             chosen.add(conversation);
         }
-        return appendSceneLines(chosen, LEARNED_CONTEXT_YOU_LINES, LEARNED_CONTEXT_CHARS);
+        return appendLearnedScenes(chosen);
     }
 
     private static List<StudioTerm> cleanTerms(List<StudioTerm> raw, ConversationLength length) {
@@ -385,7 +392,60 @@ public class LanguageStudioService {
                         nativeLanguage,
                         targetLanguage,
                         PageRequest.of(0, LEARNED_CONTEXT_SCENES));
-        return appendSceneLines(learned, LEARNED_CONTEXT_YOU_LINES, LEARNED_CONTEXT_CHARS);
+        return appendLearnedScenes(learned);
+    }
+
+    private static String appendLearnedScenes(List<LanguageConversation> scenes) {
+        if (scenes == null || scenes.isEmpty()) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder();
+        for (LanguageConversation conversation : scenes) {
+            out.append("- ")
+                    .append(conversation.getTitle())
+                    .append(" [")
+                    .append(conversation.getScenario())
+                    .append(", ")
+                    .append(conversation.getLevel())
+                    .append("]\n");
+            if (conversation.getYourRole() != null && conversation.getTheirRole() != null) {
+                out.append("  Roles: learner is ")
+                        .append(conversation.getYourRole())
+                        .append(", other person is ")
+                        .append(conversation.getTheirRole())
+                        .append('\n');
+            }
+            List<LanguageTurn> turns = conversation.getTurns() == null ? List.of() : conversation.getTurns();
+            out.append("  Learner lines:\n");
+            int used = 0;
+            for (LanguageTurn turn : turns) {
+                if (turn.getRole() != LanguageTurnRole.YOU || isBlank(turn.getTargetText())) {
+                    continue;
+                }
+                out.append("    ").append(turn.getTargetText()).append('\n');
+                if (++used >= LEARNED_CONTEXT_YOU_LINES) {
+                    break;
+                }
+            }
+            List<LanguageTurn> spoken = turns.stream().filter(turn -> !isBlank(turn.getTargetText())).toList();
+            if (!spoken.isEmpty()) {
+                out.append("  How it ended:\n");
+                for (LanguageTurn turn : spoken.subList(Math.max(0, spoken.size() - LEARNED_CONTEXT_ENDING_TURNS), spoken.size())) {
+                    out.append("    ")
+                            .append(turn.getRole() == LanguageTurnRole.YOU ? "YOU: " : "THEM: ")
+                            .append(turn.getTargetText())
+                            .append('\n');
+                }
+            }
+            if (out.length() >= LEARNED_CONTEXT_CHARS) {
+                break;
+            }
+        }
+        return out.length() > LEARNED_CONTEXT_CHARS ? out.substring(0, LEARNED_CONTEXT_CHARS) : out.toString();
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 
     String inProgressContext(UUID userId, String nativeLanguage, String targetLanguage) {
@@ -507,7 +567,7 @@ public class LanguageStudioService {
                 Write the turn count requested in the user message.
                 If no count is requested, write 8 turns when you can, never fewer than 6 or more than 12.
                 Alternate speakers. Keep lines speakable aloud, not written essays.
-                If the user lists known lines, recycle a few of those words in a new situation; do not remake the old scene.
+                If the user lists learned scenes, reuse only one or two words from each and never remake an old scene.
                 If the user lists in-progress scenes, do not copy them or treat their lines as known.
                 """;
     }
@@ -521,6 +581,7 @@ public class LanguageStudioService {
             ConversationLength length,
             List<StudioTerm> terms,
             String learned,
+            boolean chosenScenes,
             String inProgress) {
         String extra = customPrompt.isBlank() ? "" : " Extra details: " + customPrompt;
         String lengthLine = length == null ? "" : " " + length.instruction();
@@ -528,7 +589,7 @@ public class LanguageStudioService {
                 + LanguageStudioDraftParser.levelHint(level) + " The scene is "
                 + LanguageStudioDraftParser.scenarioLabel(scenario) + "." + lengthLine + extra
                 + " I play the visitor, customer, patient, guest, or applicant as the scene requires."
-                + historyBlock(learned, inProgress)
+                + historyBlock(learned, chosenScenes, inProgress)
                 + termsBlock(terms, learned != null && !learned.isBlank());
     }
 
@@ -544,7 +605,7 @@ public class LanguageStudioService {
                 Work any word you do include in as a speakable chunk with different surrounding language. Do not list the suggestions.
                 """);
         if (alsoReviewing) {
-            out.append("When a suggestion fits, use it before recycling known words, and recycle fewer known words so the scene still has new language.\n");
+            out.append("When a suggestion fits, use it before reusing learned words. Suggestions do not count toward the learned word limit, but keep the scene mostly new language.\n");
         }
         out.append('\n');
         for (StudioTerm term : terms) {
@@ -553,7 +614,7 @@ public class LanguageStudioService {
         return out.toString();
     }
 
-    static String historyBlock(String learned, String inProgress) {
+    static String historyBlock(String learned, boolean chosenScenes, String inProgress) {
         StringBuilder out = new StringBuilder();
         if (inProgress != null && !inProgress.isBlank()) {
             out.append("""
@@ -566,13 +627,23 @@ public class LanguageStudioService {
             out.append(inProgress);
         }
         if (learned != null && !learned.isBlank()) {
-            out.append("""
-
-                    The learner can already say these YOU lines. Treat them as vocabulary they can handle, not as a script to remake.
-                    Write a different situation. Recycle about 3 to 6 of those words or short chunks inside new YOU lines, with different surrounding language, then add new related language at the requested level.
-                    Prefer content words and short useful chunks, not whole clauses. Spread recycled words across the dialogue. Do not copy sentences, roles, or the plot of a known scene.
-
-                    """);
+            out.append("\n\n")
+                    .append(chosenScenes
+                            ? "The learner chose these fully learned scenes to build on."
+                            : "These are the learner's most recently learned scenes.")
+                    .append("""
+                     Treat their lines as vocabulary the learner can handle, not as a script to remake.
+                    Reuse one or two words or short chunks from each scene, never more than two per scene and never more than\s""")
+                    .append(LEARNED_WORDS_TOTAL)
+                    .append("""
+                     in total. If that total is reached, favor the scenes listed first.
+                    Put each reused word inside a new YOU line with different surrounding language. Prefer content words and short useful chunks, not whole clauses.
+                    Everything else in the scene must be new language at the requested level. Do not copy sentences, and do not replay the plot of a learned scene.
+                    """)
+                    .append(chosenScenes
+                            ? "Prefer to continue one chosen scene to its natural next step, such as paying after ordering or asking a follow-up after directions. Start after its ending, keep the place and roles when that fits the requested scene, and write new lines.\n"
+                            : "You may continue one of these scenes to its natural next step when it fits the requested scene. Otherwise write a different situation.\n")
+                    .append('\n');
             out.append(learned);
         }
         return out.toString();

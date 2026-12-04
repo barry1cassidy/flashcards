@@ -162,9 +162,6 @@
     "differentLanguages": "Pilih dua bahasa yang berbeda.",
     "describeRequired": "Jelaskan percakapan yang Anda inginkan.",
     "writing": "Menulis percakapan…",
-    "generate": "Buat · 1 kredit",
-    "useLearned": "Gunakan adegan yang sudah dikuasai",
-    "ignoreLearned": "Jangan gunakan adegan yang sudah dikuasai",
     "restaurantTitle": "Di restoran",
     "taxiTitle": "Di taksi",
     "supermarketTitle": "Di supermarket",
@@ -185,31 +182,103 @@
     "taxiLine": "Katakan ke mana Anda pergi dan tanyakan tarifnya.",
     "supermarketLine": "Cari yang Anda butuhkan dan bayar di kasir.",
     "directionsLine": "Tanyakan cara menuju tempat terdekat.",
-    "advanced": "Lanjutan",
-    "advancedHint": "Adegan singkat, memakai pelajaran yang baru dikuasai.",
-    "length": "Durasi",
     "quick": "Singkat",
     "quickHint": "Sekitar 8 giliran",
     "full": "Panjang",
     "fullHint": "Sekitar 12 giliran",
-    "buildOn": "Lanjutkan dari ini",
-    "buildOnHint": "Pilih hingga 3. Biarkan mati untuk memakai 5 adegan yang paling baru dikuasai.",
-    "buildOnOff": "Nyalakan adegan yang sudah dikuasai di atas untuk memilih yang mana.",
-    "buildOnCount_one": "{{count}} adegan dipilih",
-    "buildOnCount_other": "{{count}} adegan dipilih",
-    "buildOnRecent": "Adegan yang baru dikuasai",
     "noLearned": "Belum ada adegan yang sudah dikuasai dalam bahasa ini.",
-    "includeWords": "Sertakan kata-kata ini",
-    "includeWordsHint": "Ketik kata dalam {{language}}. Periksa terjemahannya, lalu tambahkan. Kata dipakai hanya jika cocok dengan percakapan.",
-    "wordIn": "Dalam {{language}}",
-    "summaryQuick": "Durasi: Singkat, sekitar 8 giliran",
-    "summaryFull": "Durasi: Panjang, sekitar 12 giliran",
-    "translate": "Terjemahkan",
-    "addWord": "Tambah kata",
-    "wordCount_one": "{{count}} kata",
-    "wordCount_other": "{{count}} kata",
-    "wordLimitQuick": "Adegan singkat dapat memuat 2 kata.",
-    "wordLimitFull": "Adegan panjang dapat memuat 4 kata."
+    "ideas": {
+      "cafe": [
+        "Pesan untuk teman",
+        "Tanya soal Wi-Fi",
+        "Minumanmu salah"
+      ],
+      "airport": [
+        "Penerbanganmu tertunda",
+        "Minta kursi dekat jendela",
+        "Tasmu terlalu berat"
+      ],
+      "doctor": [
+        "Kamu batuk parah",
+        "Tanya soal resep",
+        "Buat janji kontrol"
+      ],
+      "hotel": [
+        "Minta check-out lebih siang",
+        "Kamarnya terlalu bising",
+        "Tanya restoran terdekat"
+      ],
+      "pharmacy": [
+        "Obat sakit kepala",
+        "Tanya seberapa sering diminum",
+        "Obat kulit terbakar matahari"
+      ],
+      "interview": [
+        "Ceritakan pekerjaan terakhirmu",
+        "Tanya jam kerja",
+        "Jelaskan kenapa kamu mau pekerjaan ini"
+      ],
+      "restaurant": [
+        "Tanya rekomendasi pelayan",
+        "Kamu punya alergi",
+        "Bagi tagihannya"
+      ],
+      "taxi": [
+        "Minta sopir menunggu",
+        "Lewat rute yang lebih cepat",
+        "Bayar dengan kartu"
+      ],
+      "supermarket": [
+        "Cari makanan bebas gluten",
+        "Tanya letak telur",
+        "Harga di kasir salah"
+      ],
+      "directions": [
+        "Cari stasiun kereta",
+        "Tanya apakah bisa jalan kaki",
+        "Cari ATM"
+      ]
+    }
+  },
+  "wizard": {
+    "skipToCreate": "Langsung buat",
+    "skip": "Lewati",
+    "next": "Lanjut",
+    "change": "Ubah",
+    "stepOf": "Langkah {{step}} dari {{total}}",
+    "whatLede": "Pilih ide atau tulis sendiri. Biarkan kosong dan kami yang memilih.",
+    "describeLede": "Sebutkan di mana kamu, dengan siapa kamu bicara, dan apa yang terjadi.",
+    "buildTitle": "Bangun dari yang kamu tahu",
+    "buildLede_one": "Kamu sudah menguasai 1 adegan. Kami memakai lagi satu atau dua katanya, dan mungkin melanjutkan dari akhir adegan itu.",
+    "buildLede_other": "Kamu sudah menguasai {{count}} adegan. Kami memakai lagi satu atau dua kata dari tiap adegan, dan mungkin melanjutkan salah satunya dari akhirnya.",
+    "howWordsTitle": "Satu atau dua kata",
+    "howWords": "Kata yang sudah kamu tahu muncul lagi di kalimat baru.",
+    "howNextTitle": "Langkah berikutnya",
+    "howNext": "Sudah pesan kopi? Berikutnya kamu mungkin membayar atau menanyakan Wi-Fi.",
+    "recentTitle_one": "Adegan terbaruku",
+    "recentTitle_other": "{{count}} terbaruku",
+    "recentHint": "Adegan yang terakhir kamu kuasai.",
+    "pickTitle": "Pilih hingga 3",
+    "pickHint": "Pilih adegan yang jadi dasar.",
+    "picked": "{{count}} dari 3 dipilih",
+    "freshTitle": "Mulai dari awal",
+    "freshHint": "Adegan baru yang tidak memakainya.",
+    "lengthTitle": "Seberapa panjang?",
+    "lengthLede": "Singkat pas untuk rehat kopi. Lengkap punya lebih banyak percakapan.",
+    "wordsTitle": "Ada kata yang ingin dimasukkan?",
+    "wordsLede": "Ketik kata dalam {{native}}. Kami tambahkan dalam {{target}}, dan hanya dipakai jika cocok dengan adegan.",
+    "wordIn": "Kata dalam {{language}}",
+    "add": "Tambah",
+    "wordsLeft": "Sisa {{left}} dari {{cap}} kata",
+    "reviewTitle": "Siap ditulis",
+    "reviewLede": "Ketuk baris mana pun untuk mengubahnya.",
+    "sumHappens": "Yang terjadi",
+    "weChoose": "Kami yang pilih",
+    "sumBuild": "Berdasarkan",
+    "sumLength": "Panjang",
+    "sumWords": "Kata",
+    "none": "Tidak ada",
+    "write": "Tulis · 1 kredit"
   },
   "practice": {
     "backToList": "Kembali ke percakapan",
