@@ -2209,11 +2209,20 @@ button.start-more {
   flex-wrap: wrap;
 }
 
+.scene-foot.is-stack {
+  flex-wrap: nowrap;
+}
+
 .scene-starter {
   flex: 1 0 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.scene-foot.is-stack .scene-starter {
+  flex: none;
+  width: 100%;
 }
 
 .scene-starter a {
@@ -3360,8 +3369,13 @@ html[data-theme='dark'] .app-shell {
   background: var(--bg);
 }
 
+html[data-theme='dark'] .listen-check {
+  background: rgba(18, 24, 32, 0.9);
+  color: #f4f6fb;
+}
+
 html[data-theme='dark'] .listen-check-mark {
-  border-color: rgba(244, 246, 251, 0.28);
+  border-color: #f4f6fb;
 }
 
 html[data-theme='dark'] .offline-nav-btn {
@@ -3378,14 +3392,12 @@ html[data-theme='dark'] .start-steps li,
 html[data-theme='dark'] .start-sample,
 html[data-theme='dark'] .start-choice,
 html[data-theme='dark'] .word-row,
-html[data-theme='dark'] .start-pro,
 html[data-theme='dark'] .scene-learned,
 html[data-theme='dark'] .scene-advanced-toggle,
 html[data-theme='dark'] .scene-length button,
 html[data-theme='dark'] .scene-source,
 html[data-theme='dark'] .scene-word,
 html[data-theme='dark'] .filters button,
-html[data-theme='dark'] .tab-bar,
 html[data-theme='dark'] .settings-link,
 html[data-theme='dark'] .settings-stepper button,
 html[data-theme='dark'] .listen-options-toggle,
@@ -3398,12 +3410,39 @@ html[data-theme='dark'] .phrase,
 html[data-theme='dark'] .card-row,
 html[data-theme='dark'] .study-session .flip-face,
 html[data-theme='dark'] .rate-grid button,
-html[data-theme='dark'] .listen-now,
 html[data-theme='dark'] .field input,
 html[data-theme='dark'] .field select,
-html[data-theme='dark'] .field textarea,
+html[data-theme='dark'] .field textarea {
+  background: #243044;
+  color: var(--ink);
+}
+
 html[data-theme='dark'] .welcome-caption {
   color: #c5d0ff;
+}
+
+html[data-theme='dark'] .tab-bar {
+  background: #1b2433;
+}
+
+html[data-theme='dark'] .tab-bar a {
+  color: #b7c0d0;
+}
+
+html[data-theme='dark'] .tab-bar a.is-active {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .listen-panel legend {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .listen-panel .filters button,
+html[data-theme='dark'] .listen-panel .listen-stepper button,
+html[data-theme='dark'] .listen-panel .listen-stepper-value input,
+html[data-theme='dark'] .settings-card .filters button,
+html[data-theme='dark'] .settings-card .settings-stepper button {
+  background: #1b2433;
 }
 
 html[data-theme='dark'] .welcome-dots button[aria-current='true'] {
@@ -4078,9 +4117,9 @@ html[data-theme='dark'] .settings-notice {
 }
 
 html[data-theme='dark'] .speak-btn {
-  background: #1b2433;
-  color: #9aafff;
-  border-color: rgba(244, 246, 251, 0.2);
+  background: #121820;
+  color: #c5d0ff;
+  border-color: rgba(244, 246, 251, 0.4);
 }
 
 html[data-theme='dark'] .turn.them {
@@ -4121,6 +4160,20 @@ html[data-theme='dark'] .scene-length button.is-on,
 html[data-theme='dark'] .scene-source.is-on {
   background: #f4f6fb;
   color: #1b2433;
+}
+
+html[data-theme='dark'] .grade-learning { color: #f0b4b4; }
+html[data-theme='dark'] .grade-getting { color: #c5d0ff; }
+html[data-theme='dark'] .grade-ready,
+html[data-theme='dark'] .grade-learned { color: #9ee8cb; }
+
+html[data-theme='dark'] .scene-word button {
+  color: #f0a0a0;
+}
+
+html[data-theme='dark'] .field input::placeholder,
+html[data-theme='dark'] .field textarea::placeholder {
+  color: #8b93a3;
 }
 
 html[data-theme='dark'] .settings-card,
