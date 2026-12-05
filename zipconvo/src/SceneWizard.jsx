@@ -65,6 +65,8 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
     pairs.find((pair) => pair.nativeLanguage === nativeLanguage && pair.targetLanguage === targetLanguage)?.learnedCount || 0
   const learnedCount = learnedScenes ? learnedScenes.length : pairLearned
   const hasLearned = learnedCount > 0
+  const single = learnedCount === 1
+  const onlyScene = single ? learnedScenes?.[0] : null
   const steps = ['what', ...(hasLearned ? ['build'] : []), 'length', 'words', 'review']
   const at = Math.max(0, steps.indexOf(stepId))
   const current = steps[at]
@@ -84,6 +86,9 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
 
   function go(id) {
     const next = steps.indexOf(id)
+    if (build === 'pick' && (single || sourceIds.length === 0)) {
+      setBuild('recent')
+    }
     setDir(next < at ? 'back' : 'next')
     setStepId(id)
     setError('')
@@ -121,12 +126,17 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
   }
 
   function toggleSource(id) {
-    setSourceIds((list) => {
-      if (list.includes(id)) {
-        return list.filter((item) => item !== id)
+    if (sourceIds.includes(id)) {
+      const rest = sourceIds.filter((item) => item !== id)
+      setSourceIds(rest)
+      if (rest.length === 0) {
+        setBuild('recent')
       }
-      return list.length >= PICK_MAX ? list : [...list, id]
-    })
+      return
+    }
+    if (sourceIds.length < PICK_MAX) {
+      setSourceIds([...sourceIds, id])
+    }
   }
 
   async function addWord() {
@@ -178,7 +188,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
         level,
         useLearned: reviewing,
         length,
-        sourceIds: reviewing && build === 'pick' ? sourceIds : [],
+        sourceIds: !reviewing ? [] : onlyScene ? [onlyScene.id] : build === 'pick' ? sourceIds : [],
         terms,
       })
       navigate(`/conversations/${conversation.id}`)
@@ -195,6 +205,9 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
   function buildSummary() {
     if (build === 'fresh') {
       return t('wizard.freshTitle')
+    }
+    if (onlyScene) {
+      return onlyScene.title
     }
     if (build === 'pick' && sourceIds.length) {
       return (learnedScenes || [])
@@ -347,8 +360,10 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                 >
                   <span className="wiz-ico">{recentCount}</span>
                   <span>
-                    <strong>{t('wizard.recentTitle', { count: recentCount })}</strong>
-                    <small>{t('wizard.recentHint')}</small>
+                    <strong>
+                      {onlyScene ? t('wizard.buildOnOne', { title: onlyScene.title }) : t('wizard.recentTitle', { count: recentCount })}
+                    </strong>
+                    <small>{single ? t('wizard.recentHintOne') : t('wizard.recentHint')}</small>
                     {recent.length ? (
                       <span className="wiz-stack" aria-hidden="true">
                         {recent.map((item) => (
@@ -358,6 +373,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                     ) : null}
                   </span>
                 </button>
+                {single ? null : (
                 <button
                   type="button"
                   className={`wiz-opt${build === 'pick' ? ' is-on' : ''}`}
@@ -374,7 +390,8 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                     <small>{t('wizard.pickHint')}</small>
                   </span>
                 </button>
-                {build === 'pick' ? (
+                )}
+                {build === 'pick' && !single ? (
                   <div className="wiz-pick">
                     <p className="wiz-note">{t('wizard.picked', { count: sourceIds.length })}</p>
                     {learnedScenes === null ? null : learnedScenes.length === 0 ? (

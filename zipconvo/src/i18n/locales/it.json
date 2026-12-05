@@ -260,6 +260,8 @@
     "recentTitle_other": "Le mie {{count}} più recenti",
     "recentTitle_many": "Le mie {{count}} più recenti",
     "recentHint": "Le ultime scene che hai imparato.",
+    "recentHintOne": "L’ultima scena che hai imparato.",
+    "buildOnOne": "Basati su «{{title}}»",
     "pickTitle": "Scegline fino a 3",
     "pickHint": "Scegli le scene su cui basarti.",
     "picked": "{{count}} di 3 scelte",

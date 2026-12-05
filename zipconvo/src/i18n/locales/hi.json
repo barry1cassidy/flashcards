@@ -258,6 +258,8 @@
     "recentTitle_one": "मेरा सबसे नया सीन",
     "recentTitle_other": "मेरे सबसे नए {{count}}",
     "recentHint": "जो सीन आपने सबसे बाद में सीखे।",
+    "recentHintOne": "जो सीन आपने सबसे बाद में सीखा।",
+    "buildOnOne": "“{{title}}” पर आगे बढ़ें",
     "pickTitle": "3 तक चुनें",
     "pickHint": "जिन सीन पर आगे बढ़ना है, उन्हें चुनें।",
     "picked": "3 में से {{count}} चुने",

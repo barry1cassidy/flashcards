@@ -258,6 +258,8 @@
     "recentTitle_one": "ฉากล่าสุดของฉัน",
     "recentTitle_other": "{{count}} ฉากล่าสุด",
     "recentHint": "ฉากที่คุณเรียนจบล่าสุด",
+    "recentHintOne": "ฉากที่คุณเรียนจบล่าสุด",
+    "buildOnOne": "ต่อยอดจาก “{{title}}”",
     "pickTitle": "เลือกได้สูงสุด 3",
     "pickHint": "เลือกฉากที่จะต่อยอด",
     "picked": "เลือกแล้ว {{count}} จาก 3",

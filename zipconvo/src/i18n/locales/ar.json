@@ -258,6 +258,8 @@
     "recentTitle_one": "أحدث مشهد لي",
     "recentTitle_other": "أحدث المشاهد ({{count}})",
     "recentHint": "المشاهد التي أتقنتها مؤخرًا.",
+    "recentHintOne": "آخر مشهد أتقنته.",
+    "buildOnOne": "ابنِ على «{{title}}»",
     "pickTitle": "اختر حتى 3",
     "pickHint": "اختر المشاهد التي تبني عليها.",
     "picked": "تم اختيار {{count}} من 3",

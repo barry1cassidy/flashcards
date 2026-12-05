@@ -258,6 +258,8 @@
     "recentTitle_one": "Моя последняя сцена",
     "recentTitle_other": "Последние сцены ({{count}})",
     "recentHint": "Сцены, изученные последними.",
+    "recentHintOne": "Сцена, изученная последней.",
+    "buildOnOne": "Опереться на «{{title}}»",
     "pickTitle": "Выбрать до 3",
     "pickHint": "Выберите сцены, на которые опереться.",
     "picked": "Выбрано {{count}} из 3",

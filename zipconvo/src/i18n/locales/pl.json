@@ -258,6 +258,8 @@
     "recentTitle_one": "Moja ostatnia scena",
     "recentTitle_other": "Ostatnie sceny ({{count}})",
     "recentHint": "Sceny opanowane najpóźniej.",
+    "recentHintOne": "Scena opanowana najpóźniej.",
+    "buildOnOne": "Oprzyj się na „{{title}}”",
     "pickTitle": "Wybierz do 3",
     "pickHint": "Wybierz sceny, na których oprzeć nową.",
     "picked": "Wybrano {{count}} z 3",

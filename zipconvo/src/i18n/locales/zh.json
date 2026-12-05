@@ -258,6 +258,8 @@
     "recentTitle_one": "我最近的场景",
     "recentTitle_other": "我最近的 {{count}} 个",
     "recentHint": "你最后学会的场景。",
+    "recentHintOne": "你最后学会的场景。",
+    "buildOnOne": "延续“{{title}}”",
     "pickTitle": "最多选 3 个",
     "pickHint": "选择要延续的场景。",
     "picked": "已选 {{count}}/3",

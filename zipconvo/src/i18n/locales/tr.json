@@ -258,6 +258,8 @@
     "recentTitle_one": "En son sahnem",
     "recentTitle_other": "En son {{count}} sahnem",
     "recentHint": "En son öğrendiğin sahneler.",
+    "recentHintOne": "En son öğrendiğin sahne.",
+    "buildOnOne": "“{{title}}” üzerine kur",
     "pickTitle": "En fazla 3 seç",
     "pickHint": "Temel alınacak sahneleri seç.",
     "picked": "3 sahneden {{count}} seçildi",

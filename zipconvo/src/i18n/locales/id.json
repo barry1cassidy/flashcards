@@ -258,6 +258,8 @@
     "recentTitle_one": "Adegan terbaruku",
     "recentTitle_other": "{{count}} terbaruku",
     "recentHint": "Adegan yang terakhir kamu kuasai.",
+    "recentHintOne": "Adegan yang terakhir kamu kuasai.",
+    "buildOnOne": "Bangun dari “{{title}}”",
     "pickTitle": "Pilih hingga 3",
     "pickHint": "Pilih adegan yang jadi dasar.",
     "picked": "{{count}} dari 3 dipilih",

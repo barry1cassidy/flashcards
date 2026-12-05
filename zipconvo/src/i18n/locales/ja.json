@@ -258,6 +258,8 @@
     "recentTitle_one": "最新のシーン",
     "recentTitle_other": "最新の{{count}}シーン",
     "recentHint": "最後に習得したシーン。",
+    "recentHintOne": "最後に習得したシーン。",
+    "buildOnOne": "「{{title}}」を土台にする",
     "pickTitle": "最大3つ選ぶ",
     "pickHint": "土台にするシーンを選びます。",
     "picked": "{{count}}/3 選択",

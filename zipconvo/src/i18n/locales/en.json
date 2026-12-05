@@ -258,6 +258,8 @@
     "recentTitle_one": "My most recent scene",
     "recentTitle_other": "My {{count}} most recent",
     "recentHint": "The scenes you learned last.",
+    "recentHintOne": "The scene you learned last.",
+    "buildOnOne": "Build on “{{title}}”",
     "pickTitle": "Choose up to 3",
     "pickHint": "Pick the scenes to build on.",
     "picked": "{{count}} of 3 picked",

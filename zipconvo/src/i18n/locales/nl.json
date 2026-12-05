@@ -258,6 +258,8 @@
     "recentTitle_one": "Mijn nieuwste scène",
     "recentTitle_other": "Mijn {{count}} nieuwste",
     "recentHint": "De scènes die je het laatst hebt geleerd.",
+    "recentHintOne": "De scène die je het laatst hebt geleerd.",
+    "buildOnOne": "Voortbouwen op “{{title}}”",
     "pickTitle": "Kies er tot 3",
     "pickHint": "Kies de scènes om op voort te bouwen.",
     "picked": "{{count}} van 3 gekozen",

@@ -211,6 +211,7 @@ class LanguageStudioServiceTest {
 
         assertTrue(block.contains("chose these fully learned scenes"));
         assertTrue(block.contains("Prefer to continue one chosen scene to its natural next step"));
+        assertTrue(block.contains("requested place and the learner's extra details always come first"));
         assertFalse(block.contains("still in progress"));
     }
 

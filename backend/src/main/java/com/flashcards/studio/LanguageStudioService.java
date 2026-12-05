@@ -643,6 +643,7 @@ public class LanguageStudioService {
                     .append(chosenScenes
                             ? "Prefer to continue one chosen scene to its natural next step, such as paying after ordering or asking a follow-up after directions. Start after its ending, keep the place and roles when that fits the requested scene, and write new lines.\n"
                             : "You may continue one of these scenes to its natural next step when it fits the requested scene. Otherwise write a different situation.\n")
+                    .append("The requested place and the learner's extra details always come first. Continue a learned scene only when it can happen there; otherwise only reuse its words.\n")
                     .append('\n');
             out.append(learned);
         }

@@ -258,6 +258,8 @@
     "recentTitle_one": "가장 최근 장면",
     "recentTitle_other": "최근 {{count}}개",
     "recentHint": "마지막으로 익힌 장면들이에요.",
+    "recentHintOne": "마지막으로 익힌 장면이에요.",
+    "buildOnOne": "“{{title}}” 바탕으로",
     "pickTitle": "최대 3개 선택",
     "pickHint": "바탕으로 할 장면을 고르세요.",
     "picked": "{{count}}/3 선택됨",

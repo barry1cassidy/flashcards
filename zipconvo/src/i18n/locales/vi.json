@@ -258,6 +258,8 @@
     "recentTitle_one": "Cảnh mới nhất của tôi",
     "recentTitle_other": "{{count}} cảnh mới nhất",
     "recentHint": "Những cảnh bạn học xong gần đây nhất.",
+    "recentHintOne": "Cảnh bạn học xong gần đây nhất.",
+    "buildOnOne": "Dựa trên “{{title}}”",
     "pickTitle": "Chọn tối đa 3",
     "pickHint": "Chọn các cảnh làm nền.",
     "picked": "Đã chọn {{count}}/3",

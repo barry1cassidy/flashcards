@@ -2775,7 +2775,12 @@ html[data-theme='dark'] .wiz {
   margin-inline-start: -12px;
   border: 2px solid var(--card);
   border-radius: 9px;
-  transition: margin 0.4s var(--ease), transform 0.4s var(--ease);
+  transition: margin 0.4s var(--ease), transform 0.4s var(--ease), opacity 0.3s ease, filter 0.3s ease;
+}
+
+.wiz-opt:not(.is-on) .wiz-stack .wiz-thumb {
+  opacity: 0.4;
+  filter: grayscale(0.8);
 }
 
 .wiz-stack .wiz-thumb:first-child {
