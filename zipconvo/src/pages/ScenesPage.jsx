@@ -149,7 +149,12 @@ export default function ScenesPage() {
           {showSamples
             ? sampleCards.map((item) =>
                 samplesReady ? (
-                  <Link key={item.id} className="scene-card" to={`/samples/${item.id}?${sampleQuery}`}>
+                  <Link
+                    key={item.id}
+                    className="scene-card"
+                    to={`/samples/${item.id}?${sampleQuery}`}
+                    state={{ back: '/scenes?view=samples' }}
+                  >
                     {item.image ? <img src={item.image} alt="" /> : null}
                     <span>
                       <h2>{item.title}</h2>

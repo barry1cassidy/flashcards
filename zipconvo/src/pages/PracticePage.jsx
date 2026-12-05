@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -18,6 +18,7 @@ export default function PracticePage() {
   const [searchParams] = useSearchParams()
   const sample = Boolean(slug)
   const navigate = useNavigate()
+  const backTo = useLocation().state?.back || '/conversations'
   const { t } = useTranslation()
   const { user } = useAuth()
   const pro = isProLicensed(user)
@@ -199,7 +200,7 @@ export default function PracticePage() {
 
   return (
     <main className="screen practice">
-      <button className="back" type="button" onClick={() => (rating ? setRating(false) : navigate('/conversations'))}>
+      <button className="back" type="button" onClick={() => (rating ? setRating(false) : navigate(backTo))}>
         {t('back')}
       </button>
       {error ? <p className="error">{translateError(error)}</p> : null}
@@ -242,7 +243,7 @@ export default function PracticePage() {
               <ActionIcon name="headphones" />
               {t('practice.listenScene')}
             </Link>
-            <Link className="btn google" to="/scenes">
+            <Link className="btn google" to="/scenes?view=samples">
               {t('practice.backToScenes')}
             </Link>
           </div>
