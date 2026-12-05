@@ -354,7 +354,8 @@
     "selected_few": "{{count}} разговора",
     "selected_many": "{{count}} разговоров",
     "pauseSummary_few": "{{count}} секунды",
-    "pauseSummary_many": "{{count}} секунд"
+    "pauseSummary_many": "{{count}} секунд",
+    "samplesTitle": "Послушайте настоящий разговор."
   },
   "me": {
     "fallback": "Я",
@@ -565,7 +566,7 @@
     "heroBody": "Опишите любое место или ситуацию. AI создаст новый разговор на основе слов, которые вы уже выучили.",
     "stepLearn": "Выучите сцену",
     "stepDescribe": "Опишите следующую",
-    "stepBuild": "AI продолжит её",
+    "stepBuild": "AI продолжит",
     "creditsTile_one": "кредит в месяц",
     "creditsTile_few": "кредита в месяц",
     "creditsTile_many": "кредитов в месяц",

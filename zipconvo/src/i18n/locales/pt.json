@@ -347,7 +347,8 @@
     "heading": "Cena",
     "playCount_many": "Ouvir {{count}} conversas",
     "selected_many": "{{count}} conversas",
-    "pauseSummary_many": "{{count}} segundos"
+    "pauseSummary_many": "{{count}} segundos",
+    "samplesTitle": "Ouça uma conversa real."
   },
   "me": {
     "fallback": "Eu",

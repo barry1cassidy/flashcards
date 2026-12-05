@@ -368,7 +368,8 @@
     "pauseSummary_zero": "{{count}} ثانية",
     "pauseSummary_two": "{{count}} ثانية",
     "pauseSummary_few": "{{count}} ثوانٍ",
-    "pauseSummary_many": "{{count}} ثانية"
+    "pauseSummary_many": "{{count}} ثانية",
+    "samplesTitle": "استمع إلى حوار حقيقي."
   },
   "me": {
     "fallback": "أنا",

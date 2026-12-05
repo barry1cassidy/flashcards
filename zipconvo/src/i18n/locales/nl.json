@@ -340,7 +340,8 @@
     "playCount_other": "{{count}} gesprekken afspelen",
     "selected_one": "{{count}} gesprek",
     "selected_other": "{{count}} gesprekken",
-    "heading": "Scène"
+    "heading": "Scène",
+    "samplesTitle": "Luister naar een echt gesprek."
   },
   "me": {
     "fallback": "Ik",

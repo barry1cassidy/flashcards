@@ -49,6 +49,7 @@ export default function App() {
           <Route path="/scenes" element={<ScenesPage />} />
           <Route path="/samples/:slug" element={<PracticePage />} />
           <Route path="/listen" element={<ListenPage />} />
+          <Route path="/listen/samples" element={<ScenesPage listen />} />
           <Route path="/listen/sample/:slug" element={<ListenPage />} />
           <Route path="/listen/:id" element={<ListenPage />} />
           <Route path="/pro" element={<ProPage />} />

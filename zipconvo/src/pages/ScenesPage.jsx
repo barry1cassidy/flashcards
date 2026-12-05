@@ -13,7 +13,7 @@ import SceneWizard from '../SceneWizard'
 
 const sampleLanguages = LANGUAGES.filter((language) => SAMPLE_LANGUAGES.includes(language.code))
 
-export default function ScenesPage() {
+export default function ScenesPage({ listen = false }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -90,7 +90,8 @@ export default function ScenesPage() {
     setScene(item)
   }
 
-  const showSamples = !pro || params.get('view') === 'samples'
+  const showSamples = listen || !pro || params.get('view') === 'samples'
+  const samplesBack = listen ? '/listen/samples' : '/scenes?view=samples'
 
   function showSampleList() {
     setParams({ view: 'samples' }, { replace: true })
@@ -111,7 +112,12 @@ export default function ScenesPage() {
       : SCENES.map((item) => ({ id: item.id, image: item.image, title: t(`scenes.${item.id}Title`) }))
     return (
       <main className="screen is-fit">
-        {pro ? (
+        {listen ? (
+          <button className="back" type="button" onClick={() => navigate('/listen')}>
+            {t('back')}
+          </button>
+        ) : null}
+        {pro && !listen ? (
           <div className={`scene-mode${showSamples ? ' is-samples' : ''}`} role="tablist" aria-label={t('scenes.title')}>
             <button type="button" role="tab" aria-selected={!showSamples} onClick={showCreateList}>
               {t('scenes.createLink')}
@@ -122,7 +128,9 @@ export default function ScenesPage() {
           </div>
         ) : null}
         <div className="screen-copy">
-          <h1 className="start-title">{showSamples ? t('scenes.samplesTitle') : t('scenes.createTitle')}</h1>
+          <h1 className="start-title">
+            {listen ? t('listen.samplesTitle') : showSamples ? t('scenes.samplesTitle') : t('scenes.createTitle')}
+          </h1>
           <p>{showSamples ? t('scenes.samplesLede') : t('scenes.createLede')}</p>
         </div>
         {showSamples ? (
@@ -153,8 +161,8 @@ export default function ScenesPage() {
                   <Link
                     key={item.id}
                     className="scene-card"
-                    to={`/samples/${item.id}?${sampleQuery}`}
-                    state={{ back: '/scenes?view=samples' }}
+                    to={`${listen ? '/listen/sample' : '/samples'}/${item.id}?${sampleQuery}`}
+                    state={{ back: samplesBack }}
                   >
                     {item.image ? <img src={item.image} alt="" /> : null}
                     <span>

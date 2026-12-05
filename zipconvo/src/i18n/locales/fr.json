@@ -347,7 +347,8 @@
     "heading": "Scène",
     "playCount_many": "Lire {{count}} conversations",
     "selected_many": "{{count}} conversations",
-    "pauseSummary_many": "{{count}} secondes"
+    "pauseSummary_many": "{{count}} secondes",
+    "samplesTitle": "Écoutez une vraie conversation."
   },
   "me": {
     "fallback": "Moi",

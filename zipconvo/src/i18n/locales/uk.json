@@ -354,7 +354,8 @@
     "selected_few": "{{count}} розмови",
     "selected_many": "{{count}} розмов",
     "pauseSummary_few": "{{count}} секунди",
-    "pauseSummary_many": "{{count}} секунд"
+    "pauseSummary_many": "{{count}} секунд",
+    "samplesTitle": "Послухайте справжню розмову."
   },
   "me": {
     "fallback": "Я",

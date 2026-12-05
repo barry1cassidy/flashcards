@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import AudioTrack from '../AudioTrack'
 import BusyMark from '../BusyMark'
@@ -179,7 +179,7 @@ function ListenList() {
             {t('listen.startSample')}
           </Link>
         </section>
-        <MoreScenes />
+        <MoreScenes to="/listen/samples" />
         {pro ? null : <StartPro />}
       </main>
     )
@@ -283,6 +283,7 @@ function sampleTargetFor(language) {
 
 function ListenPlayer({ id, sampleSlug, group }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const [searchParams] = useSearchParams()
   const { t } = useTranslation()
   const { user, patchMe } = useAuth()
@@ -464,7 +465,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
 
   return (
     <main className="screen listen-player">
-      <button className="back" type="button" onClick={() => { stop(); navigate('/listen') }}>
+      <button className="back" type="button" onClick={() => { stop(); navigate(location.state?.back || '/listen', { state: location.state?.backState }) }}>
         {t('back')}
       </button>
       {conversations.length === 0 && !error ? <p className="empty">{t('loading')}</p> : null}

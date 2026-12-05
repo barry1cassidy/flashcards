@@ -18,7 +18,8 @@ export default function PracticePage() {
   const [searchParams] = useSearchParams()
   const sample = Boolean(slug)
   const navigate = useNavigate()
-  const backTo = useLocation().state?.back || '/conversations'
+  const location = useLocation()
+  const backTo = location.state?.back || '/conversations'
   const { t } = useTranslation()
   const { user } = useAuth()
   const pro = isProLicensed(user)
@@ -200,7 +201,7 @@ export default function PracticePage() {
 
   return (
     <main className="screen practice">
-      <button className="back" type="button" onClick={() => (rating ? setRating(false) : navigate(backTo))}>
+      <button className="back" type="button" onClick={() => (rating ? setRating(false) : navigate(backTo, { state: location.state?.backState }))}>
         {t('back')}
       </button>
       {error ? <p className="error">{translateError(error)}</p> : null}
@@ -239,6 +240,7 @@ export default function PracticePage() {
             <Link
               className="btn email"
               to={`/listen/sample/${slug}?native=${encodeURIComponent(conversation.nativeLanguage)}&target=${encodeURIComponent(conversation.targetLanguage)}`}
+              state={{ back: `${location.pathname}${location.search}`, backState: location.state }}
             >
               <ActionIcon name="headphones" />
               {t('practice.listenScene')}

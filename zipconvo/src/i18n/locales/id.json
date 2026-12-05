@@ -340,7 +340,8 @@
     "playCount_other": "Putar {{count}} percakapan",
     "selected_one": "{{count}} percakapan",
     "selected_other": "{{count}} percakapan",
-    "heading": "Adegan"
+    "heading": "Adegan",
+    "samplesTitle": "Dengarkan percakapan nyata."
   },
   "me": {
     "fallback": "Saya",

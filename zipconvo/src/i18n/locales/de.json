@@ -340,7 +340,8 @@
     "playCount_other": "{{count}} Gespräche abspielen",
     "selected_one": "{{count}} Gespräch",
     "selected_other": "{{count}} Gespräche",
-    "heading": "Szene"
+    "heading": "Szene",
+    "samplesTitle": "Hör dir ein echtes Gespräch an."
   },
   "me": {
     "fallback": "Ich",

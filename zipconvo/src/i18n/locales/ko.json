@@ -340,7 +340,8 @@
     "playCount_other": "대화 {{count}}개 재생",
     "selected_one": "대화 {{count}}개",
     "selected_other": "대화 {{count}}개",
-    "heading": "장면"
+    "heading": "장면",
+    "samplesTitle": "실제 대화를 들어 보세요."
   },
   "me": {
     "fallback": "나",

@@ -340,7 +340,8 @@
     "playCount_other": "{{count}}টি কথোপকথন চালান",
     "selected_one": "{{count}}টি কথোপকথন",
     "selected_other": "{{count}}টি কথোপকথন",
-    "heading": "দৃশ্য"
+    "heading": "দৃশ্য",
+    "samplesTitle": "একটি বাস্তব কথোপকথন শুনুন।"
   },
   "me": {
     "fallback": "আমি",

@@ -340,7 +340,8 @@
     "blocked": "Tap play to start the audio.",
     "doneTitle": "That’s the end.",
     "sleptTitle": "The sleep timer ended listening.",
-    "sleepLeft": "Sleep {{time}}"
+    "sleepLeft": "Sleep {{time}}",
+    "samplesTitle": "Listen to a real conversation."
   },
   "me": {
     "fallback": "Me",

@@ -340,7 +340,8 @@
     "playCount_other": "{{count}} konuşma oynat",
     "selected_one": "{{count}} konuşma",
     "selected_other": "{{count}} konuşma",
-    "heading": "Sahne"
+    "heading": "Sahne",
+    "samplesTitle": "Gerçek bir konuşmayı dinle."
   },
   "me": {
     "fallback": "Ben",

@@ -354,7 +354,8 @@
     "selected_few": "{{count}} rozmowy",
     "selected_many": "{{count}} rozmów",
     "pauseSummary_few": "{{count}} sekundy",
-    "pauseSummary_many": "{{count}} sekund"
+    "pauseSummary_many": "{{count}} sekund",
+    "samplesTitle": "Posłuchaj prawdziwej rozmowy."
   },
   "me": {
     "fallback": "Ja",

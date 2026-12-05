@@ -340,7 +340,8 @@
     "playCount_other": "{{count}} बातचीत चलाएँ",
     "selected_one": "{{count}} बातचीत",
     "selected_other": "{{count}} बातचीत",
-    "heading": "दृश्य"
+    "heading": "दृश्य",
+    "samplesTitle": "एक असली बातचीत सुनें।"
   },
   "me": {
     "fallback": "मैं",

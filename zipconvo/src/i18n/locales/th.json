@@ -340,7 +340,8 @@
     "playCount_other": "เล่น {{count}} บทสนทนา",
     "selected_one": "{{count}} บทสนทนา",
     "selected_other": "{{count}} บทสนทนา",
-    "heading": "ฉาก"
+    "heading": "ฉาก",
+    "samplesTitle": "ฟังบทสนทนาจริง"
   },
   "me": {
     "fallback": "ฉัน",

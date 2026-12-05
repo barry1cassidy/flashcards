@@ -347,7 +347,8 @@
     "heading": "Escena",
     "playCount_many": "Reproducir {{count}} conversaciones",
     "selected_many": "{{count}} conversaciones",
-    "pauseSummary_many": "{{count}} segundos"
+    "pauseSummary_many": "{{count}} segundos",
+    "samplesTitle": "Escucha una conversación real."
   },
   "me": {
     "fallback": "Yo",

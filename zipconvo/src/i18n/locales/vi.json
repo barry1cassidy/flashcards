@@ -340,7 +340,8 @@
     "playCount_other": "Phát {{count}} hội thoại",
     "selected_one": "{{count}} hội thoại",
     "selected_other": "{{count}} hội thoại",
-    "heading": "Cảnh"
+    "heading": "Cảnh",
+    "samplesTitle": "Nghe một hội thoại thật."
   },
   "me": {
     "fallback": "Tôi",
