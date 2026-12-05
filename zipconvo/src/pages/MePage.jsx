@@ -6,8 +6,6 @@ import { api } from '../api'
 import { useAuth } from '../auth'
 import { translateError } from '../i18n/errors'
 import { StartPro } from '../ProStrip'
-import DeleteAccountSection from './DeleteAccountSection'
-
 export default function MePage() {
   const { t } = useTranslation()
   const { user, logout, refresh } = useAuth()
@@ -121,9 +119,17 @@ export default function MePage() {
       </div>
       {user?.proLicensed ? (
         <>
-          <p className="card-meta">{t('me.proOn')}</p>
-          <Link className="settings-link" to="/pro">
-            {t('me.seePro')}
+          <Link className="me-pro" to="/pro">
+            <span className="me-pro-mark" aria-hidden="true">
+              PRO
+            </span>
+            <span className="me-pro-copy">
+              <strong>{t('me.proPlan')}</strong>
+              <small>{t('me.proPlanHint')}</small>
+            </span>
+            <svg className="me-pro-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
           </Link>
         </>
       ) : (
@@ -255,8 +261,6 @@ export default function MePage() {
         </AccountSection>
       ) : null}
 
-      <DeleteAccountSection />
-
       <div className="practice-bar">
         <Link className="settings-link" to="/me/settings">
           {t('me.settings')}
@@ -266,6 +270,9 @@ export default function MePage() {
           {t('logOut')}
         </button>
       </div>
+      <Link className="settings-quiet-link" to="/me/delete">
+        {t('settings.deleteAccount')}
+      </Link>
     </main>
   )
 }

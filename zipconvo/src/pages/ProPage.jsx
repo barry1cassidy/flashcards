@@ -130,9 +130,63 @@ export default function ProPage() {
   return (
     <main className="screen">
       <div className="screen-copy">
-        <h1 className="start-title">{pro ? t('pro.titleAccount') : t('pro.titleUpgrade')}</h1>
-        <p>{pro ? t('pro.subtitleAccount') : t('pro.subtitleUpgrade')}</p>
+        {pro ? (
+          <h1 className="start-title">{t('pro.titleAccount')}</h1>
+        ) : (
+          <>
+            <span className="pro-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
+              PRO
+            </span>
+            <h1 className="pro-title">{t('pro.titleUpgrade')}</h1>
+          </>
+        )}
       </div>
+      {pro ? null : (
+        <>
+          <section className="pro-hero">
+            <strong>{t('pro.featureGenerate')}</strong>
+            <p>{t('pro.heroBody')}</p>
+            <ol className="pro-steps">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+                {t('pro.stepLearn')}
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /></svg>
+                {t('pro.stepDescribe')}
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" /></svg>
+                {t('pro.stepBuild')}
+              </li>
+            </ol>
+          </section>
+          <div className="pro-perks">
+            <div className="pro-perk">
+              <b>{billing?.monthlyAllowance || 20}</b>
+              <strong>{t('pro.creditsTile', { count: billing?.monthlyAllowance || 20 })}</strong>
+              <small>{t('pro.creditsTileHint')}</small>
+            </div>
+            <div className="pro-perk">
+              <span className="pro-perk-apps" aria-hidden="true">Zipdeck</span>
+              <strong>{t('pro.zipdeckTile')}</strong>
+              <small>{t('pro.zipdeckTileHint')}</small>
+            </div>
+          </div>
+        </>
+      )}
+      {pro ? (
+        <section className="pro-shared">
+          <div className="pro-shared-apps" aria-hidden="true">
+            <span>Zipdeck</span>
+            <i>+</i>
+            <span>ZipCONVO</span>
+          </div>
+          <strong>{t('pro.featureShared')}</strong>
+          <p>{t('pro.sharedAccount')}</p>
+        </section>
+      ) : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {notice === 'success' ? <p className="ok">{t('pro.thanks')}</p> : null}
 
@@ -167,9 +221,9 @@ export default function ProPage() {
             <ActionIcon name="star" />
             {t('pro.subscribeCta')}
           </button>
-          <p className="card-meta">{t('pro.renewNote')}</p>
+          <p className="pro-renew">{t('pro.renewNote')}</p>
           <button
-            className="btn google"
+            className="settings-quiet-link pro-restore"
             type="button"
             disabled={busy}
             onClick={() =>
@@ -178,8 +232,7 @@ export default function ProPage() {
           >
             {t('pro.restore')}
           </button>
-          <p className="card-meta">{t('pro.restoreHint')}</p>
-          {notice === 'empty' ? <p className="card-meta">{t('pro.restoreNone')}</p> : null}
+          {notice === 'empty' ? <p className="pro-renew">{t('pro.restoreNone')}</p> : null}
         </section>
       ) : null}
 
@@ -240,23 +293,7 @@ export default function ProPage() {
             </button>
           ) : null}
         </section>
-      ) : (
-        <section className="pro-card">
-          <h2>{t('pro.benefitsHeading')}</h2>
-          <p>
-            <strong>{t('pro.featureGenerate')}</strong>
-          </p>
-          <p className="card-meta">{t('pro.featureGenerateDetail')}</p>
-          <p>
-            <strong>{t('pro.featureCredits', { count: billing?.monthlyAllowance || 20 })}</strong>
-          </p>
-          <p className="card-meta">{t('pro.featureCreditsDetail', { count: billing?.monthlyAllowance || 20 })}</p>
-          <p>
-            <strong>{t('pro.featureShared')}</strong>
-          </p>
-          <p className="card-meta">{t('pro.featureSharedDetail')}</p>
-        </section>
-      )}
+      ) : null}
     </main>
   )
 }

@@ -21,6 +21,7 @@ import com.flashcards.user.Theme;
 import com.flashcards.user.User;
 import com.flashcards.user.UserLocale;
 import com.flashcards.user.UserRepository;
+import com.flashcards.user.ZipconvoPair;
 
 @Service
 public class AuthService {
@@ -270,6 +271,13 @@ public class AuthService {
         if (request.listenAnswerTwice() != null) {
             user.setListenAnswerTwice(request.listenAnswerTwice());
         }
+        if (request.zipconvoPair() != null) {
+            ZipconvoPair pair = ZipconvoPair.clean(request.zipconvoPair());
+            if (pair == null) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "Validation failed");
+            }
+            user.setZipconvoPair(pair.write());
+        }
         return toUserResponse(user);
     }
 
@@ -338,7 +346,8 @@ public class AuthService {
                 listenSpeechRate,
                 user.isListenQuestionTwice(),
                 user.isListenAnswerTwice(),
-                hasAppleSub(user));
+                hasAppleSub(user),
+                ZipconvoPair.read(user.getZipconvoPair()));
     }
 
     private static boolean appleOnly(User user) {

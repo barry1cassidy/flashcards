@@ -7,6 +7,7 @@ import com.flashcards.user.StudyOrder;
 import com.flashcards.user.StudyScope;
 import com.flashcards.user.Theme;
 import com.flashcards.user.UserLocale;
+import com.flashcards.user.ZipconvoPair;
 
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -27,5 +28,6 @@ public record UpdateMeRequest(
         Integer listenSleepMinutes,
         Double listenSpeechRate,
         Boolean listenQuestionTwice,
-        Boolean listenAnswerTwice) {
+        Boolean listenAnswerTwice,
+        ZipconvoPair zipconvoPair) {
 }

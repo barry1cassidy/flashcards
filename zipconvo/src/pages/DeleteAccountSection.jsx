@@ -94,7 +94,6 @@ export default function DeleteAccountSection() {
 
   return (
     <section className="settings-card delete-account" id="delete-account" ref={sectionRef}>
-      <h2>{t('settings.deleteAccount')}</h2>
       {error ? <p className="error">{translateError(error)}</p> : null}
       <p className="settings-hint">{t('settings.deleteAccountHint')}</p>
       {deleteOpen ? null : (

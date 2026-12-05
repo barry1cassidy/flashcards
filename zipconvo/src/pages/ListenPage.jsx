@@ -9,7 +9,7 @@ import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
 import LevelFilter from '../LevelFilter'
 import { translateError } from '../i18n/errors'
-import { fluencyLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels } from '../languagePair'
+import { fluencyLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, withSavedPair } from '../languagePair'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, formatSleepLeft, listenPrefsFromUser, listenPrefsToApi } from '../listenPrefs'
 import ListenOptions, { ListenOptionsToggle, listenPrefsSummary } from './ListenOptions'
@@ -65,9 +65,10 @@ function ListenList() {
         if (cancelled) {
           return
         }
-        const list = rows || []
+        const saved = readLanguagePair(user?.id)
+        const list = withSavedPair(rows || [], saved)
         setPairs(list)
-        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        const picked = pickLanguagePair(list, saved)
         if (picked) {
           setPairKey(pairKeyOf(picked))
         } else {

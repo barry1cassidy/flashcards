@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 import { Preferences } from '@capacitor/preferences'
+import { api } from './api'
 import { LANGUAGES } from './languages'
 
 const STORAGE_KEY = 'zipconvo.languagePair'
@@ -49,6 +50,62 @@ function writeRaw(value) {
   }
 }
 
+function store(value) {
+  writeRaw(value)
+  if (Capacitor.isNativePlatform()) {
+    Preferences.set({ key: STORAGE_KEY, value }).catch(() => {})
+  }
+}
+
+function accountPair(saved) {
+  const { nativeLanguage, targetLanguage, levels, starterOpen, pinyin, showAllLevels } = saved
+  return { nativeLanguage, targetLanguage, levels, starterOpen, pinyin, showAllLevels: Boolean(showAllLevels) }
+}
+
+let uploadTimer = null
+
+function uploadSoon(userId) {
+  window.clearTimeout(uploadTimer)
+  uploadTimer = window.setTimeout(() => {
+    uploadTimer = null
+    uploadPair(userId)
+  }, 800)
+}
+
+function uploadPair(userId) {
+  const saved = parsePair(readRaw(), userId)
+  if (!saved) {
+    return
+  }
+  const sent = JSON.stringify(accountPair(saved))
+  api('/api/auth/me', { method: 'PATCH', body: JSON.stringify({ zipconvoPair: accountPair(saved) }) })
+    .then(() => {
+      const current = parsePair(readRaw(), userId)
+      if (current && JSON.stringify(accountPair(current)) === sent) {
+        store(JSON.stringify({ ...current, pendingSync: false }))
+      }
+    })
+    .catch(() => {})
+}
+
+// The account copy follows the user across web, Android and iOS. A change
+// this device has not uploaded yet wins over it.
+export function adoptAccountPair(user) {
+  if (!user?.id) {
+    return
+  }
+  const local = parsePair(readRaw(), user.id)
+  const remote = user.zipconvoPair
+  if (local && (local.pendingSync || !remote)) {
+    uploadSoon(user.id)
+    return
+  }
+  if (!remote?.nativeLanguage || !remote?.targetLanguage) {
+    return
+  }
+  store(JSON.stringify({ ...accountPair(remote), userId: user.id, pendingSync: false }))
+}
+
 function parsePair(raw, userId) {
   if (!userId || !raw) {
     return null
@@ -94,12 +151,10 @@ export function saveLanguagePair(userId, nativeLanguage, targetLanguage, patch =
     starterOpen,
     pinyin,
     showAllLevels: typeof patch.showAllLevels === 'boolean' ? patch.showAllLevels : Boolean(current.showAllLevels),
+    pendingSync: true,
   }
-  const value = JSON.stringify(next)
-  writeRaw(value)
-  if (Capacitor.isNativePlatform()) {
-    Preferences.set({ key: STORAGE_KEY, value }).catch(() => {})
-  }
+  store(JSON.stringify(next))
+  uploadSoon(userId)
   return next
 }
 
@@ -133,6 +188,22 @@ export function defaultLanguagePair(locale) {
   const native = LANGUAGES.find((language) => language.code.toLowerCase().startsWith(code))?.code || 'en-US'
   const target = native === 'en-US' ? 'es-ES' : 'en-US'
   return { nativeLanguage: native, targetLanguage: target }
+}
+
+// The saved pair stays first choice before it has any scenes, so a new pick
+// is not replaced by the pair of the newest scenes.
+export function withSavedPair(pairs, saved) {
+  if (!pairs?.length || !saved?.nativeLanguage || !saved?.targetLanguage) {
+    return pairs || []
+  }
+  const key = pairKeyOf(saved)
+  if (pairs.some((pair) => pairKeyOf(pair) === key)) {
+    return pairs
+  }
+  return [
+    { nativeLanguage: saved.nativeLanguage, targetLanguage: saved.targetLanguage, level: null, conversationCount: 0, learnedCount: 0 },
+    ...pairs,
+  ]
 }
 
 export function pickLanguagePair(pairs, saved) {

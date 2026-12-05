@@ -6,7 +6,7 @@ import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
 import { LANGUAGES } from '../languages'
 import { isProLicensed } from '../pro'
-import { pickLanguagePair, readLanguagePair } from '../languagePair'
+import { pickLanguagePair, readLanguagePair, withSavedPair } from '../languagePair'
 import { SAMPLE_LANGUAGES, SCENES, samplePairOk } from '../studio'
 import ProStrip from '../ProStrip'
 import SceneWizard from '../SceneWizard'
@@ -67,9 +67,10 @@ export default function ScenesPage() {
         if (cancelled) {
           return
         }
-        const list = rows || []
+        const saved = readLanguagePair(user?.id)
+        const list = withSavedPair(rows || [], saved)
         setPairs(list)
-        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        const picked = pickLanguagePair(list, saved)
         if (picked) {
           setNativeLanguage(picked.nativeLanguage)
           setTargetLanguage(picked.targetLanguage)

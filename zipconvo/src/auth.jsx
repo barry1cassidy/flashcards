@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { api, getCachedUser, getToken, setCachedUser, setToken } from './api'
 import { applyLocale, currentLocale } from './i18n'
+import { adoptAccountPair } from './languagePair'
 
 const AuthContext = createContext(null)
 
@@ -17,6 +18,7 @@ export function AuthProvider({ children }) {
     api('/api/auth/me')
       .then((me) => {
         if (!cancelled) {
+          adoptAccountPair(me)
           setUser(me)
           setCachedUser(me)
         }
@@ -114,6 +116,7 @@ export function AuthProvider({ children }) {
       },
       async refresh() {
         const me = await api('/api/auth/me')
+        adoptAccountPair(me)
         setUser(me)
         setCachedUser(me)
         return me
@@ -139,6 +142,7 @@ export function useAuth() {
 
 function storeSession(setUser, result) {
   setToken(result.token)
+  adoptAccountPair(result.user)
   setCachedUser(result.user)
   setUser(result.user)
   return result.user

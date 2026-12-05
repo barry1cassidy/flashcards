@@ -94,6 +94,9 @@ public class User {
     @Column(name = "listen_answer_twice", nullable = false)
     private boolean listenAnswerTwice;
 
+    @Column(name = "zipconvo_pair", columnDefinition = "TEXT")
+    private String zipconvoPair;
+
     @Column(name = "pro_licensed", nullable = false)
     private boolean proLicensed;
 

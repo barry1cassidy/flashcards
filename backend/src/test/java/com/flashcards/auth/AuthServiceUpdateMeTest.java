@@ -2,10 +2,12 @@ package com.flashcards.auth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -22,6 +24,7 @@ import com.flashcards.security.JwtService;
 import com.flashcards.user.ListenSideFirst;
 import com.flashcards.user.User;
 import com.flashcards.user.UserRepository;
+import com.flashcards.user.ZipconvoPair;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceUpdateMeTest {
@@ -70,7 +73,7 @@ class AuthServiceUpdateMeTest {
 
         UserResponse response = authService.updateMe(
                 USER_ID,
-                new UpdateMeRequest(null, null, null, null, null, null, true, null, null, null, null, null, null, null, null, null));
+                new UpdateMeRequest(null, null, null, null, null, null, true, null, null, null, null, null, null, null, null, null, null));
 
         assertTrue(user.isTeacherMode());
         assertTrue(response.teacherMode());
@@ -83,7 +86,7 @@ class AuthServiceUpdateMeTest {
 
         UserResponse response = authService.updateMe(
                 USER_ID,
-                new UpdateMeRequest(null, null, null, null, null, null, null, null, 12, ListenSideFirst.BACK, true, false, 30, 1.25, true, true));
+                new UpdateMeRequest(null, null, null, null, null, null, null, null, 12, ListenSideFirst.BACK, true, false, 30, 1.25, true, true, null));
 
         assertEquals(12, user.getListenPauseSeconds());
         assertEquals(ListenSideFirst.BACK, user.getListenSideFirst());
@@ -107,7 +110,7 @@ class AuthServiceUpdateMeTest {
 
         assertThrows(ApiException.class, () -> authService.updateMe(
                 USER_ID,
-                new UpdateMeRequest(null, null, null, null, null, null, null, null, 4, null, null, null, 20, null, null, null)));
+                new UpdateMeRequest(null, null, null, null, null, null, null, null, 4, null, null, null, 20, null, null, null, null)));
         assertEquals(0, user.getListenSleepMinutes());
     }
 
@@ -118,8 +121,43 @@ class AuthServiceUpdateMeTest {
 
         assertThrows(ApiException.class, () -> authService.updateMe(
                 USER_ID,
-                new UpdateMeRequest(null, null, null, null, null, null, null, null, null, null, null, null, null, 1.5, null, null)));
+                new UpdateMeRequest(null, null, null, null, null, null, null, null, null, null, null, null, null, 1.5, null, null, null)));
         assertEquals(1.0, user.getListenSpeechRate(), 1e-6);
+    }
+
+    @Test
+    void savesTheZipconvoPairAndDropsBadLevels() {
+        User user = listener();
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
+        ZipconvoPair pair = new ZipconvoPair(
+                "en-US",
+                "zh-CN",
+                Map.of("en-US::zh-CN", "A1", "en-US::es-ES", "Z9"),
+                Map.of("en-US::zh-CN", true),
+                null,
+                null);
+
+        UserResponse response = authService.updateMe(USER_ID, pairRequest(pair));
+
+        assertEquals("zh-CN", response.zipconvoPair().targetLanguage());
+        assertEquals(Map.of("en-US::zh-CN", "A1"), response.zipconvoPair().levels());
+        assertEquals(Map.of("en-US::zh-CN", true), response.zipconvoPair().starterOpen());
+        assertFalse(response.zipconvoPair().showAllLevels());
+        assertEquals("A1", ZipconvoPair.read(user.getZipconvoPair()).levels().get("en-US::zh-CN"));
+    }
+
+    @Test
+    void rejectsAZipconvoPairWithTheSameLanguageTwice() {
+        User user = listener();
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
+
+        assertThrows(ApiException.class, () -> authService.updateMe(
+                USER_ID, pairRequest(new ZipconvoPair("en-US", "en-US", null, null, null, null))));
+        assertNull(user.getZipconvoPair());
+    }
+
+    private static UpdateMeRequest pairRequest(ZipconvoPair pair) {
+        return new UpdateMeRequest(null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, pair);
     }
 
     private static User listener() {

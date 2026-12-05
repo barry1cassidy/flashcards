@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage'
 import MePage from './pages/MePage'
 import ProPage from './pages/ProPage'
 import SettingsPage from './pages/SettingsPage'
+import DeleteAccountPage from './pages/DeleteAccountPage'
 import OfflineLibraryPage from './pages/OfflineLibraryPage'
 import OfflineListenPage from './pages/OfflineListenPage'
 import OfflinePracticePage from './pages/OfflinePracticePage'
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/pro" element={<ProPage />} />
           <Route path="/me" element={<MePage />} />
           <Route path="/me/settings" element={<SettingsPage />} />
+          <Route path="/me/delete" element={<DeleteAccountPage />} />
         </Route>
       </Route>
     </Routes>

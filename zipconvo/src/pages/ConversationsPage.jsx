@@ -12,7 +12,7 @@ import ConversationCover from '../ConversationCover'
 import { customCover } from '../covers'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
-import { fluencyLevel, isBeginnerLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, starterIsOpen } from '../languagePair'
+import { fluencyLevel, isBeginnerLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, starterIsOpen, withSavedPair } from '../languagePair'
 import { listOfflinePacks } from '../offlinePacks'
 import { gradeClass, gradeLabel, placeLabel, samplePairOk, sceneImage } from '../studio'
 
@@ -60,9 +60,10 @@ export default function ConversationsPage() {
         if (cancelled) {
           return
         }
-        const list = rows || []
+        const saved = readLanguagePair(user?.id)
+        const list = withSavedPair(rows || [], saved)
         setPairs(list)
-        const picked = pickLanguagePair(list, readLanguagePair(user?.id))
+        const picked = pickLanguagePair(list, saved)
         if (picked) {
           setPairKey(pairKeyOf(picked))
         } else {

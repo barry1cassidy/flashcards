@@ -9,6 +9,7 @@ import com.flashcards.user.RestudyWait;
 import com.flashcards.user.StudyOrder;
 import com.flashcards.user.StudyScope;
 import com.flashcards.user.Theme;
+import com.flashcards.user.ZipconvoPair;
 
 public record UserResponse(
         UUID id,
@@ -34,5 +35,6 @@ public record UserResponse(
         double listenSpeechRate,
         boolean listenQuestionTwice,
         boolean listenAnswerTwice,
-        boolean appleSignIn) {
+        boolean appleSignIn,
+        ZipconvoPair zipconvoPair) {
 }

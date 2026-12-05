@@ -191,6 +191,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
         sourceIds: !reviewing ? [] : onlyScene ? [onlyScene.id] : build === 'pick' ? sourceIds : [],
         terms,
       })
+      saveLanguagePair(user?.id, nativeLanguage, targetLanguage, { level })
       navigate(`/conversations/${conversation.id}`)
     } catch (err) {
       if (err.message === 'Pro license required' || err.message === 'Out of AI credits') {
@@ -341,16 +342,20 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
             {current === 'build' ? (
               <>
                 <h2>{t('wizard.buildTitle')}</h2>
-                <p className="wiz-lede">{t('wizard.buildLede', { count: learnedCount })}</p>
                 <div className="wiz-how">
-                  <div>
-                    <strong>{t('wizard.howWordsTitle')}</strong>
-                    {t('wizard.howWords')}
-                  </div>
-                  <div>
-                    <strong>{t('wizard.howNextTitle')}</strong>
-                    {t('wizard.howNext')}
-                  </div>
+                  <strong>{t('wizard.buildKnown', { count: learnedCount })}</strong>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" />
+                    </svg>
+                    {t('wizard.buildReuse', { count: learnedCount })}
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                    {t('wizard.buildNext', { count: learnedCount })}
+                  </span>
                 </div>
                 <button
                   type="button"
