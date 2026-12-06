@@ -17,6 +17,7 @@ import LanguagesPage from './pages/LanguagesPage'
 import FirstWordsPage from './pages/FirstWordsPage'
 import StarterPage from './pages/StarterPage'
 import StarterStudyPage from './pages/StarterStudyPage'
+import PlaylistPage from './pages/PlaylistPage'
 import PracticePage from './pages/PracticePage'
 import RegisterPage from './pages/RegisterPage'
 import ScenesPage from './pages/ScenesPage'
@@ -51,6 +52,9 @@ export default function App() {
           <Route path="/listen" element={<ListenPage />} />
           <Route path="/listen/samples" element={<ScenesPage listen />} />
           <Route path="/listen/sample/:slug" element={<ListenPage />} />
+          <Route path="/listen/playlist/:playlistId" element={<ListenPage />} />
+          <Route path="/listen/playlists/new" element={<PlaylistPage />} />
+          <Route path="/listen/playlists/:playlistId" element={<PlaylistPage />} />
           <Route path="/listen/:id" element={<ListenPage />} />
           <Route path="/pro" element={<ProPage />} />
           <Route path="/me" element={<MePage />} />

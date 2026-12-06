@@ -601,17 +601,191 @@ html[data-theme='dark'] .start-title {
   color: inherit;
 }
 
-.listen-row {
-  position: relative;
+.list-tabs.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.list-tabs.is-three button {
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.listen-play-all {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.listen-play-all + .conversation-list {
+  margin-top: 12px;
+}
+
+.playlist-list {
+  display: flex;
   flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.playlist-list > .empty {
+  margin: 0 0 6px;
+}
+
+.playlist-row {
+  display: flex;
   align-items: stretch;
-  gap: 0;
-  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
   overflow: hidden;
 }
 
-.listen-row.is-on {
-  box-shadow: 0 0 0 2px #7c97f6;
+.playlist-play {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.playlist-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #e4e9ff;
+  color: #3e56c8;
+}
+
+.playlist-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-copy strong {
+  overflow: hidden;
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.playlist-copy span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.playlist-edit {
+  flex: none;
+  width: 56px;
+  display: grid;
+  place-items: center;
+  border-inline-start: 1px solid var(--line);
+  color: #3e56c8;
+}
+
+.playlist-page .card-form {
+  margin-top: 18px;
+}
+
+.playlist-every .settings-row > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-every .settings-row small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.playlist-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.playlist-picks h2 {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+.playlist-picks .settings-hint {
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+.playlist-pick {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.playlist-pick.is-on {
+  border-color: #7c97f6;
+  box-shadow: 0 0 0 1px #7c97f6;
+}
+
+.playlist-pick:disabled:not(.is-on) {
+  opacity: 0.5;
+}
+
+.playlist-pick-mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #c5cce0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.playlist-pick.is-on .playlist-pick-mark {
+  border-color: #5b78e8;
+  background: #5b78e8;
+  color: #fff;
+}
+
+.playlist-pick-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-pick-copy strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.playlist-pick-copy span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field-error {
+  color: #b23b3b;
+  font-size: 13px;
 }
 
 .listen-check {
@@ -640,11 +814,6 @@ html[data-theme='dark'] .start-title {
   place-items: center;
 }
 
-.listen-row.is-on .listen-check-mark {
-  border-color: #7c97f6;
-  background: #7c97f6;
-}
-
 .listen-check-mark svg {
   width: 18px;
   height: 18px;
@@ -653,19 +822,6 @@ html[data-theme='dark'] .start-title {
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.listen-row-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  text-decoration: none;
-  color: inherit;
-}
-
-.listen-row .conversation-scene,
-.listen-row .conversation-cover {
-  height: 88px;
 }
 
 .conversation-list:has(+ .listen-group-bar) {
@@ -5174,6 +5330,39 @@ html[data-theme='dark'] .listen-restart {
 
 html[data-theme='dark'] .listen-track {
   background: #1b2433;
+}
+
+html[data-theme='dark'] .playlist-row,
+html[data-theme='dark'] .playlist-pick {
+  background: #243044;
+}
+
+html[data-theme='dark'] .playlist-icon {
+  background: #2c3a66;
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .playlist-edit {
+  color: #c5d0ff;
+}
+
+html[data-theme='dark'] .playlist-pick.is-on {
+  border-color: #8aa2ff;
+  box-shadow: 0 0 0 1px #8aa2ff;
+}
+
+html[data-theme='dark'] .playlist-pick-mark {
+  border-color: #4a5874;
+}
+
+html[data-theme='dark'] .playlist-pick.is-on .playlist-pick-mark {
+  border-color: #8aa2ff;
+  background: #8aa2ff;
+  color: #1b2433;
+}
+
+html[data-theme='dark'] .field-error {
+  color: #f0a0a0;
 }
 
 html[data-theme='dark'] .listen-stage .listen-restart {

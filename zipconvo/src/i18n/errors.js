@@ -48,6 +48,12 @@ const ERROR_KEYS = {
   'Current password is wrong': 'errors.currentPasswordWrong',
   'Type your email to confirm': 'errors.typeEmailToConfirm',
   'Cancel your subscription before deleting this account': 'errors.cancelSubscriptionBeforeDelete',
+  'You already have a playlist with that name': 'errors.playlistNameTaken',
+  'Select at least one conversation': 'errors.playlistEmpty',
+  'A playlist can include at most 40 conversations': 'errors.playlistTooMany',
+  'Playlist not found': 'errors.playlistNotFound',
+  'That conversation is for a different language pair': 'errors.playlistPair',
+  'A playlist stays on one language pair': 'errors.playlistPair',
 }
 
 export function translateError(message) {

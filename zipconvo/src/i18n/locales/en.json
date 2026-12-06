@@ -341,7 +341,26 @@
     "doneTitle": "That’s the end.",
     "sleptTitle": "The sleep timer ended listening.",
     "sleepLeft": "Sleep {{time}}",
-    "samplesTitle": "Listen to a real conversation."
+    "samplesTitle": "Listen to a real conversation.",
+    "playlists": "Playlists",
+    "playAll": "Play all ({{count}})",
+    "practicingEmpty": "Nothing left to practice here. Nice work.",
+    "learnedEmpty": "No learned conversations yet. When you rate a conversation as fully learned, it moves here.",
+    "playlistsEmpty": "Save a set of conversations to listen to them in one session.",
+    "newPlaylist": "New playlist",
+    "editPlaylist": "Edit playlist",
+    "editPlaylistNamed": "Edit {{name}}",
+    "playlistName": "Playlist name",
+    "playlistNameMissing": "Give the playlist a name.",
+    "playlistEvery": "Every conversation",
+    "playlistEveryHint": "New conversations in this language pair join automatically.",
+    "playlistChoose": "Choose conversations",
+    "playlistOrderHint": "They play in the order you tap them.",
+    "playlistFull": "A playlist holds up to {{max}} conversations.",
+    "savePlaylist": "Save playlist",
+    "deletePlaylist": "Delete playlist",
+    "deletePlaylistConfirm": "Yes, delete this playlist",
+    "playlistNothing": "This playlist has no conversations yet."
   },
   "me": {
     "fallback": "Me",
@@ -510,7 +529,12 @@
     "storeOtherAccount": "This subscription belongs to another account. Sign in with that account.",
     "currentPasswordWrong": "Current password is wrong",
     "typeEmailToConfirm": "Type your email to confirm",
-    "cancelSubscriptionBeforeDelete": "Cancel your subscription before deleting this account"
+    "cancelSubscriptionBeforeDelete": "Cancel your subscription before deleting this account",
+    "playlistNameTaken": "You already have a playlist with that name.",
+    "playlistEmpty": "Choose at least one conversation.",
+    "playlistTooMany": "A playlist holds up to 40 conversations.",
+    "playlistNotFound": "This playlist no longer exists.",
+    "playlistPair": "A playlist stays on one language pair."
   },
   "pro": {
     "titleUpgrade": "Take charge of your learning",

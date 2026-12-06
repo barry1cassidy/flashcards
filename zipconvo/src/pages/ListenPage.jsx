@@ -23,12 +23,17 @@ import { MoreScenes, StartPro } from '../ProStrip'
 import PinyinText from '../PinyinText'
 import { pairShowsPinyin, pinyinOf } from '../pinyinReading'
 
+const LIST_TABS = ['practicing', 'learned', 'playlists']
+
 export default function ListenPage() {
-  const { id, slug } = useParams()
+  const { id, slug, playlistId } = useParams()
   const [searchParams] = useSearchParams()
   const group = searchParams.get('ids')
   if (slug) {
     return <ListenPlayer sampleSlug={slug} />
+  }
+  if (playlistId) {
+    return <ListenPlayer playlistId={playlistId} />
   }
   if (id) {
     return <ListenPlayer id={id} />
@@ -47,7 +52,9 @@ function ListenList() {
   const [pairs, setPairs] = useState([])
   const [pairKey, setPairKey] = useState('')
   const [items, setItems] = useState([])
-  const [selected, setSelected] = useState([])
+  const [playlists, setPlaylists] = useState([])
+  const [params, setParams] = useSearchParams()
+  const tab = LIST_TABS.includes(params.get('tab')) ? params.get('tab') : 'practicing'
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [prefs, setPrefs] = useState(() => readLanguagePair(user?.id))
@@ -95,10 +102,14 @@ function ListenList() {
     let cancelled = false
     setLoading(true)
     const query = `nativeLanguage=${encodeURIComponent(pair.nativeLanguage)}&targetLanguage=${encodeURIComponent(pair.targetLanguage)}`
-    api(`/api/language-studio/conversations?${query}`)
-      .then((rows) => {
+    Promise.all([
+      api(`/api/language-studio/conversations?${query}`),
+      api(`/api/language-studio/playlists?${query}`),
+    ])
+      .then(([rows, lists]) => {
         if (!cancelled) {
           setItems(rows || [])
+          setPlaylists(lists || [])
           setError('')
         }
       })
@@ -106,6 +117,7 @@ function ListenList() {
         if (!cancelled) {
           setError(err.message === 'Pro license required' ? '' : err.message)
           setItems([])
+          setPlaylists([])
         }
       })
       .finally(() => {
@@ -120,39 +132,40 @@ function ListenList() {
 
   function choosePair(next) {
     setPairKey(next)
-    setSelected([])
     const pair = pairs.find((item) => pairKeyOf(item) === next)
     if (pair) {
       setPrefs(saveLanguagePair(user?.id, pair.nativeLanguage, pair.targetLanguage))
     }
   }
 
-  function toggleSelected(id) {
-    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
+  function chooseTab(next) {
+    setParams(next === 'practicing' ? {} : { tab: next }, { replace: true })
   }
 
-  function playSelected() {
-    const ids = visible.filter((item) => selected.includes(item.id)).map((item) => item.id)
-    if (ids.length < 2) {
-      return
-    }
-    navigate(`/listen?ids=${ids.map((item) => encodeURIComponent(item)).join(',')}`)
-  }
-
+  const here = tab === 'practicing' ? '/listen' : `/listen?tab=${tab}`
   const savedPair = prefs || readLanguagePair(user?.id)
   const selectedPair = pairs.find((item) => pairKeyOf(item) === pairKey)
   const activePair = selectedPair || savedPair
   const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selectedPair?.level)
   const showAll = showsAllLevels(savedPair)
-  const visible = showAll || !activePair ? items : items.filter((item) => item.level === level)
-  const picked = visible.filter((item) => selected.includes(item.id))
+  const leveled = showAll || !activePair ? items : items.filter((item) => item.level === level)
+  const practicing = leveled.filter((item) => item.status !== 'LEARNED')
+  const learned = leveled.filter((item) => item.status === 'LEARNED')
+  const visible = tab === 'learned' ? learned : practicing
+  const onPlaylists = tab === 'playlists'
+
+  function playAll() {
+    if (visible.length < 2) {
+      return
+    }
+    navigate(`/listen?ids=${visible.map((item) => encodeURIComponent(item.id)).join(',')}`, { state: { back: here } })
+  }
 
   function setShowAll(next) {
     if (!activePair) {
       return
     }
     setPrefs(saveLanguagePair(user?.id, activePair.nativeLanguage, activePair.targetLanguage, { showAllLevels: next }))
-    setSelected([])
   }
 
   if (!loading && !error && pairs.length === 0) {
@@ -206,43 +219,62 @@ function ListenList() {
           onChange={choosePair}
         />
       ) : null}
-      {items.length > 0 ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
+      {items.length > 0 && !onPlaylists ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
+      {items.length > 0 ? (
+        <div
+          className="list-tabs is-three"
+          role="tablist"
+          aria-label={t('conversations.filters')}
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+              return
+            }
+            event.preventDefault()
+            const step = (event.key === 'ArrowRight') === (document.dir !== 'rtl') ? 1 : -1
+            const next = LIST_TABS[(LIST_TABS.indexOf(tab) + step + LIST_TABS.length) % LIST_TABS.length]
+            chooseTab(next)
+            const target = event.currentTarget.querySelector(`[data-group="${next}"]`)
+            if (target instanceof HTMLElement) {
+              target.focus()
+            }
+          }}
+        >
+          <ListTab status="practicing" label={t('conversations.toPractice')} count={practicing.length} tab={tab} onChoose={chooseTab} />
+          <ListTab status="learned" label={t('conversations.fullyLearned')} count={learned.length} tab={tab} onChoose={chooseTab} />
+          <ListTab status="playlists" label={t('listen.playlists')} count={playlists.length} tab={tab} onChoose={chooseTab} />
+        </div>
+      ) : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
-      {!loading && !error && visible.length === 0 ? (
+      {!loading && !error && !onPlaylists && visible.length === 0 ? (
         <p className="empty">
-          {items.length > 0
+          {items.length > 0 && leveled.length === 0
             ? t('conversations.levelEmpty', { level })
-            : (
-              <>
-                {t('listen.empty')} <Link to="/scenes">{t('listen.chooseScene')}</Link>
-              </>
-            )}
+            : items.length > 0
+              ? t(tab === 'learned' ? 'listen.learnedEmpty' : 'listen.practicingEmpty')
+              : (
+                <>
+                  {t('listen.empty')} <Link to="/scenes">{t('listen.chooseScene')}</Link>
+                </>
+              )}
         </p>
       ) : null}
-      <div className="conversation-list">
-        {visible.map((item) => {
-          const on = selected.includes(item.id)
-          const image = sceneImage(item.scenario)
-          const cover = image ? null : customCover(item.id)
-          return (
-            <div key={item.id} className={`conversation-card listen-row has-scene${on ? ' is-on' : ''}`}>
-              <button
-                className="listen-check"
-                type="button"
-                aria-pressed={on}
-                aria-label={t('listen.select', { title: item.title })}
-                onClick={() => toggleSelected(item.id)}
-              >
-                <span className="listen-check-mark" aria-hidden="true">
-                  {on ? (
-                    <svg viewBox="0 0 24 24">
-                      <path d="M5 12.5l4.2 4.2L19 7.5" />
-                    </svg>
-                  ) : null}
-                </span>
-              </button>
-              <Link className="listen-row-main" to={`/listen/${item.id}`}>
+      {!loading && onPlaylists && activePair ? (
+        <Playlists playlists={playlists} pair={activePair} back={here} />
+      ) : null}
+      {!loading && !onPlaylists && visible.length > 1 ? (
+        <button className="btn email listen-play-all" type="button" onClick={playAll}>
+          <ActionIcon name="headphones" />
+          {t('listen.playAll', { count: visible.length })}
+        </button>
+      ) : null}
+      {onPlaylists ? null : (
+        <div className="conversation-list">
+          {visible.map((item) => {
+            const image = sceneImage(item.scenario)
+            const cover = image ? null : customCover(item.id)
+            return (
+              <Link key={item.id} className="conversation-card has-scene" to={`/listen/${item.id}`} state={{ back: here }}>
                 {image ? <img className="conversation-scene" src={image} alt="" /> : (
                   <ConversationCover motif={cover.motif} palette={cover.palette} />
                 )}
@@ -252,24 +284,71 @@ function ListenList() {
                     <span className="pill">{item.level}</span>
                   </div>
                   <p className="card-meta">
-                    {placeLabel(item.scenario)} · {languageName(item.nativeLanguage)} → {languageName(item.targetLanguage)}
+                    {placeLabel(item.scenario)} · {t('conversations.turns', { count: item.turnCount })}
                   </p>
                   <span className="card-action"><ActionIcon name="headphones" />{t('listen.action')}</span>
                 </div>
               </Link>
-            </div>
-          )
-        })}
-      </div>
-      {picked.length > 1 ? (
-        <div className="listen-group-bar">
-          <button className="btn email" type="button" onClick={playSelected}>
-            <ActionIcon name="headphones" />
-            {t('listen.playCount', { count: picked.length })}
-          </button>
+            )
+          })}
         </div>
-      ) : null}
+      )}
     </main>
+  )
+}
+
+function ListTab({ status, label, count, tab, onChoose }) {
+  const selected = tab === status
+  return (
+    <button
+      type="button"
+      role="tab"
+      data-group={status}
+      aria-selected={selected}
+      tabIndex={selected ? 0 : -1}
+      onClick={() => onChoose(status)}
+    >
+      {label} <span className="count">({count})</span>
+    </button>
+  )
+}
+
+function Playlists({ playlists, pair, back }) {
+  const { t } = useTranslation()
+  const query = `native=${encodeURIComponent(pair.nativeLanguage)}&target=${encodeURIComponent(pair.targetLanguage)}`
+  return (
+    <section className="playlist-list">
+      {playlists.length === 0 ? <p className="empty">{t('listen.playlistsEmpty')}</p> : null}
+      {playlists.map((playlist) => (
+        <div key={playlist.id} className="playlist-row">
+          <Link className="playlist-play" to={`/listen/playlist/${playlist.id}`} state={{ back }}>
+            <span className="playlist-icon" aria-hidden="true">
+              <ActionIcon name="headphones" />
+            </span>
+            <span className="playlist-copy">
+              <strong>{playlist.name}</strong>
+              <span>
+                {playlist.includeAll
+                  ? t('listen.playlistEvery')
+                  : t('listen.selected', { count: playlist.conversationCount })}
+              </span>
+            </span>
+          </Link>
+          <Link
+            className="playlist-edit"
+            to={`/listen/playlists/${playlist.id}`}
+            state={{ back }}
+            aria-label={t('listen.editPlaylistNamed', { name: playlist.name })}
+          >
+            <ActionIcon name="pencil" />
+          </Link>
+        </div>
+      ))}
+      <Link className="btn google" to={`/listen/playlists/new?${query}`} state={{ back }}>
+        <ActionIcon name="plus" />
+        {t('listen.newPlaylist')}
+      </Link>
+    </section>
   )
 }
 
@@ -281,13 +360,14 @@ function sampleTargetFor(language) {
   return SAMPLE_LANGUAGES.find((item) => item.toLowerCase().startsWith(code)) || 'es-ES'
 }
 
-function ListenPlayer({ id, sampleSlug, group }) {
+function ListenPlayer({ id, sampleSlug, group, playlistId }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
   const { t } = useTranslation()
   const { user, patchMe } = useAuth()
   const [conversations, setConversations] = useState([])
+  const [playlistName, setPlaylistName] = useState('')
   const [error, setError] = useState('')
   const [playback, setPlayback] = useState(null)
   const [optionsOpen, setOptionsOpen] = useState(false)
@@ -303,7 +383,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
     const nativeLanguage = searchParams.get('native') || 'en-US'
     const targetLanguage = searchParams.get('target') || 'es-ES'
     const ids = group ? groupIds(group) : null
-    if (!sampleSlug && !id && !ids) {
+    if (!sampleSlug && !id && !ids && !playlistId) {
       setError('Choose conversations to listen to')
       setConversations([])
       return () => {
@@ -314,6 +394,13 @@ function ListenPlayer({ id, sampleSlug, group }) {
       ? api(
           `/api/zipconvo/samples/${encodeURIComponent(sampleSlug)}?nativeLanguage=${encodeURIComponent(nativeLanguage)}&targetLanguage=${encodeURIComponent(targetLanguage)}`,
         ).then((found) => [{ ...found, id: found.slug }])
+      : playlistId
+        ? api(`/api/language-studio/playlists/${encodeURIComponent(playlistId)}/listen`).then((found) => {
+            if (!cancelled) {
+              setPlaylistName(found?.name || '')
+            }
+            return found?.conversations || []
+          })
       : ids
         ? Promise.all(ids.map((itemId) => api(`/api/language-studio/conversations/${itemId}`)))
         : api(`/api/language-studio/conversations/${id}`).then((found) => [found])
@@ -321,6 +408,9 @@ function ListenPlayer({ id, sampleSlug, group }) {
       .then((found) => {
         if (!cancelled) {
           setConversations(found || [])
+          if (!found?.length) {
+            setError(t('listen.playlistNothing'))
+          }
         }
       })
       .catch((err) => {
@@ -333,7 +423,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
       sessionRef.current?.stop()
       sessionRef.current = null
     }
-  }, [id, sampleSlug, group, searchParams])
+  }, [id, sampleSlug, group, playlistId, searchParams])
 
   useEffect(() => {
     const next = listenPrefsFromUser(user)
@@ -465,7 +555,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
 
   return (
     <main className="screen listen-player">
-      <button className="back" type="button" onClick={() => { stop(); navigate(location.state?.back || '/listen', { state: location.state?.backState }) }}>
+      <button className="back" type="button" onClick={() => { stop(); navigate(location.state?.back || (playlistId ? '/listen?tab=playlists' : '/listen'), { state: location.state?.backState }) }}>
         {t('back')}
       </button>
       {conversations.length === 0 && !error ? <p className="empty">{t('loading')}</p> : null}
@@ -475,9 +565,11 @@ function ListenPlayer({ id, sampleSlug, group }) {
         <>
           <div className="screen-copy">
             <h1>
-              {conversations.length > 1 && !playback?.card
-                ? t('listen.selected', { count: conversations.length })
-                : conversation.title}
+              {playlistName && !playback?.card
+                ? playlistName
+                : conversations.length > 1 && !playback?.card
+                  ? t('listen.selected', { count: conversations.length })
+                  : conversation.title}
             </h1>
             <p>
               {playback?.total
