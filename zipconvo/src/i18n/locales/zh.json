@@ -509,7 +509,8 @@
     "hintPlaceholder": "提示（可选）",
     "showHint": "显示提示",
     "hideHint": "隐藏提示",
-    "editCard": "编辑卡片"
+    "editCard": "编辑卡片",
+    "editCards": "编辑卡片"
   },
   "pro": {
     "bestValue": "最划算",

@@ -529,7 +529,8 @@
     "count_few": "{{count}} карточки",
     "count_many": "{{count}} карточек",
     "reviewInDays_few": "Снова через {{count}} дня",
-    "reviewInDays_many": "Снова через {{count}} дней"
+    "reviewInDays_many": "Снова через {{count}} дней",
+    "editCards": "Изменить карточки"
   },
   "pro": {
     "bestValue": "Выгоднее",

@@ -519,7 +519,8 @@
     "editCard": "Modifier la carte",
     "studyCount_many": "Étudiez {{count}} cartes",
     "count_many": "{{count}} cartes",
-    "reviewInDays_many": "Revoir dans {{count}} jours"
+    "reviewInDays_many": "Revoir dans {{count}} jours",
+    "editCards": "Modifier les cartes"
   },
   "pro": {
     "titleUpgrade": "Prenez votre apprentissage en main",

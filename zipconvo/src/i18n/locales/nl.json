@@ -509,7 +509,8 @@
     "hintPlaceholder": "Hint (optioneel)",
     "showHint": "Hint Tonen",
     "hideHint": "Hint Verbergen",
-    "editCard": "Kaart bewerken"
+    "editCard": "Kaart bewerken",
+    "editCards": "Flashcards bewerken"
   },
   "pro": {
     "bestValue": "Beste waarde",

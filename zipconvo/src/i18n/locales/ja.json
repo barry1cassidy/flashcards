@@ -509,7 +509,8 @@
     "hintPlaceholder": "ヒント（任意）",
     "showHint": "ヒントを表示",
     "hideHint": "ヒントを隠す",
-    "editCard": "カードを編集"
+    "editCard": "カードを編集",
+    "editCards": "カードを編集"
   },
   "pro": {
     "bestValue": "いちばんお得",

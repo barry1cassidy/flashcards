@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
@@ -41,14 +41,12 @@ export default function ConversationCardsPage() {
     }
   }, [id])
 
-  useEffect(() => {
-    if (conversation?.deckId && mode === 'make') {
-      navigate(`/conversations/${id}/cards/edit`, { replace: true })
-    }
-  }, [conversation, mode, id, navigate])
+  function backToConversation() {
+    navigate(`/conversations/${id}`)
+  }
 
   function back() {
-    navigate(`/conversations/${id}`)
+    navigate(location.state?.back || `/conversations/${id}`)
   }
 
   if (!conversation) {
@@ -63,7 +61,7 @@ export default function ConversationCardsPage() {
   }
 
   if (!conversation.deckId) {
-    return <MakeAndOpen conversation={conversation} onBack={back} />
+    return <MakeAndOpen conversation={conversation} onBack={backToConversation} />
   }
   if (mode === 'edit') {
     return (
@@ -73,7 +71,7 @@ export default function ConversationCardsPage() {
         nativeLanguage={conversation.nativeLanguage}
         targetLanguage={conversation.targetLanguage}
         onBack={back}
-        onDeleted={back}
+        onDeleted={backToConversation}
       />
     )
   }
@@ -89,8 +87,81 @@ export default function ConversationCardsPage() {
     )
   }
   return (
+    <DeckOverview
+      conversationId={id}
+      deckId={conversation.deckId}
+      title={conversation.title}
+      targetLanguage={conversation.targetLanguage}
+      nativeLanguage={conversation.nativeLanguage}
+      onBack={backToConversation}
+    />
+  )
+}
+
+function DeckOverview({ conversationId, deckId, title, nativeLanguage, targetLanguage, onBack }) {
+  const { t } = useTranslation()
+  const { user } = useAuth()
+  const pinyinOn = pairShowsPinyin(user?.id, nativeLanguage, targetLanguage)
+  const [deck, setDeck] = useState(null)
+  const [cards, setCards] = useState([])
+  const [error, setError] = useState('')
+  const here = `/conversations/${conversationId}/cards`
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([api(`/api/decks/${deckId}`), api(`/api/decks/${deckId}/cards`)])
+      .then(([found, list]) => {
+        if (!cancelled) {
+          setDeck(found)
+          setCards(list || [])
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err.message)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [deckId])
+
+  return (
     <main className="screen">
-      <p>{t('loading')}</p>
+      <button className="back" type="button" onClick={onBack}>
+        {t('back')}
+      </button>
+      <div className="screen-copy">
+        <h1>{t('cards.title')}</h1>
+        <p>{deck?.name || title}</p>
+      </div>
+      {error ? <p className="error">{translateError(error)}</p> : null}
+      {!deck && !error ? <p>{t('loading')}</p> : null}
+      {deck ? (
+        <div className="deck-actions">
+          {cards.length ? (
+            <Link className="btn email" to={`${here}/study`} state={{ back: here }}>
+              <ActionIcon name="cards" />
+              {t('cards.studyCount', { count: cards.length })}
+            </Link>
+          ) : null}
+          <Link className="btn google" to={`${here}/edit`} state={{ back: here }}>
+            <ActionIcon name="pencil" />
+            {t('cards.editCards')}
+          </Link>
+        </div>
+      ) : null}
+      {deck && cards.length === 0 ? <p>{t('cards.emptyDeck')}</p> : null}
+      <ul className="phrase-list">
+        {cards.map((card) => (
+          <li key={card.id} className="card-row">
+            <strong>{card.front}</strong>
+            <span>
+              <PinyinText text={card.back} reading={pinyinOf(card.back, targetLanguage, pinyinOn)} />
+            </span>
+          </li>
+        ))}
+      </ul>
     </main>
   )
 }
@@ -105,7 +176,7 @@ function MakeAndOpen({ conversation, onBack }) {
     api(`/api/language-studio/conversations/${conversation.id}/deck`, { method: 'POST' })
       .then((saved) => {
         if (!cancelled) {
-          navigate(`/conversations/${saved.id}/cards/edit`, { replace: true })
+          navigate(`/conversations/${saved.id}/cards`, { replace: true })
         }
       })
       .catch((err) => {
@@ -626,6 +697,7 @@ function EditView({ deckId, title, nativeLanguage, targetLanguage, onBack, onDel
             setEditing({ id: null, front: '', back: '', hint: null })
           }}
         >
+          <ActionIcon name="plus" />
           {t('cards.add')}
         </button>
       ) : null}

@@ -549,7 +549,8 @@
     "reviewInDays_zero": "أظهرها مجدداً خلال {{count}} يوم",
     "reviewInDays_two": "أظهرها مجدداً خلال {{count}} يوم",
     "reviewInDays_few": "أظهرها مجدداً خلال {{count}} أيام",
-    "reviewInDays_many": "أظهرها مجدداً خلال {{count}} يوم"
+    "reviewInDays_many": "أظهرها مجدداً خلال {{count}} يوم",
+    "editCards": "تعديل البطاقات"
   },
   "pro": {
     "bestValue": "أفضل قيمة",

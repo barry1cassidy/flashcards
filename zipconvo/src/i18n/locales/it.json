@@ -519,7 +519,8 @@
     "editCard": "Modifica scheda",
     "studyCount_many": "Studia {{count}} schede",
     "count_many": "{{count}} carte",
-    "reviewInDays_many": "Rivedi tra {{count}} giorni"
+    "reviewInDays_many": "Rivedi tra {{count}} giorni",
+    "editCards": "Modifica le flashcard"
   },
   "pro": {
     "titleUpgrade": "Prendi in mano il tuo apprendimento",

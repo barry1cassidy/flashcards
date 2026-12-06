@@ -492,6 +492,7 @@ function ListenPlayer({ id, sampleSlug, group }) {
               <h2>{t(phase === 'slept' ? 'listen.sleptTitle' : 'listen.doneTitle')}</h2>
               <p className="listen-prompt">{t('listen.end')}</p>
               <button className="listen-restart" type="button" onClick={play}>
+                <ActionIcon name="headphones" />
                 {t('listen.again')}
               </button>
               {sampleSlug ? null : (

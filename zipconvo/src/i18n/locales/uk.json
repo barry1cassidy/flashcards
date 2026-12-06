@@ -529,7 +529,8 @@
     "count_few": "{{count}} картки",
     "count_many": "{{count}} карток",
     "reviewInDays_few": "Знову через {{count}} дні",
-    "reviewInDays_many": "Знову через {{count}} днів"
+    "reviewInDays_many": "Знову через {{count}} днів",
+    "editCards": "Редагувати картки"
   },
   "pro": {
     "bestValue": "Вигідніше",

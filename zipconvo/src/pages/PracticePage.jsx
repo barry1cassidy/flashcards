@@ -136,7 +136,7 @@ export default function PracticePage() {
     setMakeError('')
     try {
       const saved = await api(`/api/language-studio/conversations/${id}/deck`, { method: 'POST' })
-      navigate(`/conversations/${saved.id}/cards/edit`)
+      navigate(`/conversations/${saved.id}/cards`)
     } catch (err) {
       setMakeError(err.message)
       setMaking(false)

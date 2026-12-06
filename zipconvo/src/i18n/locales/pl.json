@@ -529,7 +529,8 @@
     "count_few": "{{count}} karty",
     "count_many": "{{count}} kart",
     "reviewInDays_few": "Zobacz znów za {{count}} dni",
-    "reviewInDays_many": "Zobacz znów za {{count}} dni"
+    "reviewInDays_many": "Zobacz znów za {{count}} dni",
+    "editCards": "Edytuj fiszki"
   },
   "pro": {
     "bestValue": "Najkorzystniej",

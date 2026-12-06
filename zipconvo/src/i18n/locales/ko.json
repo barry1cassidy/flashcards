@@ -509,7 +509,8 @@
     "hintPlaceholder": "힌트 (선택)",
     "showHint": "힌트 보기",
     "hideHint": "힌트 숨기기",
-    "editCard": "카드 편집"
+    "editCard": "카드 편집",
+    "editCards": "카드 편집"
   },
   "pro": {
     "bestValue": "가장 알뜰",

@@ -462,7 +462,8 @@
     "reviewToday": "See again today",
     "reviewTomorrow": "See again tomorrow",
     "reviewInDays_one": "See again in {{count}} day",
-    "reviewInDays_other": "See again in {{count}} days"
+    "reviewInDays_other": "See again in {{count}} days",
+    "editCards": "Edit flashcards"
   },
   "errors": {
     "invalidCredentials": "Invalid email or password",

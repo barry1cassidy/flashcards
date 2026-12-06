@@ -509,7 +509,8 @@
     "hintPlaceholder": "คำใบ้ (ไม่บังคับ)",
     "showHint": "แสดงคำใบ้",
     "hideHint": "ซ่อนคำใบ้",
-    "editCard": "แก้ไขการ์ด"
+    "editCard": "แก้ไขการ์ด",
+    "editCards": "แก้ไขแฟลชการ์ด"
   },
   "pro": {
     "bestValue": "คุ้มที่สุด",

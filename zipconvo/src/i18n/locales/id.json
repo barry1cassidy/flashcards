@@ -509,7 +509,8 @@
     "hintPlaceholder": "Petunjuk (opsional)",
     "showHint": "Tampilkan Petunjuk",
     "hideHint": "Sembunyikan Petunjuk",
-    "editCard": "Edit kartu"
+    "editCard": "Edit kartu",
+    "editCards": "Edit kartu"
   },
   "pro": {
     "bestValue": "Nilai terbaik",

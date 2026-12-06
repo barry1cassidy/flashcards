@@ -509,7 +509,8 @@
     "hintPlaceholder": "İpucu (isteğe bağlı)",
     "showHint": "İpucunu Göster",
     "hideHint": "İpucunu Gizle",
-    "editCard": "Kartı düzenle"
+    "editCard": "Kartı düzenle",
+    "editCards": "Kartları düzenle"
   },
   "pro": {
     "bestValue": "En iyi değer",

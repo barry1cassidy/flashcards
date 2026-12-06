@@ -509,7 +509,8 @@
     "hintPlaceholder": "Gợi ý (tùy chọn)",
     "showHint": "Hiện Gợi Ý",
     "hideHint": "Ẩn Gợi Ý",
-    "editCard": "Sửa thẻ"
+    "editCard": "Sửa thẻ",
+    "editCards": "Sửa thẻ"
   },
   "pro": {
     "bestValue": "Đáng giá nhất",

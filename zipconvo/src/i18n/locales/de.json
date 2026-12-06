@@ -509,7 +509,8 @@
     "hintPlaceholder": "Hinweis (optional)",
     "showHint": "Hinweis Zeigen",
     "hideHint": "Hinweis Ausblenden",
-    "editCard": "Karte bearbeiten"
+    "editCard": "Karte bearbeiten",
+    "editCards": "Karteikarten bearbeiten"
   },
   "pro": {
     "titleUpgrade": "Bestimme selbst, was du lernst",

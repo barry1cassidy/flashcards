@@ -519,7 +519,8 @@
     "editCard": "Editar tarjeta",
     "studyCount_many": "Estudia {{count}} tarjetas",
     "count_many": "{{count}} tarjetas",
-    "reviewInDays_many": "Ver otra vez en {{count}} días"
+    "reviewInDays_many": "Ver otra vez en {{count}} días",
+    "editCards": "Editar tarjetas"
   },
   "pro": {
     "titleUpgrade": "Toma el control de tu aprendizaje",
