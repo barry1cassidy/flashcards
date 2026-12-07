@@ -86,7 +86,6 @@
     "chooseScene": "場面を選ぶ",
     "practice": "練習",
     "turns": "{{count}} ターン",
-    "proExample2": "薬局",
     "upgrade": "Proにアップグレード",
     "practiceSample": "練習",
     "listenSample": "聞いて",
@@ -107,7 +106,6 @@
     "proTitle": "学ぶことを自分で決める。",
     "proPitchHome": "どんな状況でも説明するだけ。AI が、覚えたことを活かして会話を作ります。",
     "proPitchShort": "状況を説明するだけ。AI が覚えたことを活かします。",
-    "proExample1": "面接",
     "proExample3": "自分の",
     "proEmptyTitle": "最初の会話を作成しよう。",
     "proEmptyLede": "場所を選ぶか、自分で説明します。1つにつき 1 クレジットです。",
@@ -117,7 +115,29 @@
     "searchClose": "検索を閉じる",
     "searchPlaceholder": "{{count}}件の会話を検索",
     "searchEmpty": "「{{query}}」に一致するタイトルはありません。",
-    "allPlaces": "すべての場所を見る"
+    "allPlaces": "すべての場所を見る",
+    "proTwists": {
+      "cafe": [
+        "注文の間違い",
+        "二人分の注文"
+      ],
+      "restaurant": [
+        "割り勘",
+        "食物アレルギー"
+      ],
+      "supermarket": [
+        "値段の間違い",
+        "グルテンフリー"
+      ],
+      "taxi": [
+        "待ってください",
+        "近道"
+      ],
+      "hotel": [
+        "退室を延長",
+        "うるさい部屋"
+      ]
+    }
   },
   "grades": {
     "none": "未評価",

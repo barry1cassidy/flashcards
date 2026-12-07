@@ -86,7 +86,6 @@
     "chooseScene": "장면 고르기",
     "practice": "연습",
     "turns": "{{count}}턴",
-    "proExample2": "약국",
     "upgrade": "Pro로 업그레이드",
     "practiceSample": "연습",
     "listenSample": "들어보세요",
@@ -107,7 +106,6 @@
     "proTitle": "무엇을 배울지 직접 정하세요.",
     "proPitchHome": "어떤 상황이든 설명하세요. AI가 이미 배운 내용을 바탕으로 대화를 만듭니다.",
     "proPitchShort": "상황을 설명하세요. AI가 아는 내용을 바탕으로 만듭니다.",
-    "proExample1": "면접",
     "proExample3": "나만의 것",
     "proEmptyTitle": "첫 대화를 만들어 보세요.",
     "proEmptyLede": "장소를 고르거나 직접 설명하세요. 하나마다 크레딧 1개를 씁니다.",
@@ -117,7 +115,29 @@
     "searchClose": "검색 닫기",
     "searchPlaceholder": "대화 {{count}}개 검색",
     "searchEmpty": "“{{query}}”와 일치하는 제목이 없습니다.",
-    "allPlaces": "모든 장소 보기"
+    "allPlaces": "모든 장소 보기",
+    "proTwists": {
+      "cafe": [
+        "잘못된 주문",
+        "두 명 주문"
+      ],
+      "restaurant": [
+        "더치페이",
+        "음식 알레르기"
+      ],
+      "supermarket": [
+        "가격 오류",
+        "글루텐 프리"
+      ],
+      "taxi": [
+        "기다려 주세요",
+        "빠른 길"
+      ],
+      "hotel": [
+        "늦은 체크아웃",
+        "시끄러운 방"
+      ]
+    }
   },
   "grades": {
     "none": "평가 안 함",

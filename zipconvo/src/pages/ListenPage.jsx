@@ -218,7 +218,7 @@ function ListenList() {
           </Link>
         </section>
         <MoreScenes to="/listen/samples" />
-        {pro ? null : <StartPro />}
+        {pro ? null : <StartPro skip="cafe" />}
       </main>
     )
   }

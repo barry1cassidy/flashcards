@@ -86,7 +86,6 @@
     "chooseScene": "Kies een scène",
     "practice": "Oefenen",
     "turns": "{{count}} beurten",
-    "proExample2": "Apotheek",
     "upgrade": "Upgraden naar Pro",
     "practiceSample": "Oefenen",
     "listenSample": "Luister",
@@ -107,7 +106,6 @@
     "proTitle": "Stuur je eigen pad.",
     "proPitchHome": "Beschrijf elke situatie. AI maakt het gesprek en bouwt voort op wat je al hebt geleerd.",
     "proPitchShort": "Beschrijf een situatie. AI bouwt voort op wat je kent.",
-    "proExample1": "Sollicitatie",
     "proExample3": "Eigen",
     "proEmptyTitle": "Maak je eerste gesprek.",
     "proEmptyLede": "Kies een plek, of beschrijf je eigen scène. Elke scène gebruikt één tegoed.",
@@ -117,7 +115,29 @@
     "searchClose": "Zoeken sluiten",
     "searchPlaceholder": "Zoek in {{count}} gesprekken",
     "searchEmpty": "Geen titel past bij ‘{{query}}’.",
-    "allPlaces": "Alle plekken bekijken"
+    "allPlaces": "Alle plekken bekijken",
+    "proTwists": {
+      "cafe": [
+        "Fout besteld",
+        "Voor twee"
+      ],
+      "restaurant": [
+        "Rekening delen",
+        "Allergie"
+      ],
+      "supermarket": [
+        "Verkeerde prijs",
+        "Glutenvrij"
+      ],
+      "taxi": [
+        "Wacht op mij",
+        "Snellere route"
+      ],
+      "hotel": [
+        "Later uitchecken",
+        "Veel lawaai"
+      ]
+    }
   },
   "grades": {
     "none": "Niet beoordeeld",

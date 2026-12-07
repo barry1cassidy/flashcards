@@ -86,7 +86,6 @@
     "chooseScene": "Bir sahne seçin",
     "practice": "Pratik",
     "turns": "{{count}} tur",
-    "proExample2": "Eczane",
     "upgrade": "Pro’ya Yükselt",
     "practiceSample": "Pratik",
     "listenSample": "Dinle",
@@ -107,7 +106,6 @@
     "proTitle": "Yolculuğunu sen belirle.",
     "proPitchHome": "Herhangi bir durumu anlat. AI, öğrendiklerinin üzerine kurarak konuşmayı oluşturur.",
     "proPitchShort": "Bir durum anlat. AI bildiklerinin üzerine kurar.",
-    "proExample1": "Mülakat",
     "proExample3": "Kendin",
     "proEmptyTitle": "İlk konuşmanızı oluşturun.",
     "proEmptyLede": "Bir yer seç, ya da kendininkini anlat. Her biri bir kredi kullanır.",
@@ -117,7 +115,29 @@
     "searchClose": "Aramayı kapat",
     "searchPlaceholder": "{{count}} konuşmada arayın",
     "searchEmpty": "“{{query}}” ile eşleşen başlık yok.",
-    "allPlaces": "Tüm yerleri görün"
+    "allPlaces": "Tüm yerleri görün",
+    "proTwists": {
+      "cafe": [
+        "Yanlış sipariş",
+        "İki kişilik sipariş"
+      ],
+      "restaurant": [
+        "Hesabı bölmek",
+        "Gıda alerjisi"
+      ],
+      "supermarket": [
+        "Yanlış fiyat",
+        "Glütensiz"
+      ],
+      "taxi": [
+        "Beni bekleyin",
+        "Daha hızlı yol"
+      ],
+      "hotel": [
+        "Geç çıkış",
+        "Gürültülü oda"
+      ]
+    }
   },
   "grades": {
     "none": "Puanlanmadı",

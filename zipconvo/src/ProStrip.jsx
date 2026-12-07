@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ActionIcon from './ActionIcon'
 import { useTranslation } from 'react-i18next'
@@ -15,8 +16,21 @@ export default function ProStrip() {
   )
 }
 
-export function StartPro({ compact = false }) {
+const PRO_EXAMPLES = ['cafe', 'restaurant', 'supermarket', 'taxi', 'hotel']
+
+function pickExamples(skip) {
+  const pool = PRO_EXAMPLES.filter((id) => id !== skip)
+  const picked = []
+  while (picked.length < 2 && pool.length) {
+    const [id] = pool.splice(Math.floor(Math.random() * pool.length), 1)
+    picked.push({ id, twist: Math.floor(Math.random() * 2) })
+  }
+  return picked
+}
+
+export function StartPro({ compact = false, skip = '' }) {
   const { t } = useTranslation()
+  const [examples] = useState(() => pickExamples(skip))
   return (
     <section className={compact ? 'start-pro is-compact' : 'start-pro'}>
       <p className="start-pro-badge">{t('conversations.proKicker')}</p>
@@ -25,14 +39,15 @@ export function StartPro({ compact = false }) {
         <p>{t(compact ? 'conversations.proPitchShort' : 'conversations.proPitchHome')}</p>
       </div>
       <ul className="start-pro-examples">
-        <li>
-          <img src="/scenes/scene-interview.jpg" alt="" />
-          <span>{t('conversations.proExample1')}</span>
-        </li>
-        <li>
-          <img src="/scenes/scene-pharmacy.jpg" alt="" />
-          <span>{t('conversations.proExample2')}</span>
-        </li>
+        {examples.map(({ id, twist }) => {
+          const twists = t(`conversations.proTwists.${id}`, { returnObjects: true })
+          return (
+            <li key={id}>
+              <img src={`/scenes/scene-${id}.jpg`} alt="" />
+              <span>{Array.isArray(twists) ? twists[twist % twists.length] : t(`scenes.${id}Title`)}</span>
+            </li>
+          )
+        })}
         <li>
           <span className="start-pro-own" aria-hidden="true">+</span>
           <span>{t('conversations.proExample3')}</span>

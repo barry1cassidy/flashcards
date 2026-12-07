@@ -86,7 +86,6 @@
     "chooseScene": "选择一个场景",
     "practice": "练习",
     "turns": "{{count}} 轮",
-    "proExample2": "药店",
     "upgrade": "升级到 Pro",
     "practiceSample": "练习",
     "listenSample": "听",
@@ -107,7 +106,6 @@
     "proTitle": "自己决定学什么。",
     "proPitchHome": "描述任何情境。AI 会基于你已学会的内容创建对话。",
     "proPitchShort": "描述一个情境。AI 基于你已学的内容创建。",
-    "proExample1": "面试",
     "proExample3": "自己的",
     "proEmptyTitle": "创建你的第一段对话。",
     "proEmptyLede": "选一个地点，或自己描述。每个用 1 点数。",
@@ -117,7 +115,29 @@
     "searchClose": "关闭搜索",
     "searchPlaceholder": "在 {{count}} 个对话中搜索",
     "searchEmpty": "没有标题与“{{query}}”匹配。",
-    "allPlaces": "查看所有地点"
+    "allPlaces": "查看所有地点",
+    "proTwists": {
+      "cafe": [
+        "点错了",
+        "点两份"
+      ],
+      "restaurant": [
+        "AA 制",
+        "食物过敏"
+      ],
+      "supermarket": [
+        "价格不对",
+        "无麸质"
+      ],
+      "taxi": [
+        "请等我",
+        "走近路"
+      ],
+      "hotel": [
+        "延迟退房",
+        "房间太吵"
+      ]
+    }
   },
   "grades": {
     "none": "未评分",

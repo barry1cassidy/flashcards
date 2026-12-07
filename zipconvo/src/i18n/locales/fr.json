@@ -103,8 +103,6 @@
     "proTitle": "Dirigez votre propre parcours.",
     "proPitchHome": "Décrivez n’importe quelle situation. L’IA la crée en s’appuyant sur ce que vous avez appris.",
     "proPitchShort": "Décrivez une situation. L’IA part de ce que vous savez.",
-    "proExample1": "Entretien",
-    "proExample2": "Pharmacie",
     "proExample3": "La vôtre",
     "upgrade": "Passer à Pro",
     "practiceSample": "Pratiquer",
@@ -117,7 +115,29 @@
     "searchClose": "Fermer la recherche",
     "searchPlaceholder": "Rechercher parmi {{count}} conversations",
     "searchEmpty": "Aucun titre ne correspond à « {{query}} ».",
-    "allPlaces": "Voir tous les lieux"
+    "allPlaces": "Voir tous les lieux",
+    "proTwists": {
+      "cafe": [
+        "Mauvais café",
+        "Pour deux"
+      ],
+      "restaurant": [
+        "Payer à deux",
+        "Allergie"
+      ],
+      "supermarket": [
+        "Mauvais prix",
+        "Sans gluten"
+      ],
+      "taxi": [
+        "Attendez-moi",
+        "Plus vite !"
+      ],
+      "hotel": [
+        "Départ tardif",
+        "Trop de bruit"
+      ]
+    }
   },
   "grades": {
     "none": "Non notée",

@@ -103,8 +103,6 @@
     "proTitle": "Bestimme deinen eigenen Weg.",
     "proPitchHome": "Beschreibe eine beliebige Situation. Die KI erstellt sie und baut auf dem auf, was du gelernt hast.",
     "proPitchShort": "Beschreibe eine Situation. Die KI baut auf deinem Wissen auf.",
-    "proExample1": "Bewerbung",
-    "proExample2": "Apotheke",
     "proExample3": "Deine eigene",
     "upgrade": "Auf Pro wechseln",
     "practiceSample": "Üben",
@@ -117,7 +115,29 @@
     "searchClose": "Suche schließen",
     "searchPlaceholder": "{{count}} Gespräche durchsuchen",
     "searchEmpty": "Kein Titel passt zu „{{query}}“.",
-    "allPlaces": "Alle Orte ansehen"
+    "allPlaces": "Alle Orte ansehen",
+    "proTwists": {
+      "cafe": [
+        "Bestellfehler",
+        "Zu zweit"
+      ],
+      "restaurant": [
+        "Getrennt zahlen",
+        "Allergie"
+      ],
+      "supermarket": [
+        "Falscher Preis",
+        "Glutenfrei"
+      ],
+      "taxi": [
+        "Bitte warten",
+        "Schnellerer Weg"
+      ],
+      "hotel": [
+        "Spät abreisen",
+        "Lautes Zimmer"
+      ]
+    }
   },
   "grades": {
     "none": "Nicht bewertet",

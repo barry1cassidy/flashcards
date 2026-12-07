@@ -86,7 +86,6 @@
     "chooseScene": "Chọn một cảnh",
     "practice": "Luyện",
     "turns": "{{count}} lượt",
-    "proExample2": "Nhà thuốc",
     "upgrade": "Nâng Cấp Lên Pro",
     "practiceSample": "Luyện tập",
     "listenSample": "Nghe",
@@ -107,7 +106,6 @@
     "proTitle": "Tự dẫn hành trình của bạn.",
     "proPitchHome": "Mô tả bất kỳ tình huống nào. AI tạo hội thoại dựa trên những gì bạn đã học.",
     "proPitchShort": "Mô tả một tình huống. AI xây tiếp từ điều bạn biết.",
-    "proExample1": "Phỏng vấn",
     "proExample3": "Của bạn",
     "proEmptyTitle": "Tạo cuộc hội thoại đầu tiên của bạn.",
     "proEmptyLede": "Chọn một nơi, hoặc mô tả của riêng bạn. Mỗi cảnh dùng một tín dụng.",
@@ -117,7 +115,29 @@
     "searchClose": "Đóng tìm kiếm",
     "searchPlaceholder": "Tìm trong {{count}} hội thoại",
     "searchEmpty": "Không có tiêu đề nào khớp với “{{query}}”.",
-    "allPlaces": "Xem tất cả địa điểm"
+    "allPlaces": "Xem tất cả địa điểm",
+    "proTwists": {
+      "cafe": [
+        "Sai món",
+        "Gọi hai phần"
+      ],
+      "restaurant": [
+        "Chia hóa đơn",
+        "Dị ứng thức ăn"
+      ],
+      "supermarket": [
+        "Sai giá",
+        "Không gluten"
+      ],
+      "taxi": [
+        "Đợi tôi",
+        "Đi đường tắt"
+      ],
+      "hotel": [
+        "Trả phòng muộn",
+        "Phòng ồn"
+      ]
+    }
   },
   "grades": {
     "none": "Chưa đánh giá",

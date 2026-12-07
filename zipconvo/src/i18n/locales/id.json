@@ -86,7 +86,6 @@
     "chooseScene": "Pilih adegan",
     "practice": "Latihan",
     "turns": "{{count}} giliran",
-    "proExample2": "Apotek",
     "upgrade": "Tingkatkan ke Pro",
     "practiceSample": "Latihan",
     "listenSample": "Dengarkan",
@@ -107,7 +106,6 @@
     "proTitle": "Arahkan perjalanan Anda sendiri.",
     "proPitchHome": "Jelaskan situasi apa pun. AI membuatnya dengan melanjutkan apa yang sudah Anda pelajari.",
     "proPitchShort": "Jelaskan situasi. AI melanjutkan dari yang Anda tahu.",
-    "proExample1": "Wawancara",
     "proExample3": "Milik Anda",
     "proEmptyTitle": "Buat percakapan pertama Anda.",
     "proEmptyLede": "Pilih tempat, atau jelaskan milik Anda. Masing-masing memakai satu kredit.",
@@ -117,7 +115,29 @@
     "searchClose": "Tutup pencarian",
     "searchPlaceholder": "Cari di {{count}} percakapan",
     "searchEmpty": "Tidak ada judul yang cocok dengan “{{query}}”.",
-    "allPlaces": "Lihat semua tempat"
+    "allPlaces": "Lihat semua tempat",
+    "proTwists": {
+      "cafe": [
+        "Pesanan salah",
+        "Pesan untuk dua"
+      ],
+      "restaurant": [
+        "Bagi tagihan",
+        "Alergi makanan"
+      ],
+      "supermarket": [
+        "Harga salah",
+        "Bebas gluten"
+      ],
+      "taxi": [
+        "Tunggu saya",
+        "Rute lebih cepat"
+      ],
+      "hotel": [
+        "Check-out telat",
+        "Kamar berisik"
+      ]
+    }
   },
   "grades": {
     "none": "Belum dinilai",

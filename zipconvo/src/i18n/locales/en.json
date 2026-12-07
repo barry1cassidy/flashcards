@@ -101,8 +101,6 @@
     "proTitle": "Direct your own journey.",
     "proPitchHome": "Describe any situation. AI creates it, building on what you’ve learned.",
     "proPitchShort": "Describe a situation. AI builds on what you know.",
-    "proExample1": "Interview",
-    "proExample2": "Pharmacy",
     "proExample3": "Your own",
     "upgrade": "Upgrade to Pro",
     "practiceSample": "Practice",
@@ -117,7 +115,29 @@
     "searchClose": "Close search",
     "searchPlaceholder": "Search {{count}} conversations",
     "searchEmpty": "No titles match “{{query}}”.",
-    "allPlaces": "See all places"
+    "allPlaces": "See all places",
+    "proTwists": {
+      "cafe": [
+        "Wrong order",
+        "Order for two"
+      ],
+      "restaurant": [
+        "Split the bill",
+        "Food allergy"
+      ],
+      "supermarket": [
+        "Wrong price",
+        "Gluten-free"
+      ],
+      "taxi": [
+        "Wait for me",
+        "Faster route"
+      ],
+      "hotel": [
+        "Late checkout",
+        "Noisy room"
+      ]
+    }
   },
   "grades": {
     "none": "Not graded",

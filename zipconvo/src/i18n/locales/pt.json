@@ -103,8 +103,6 @@
     "proTitle": "Conduza a sua própria jornada.",
     "proPitchHome": "Descreva qualquer situação. A IA cria a conversa a partir do que você já aprendeu.",
     "proPitchShort": "Descreva uma situação. A IA parte do que você sabe.",
-    "proExample1": "Entrevista",
-    "proExample2": "Farmácia",
     "proExample3": "A sua",
     "upgrade": "Fazer upgrade para o Pro",
     "practiceSample": "Praticar",
@@ -117,7 +115,29 @@
     "searchClose": "Fechar pesquisa",
     "searchPlaceholder": "Pesquisar em {{count}} conversas",
     "searchEmpty": "Nenhum título corresponde a “{{query}}”.",
-    "allPlaces": "Ver todos os lugares"
+    "allPlaces": "Ver todos os lugares",
+    "proTwists": {
+      "cafe": [
+        "Pedido errado",
+        "Pedir para dois"
+      ],
+      "restaurant": [
+        "Dividir a conta",
+        "Alergia"
+      ],
+      "supermarket": [
+        "Preço errado",
+        "Sem glúten"
+      ],
+      "taxi": [
+        "Espere por mim",
+        "Rota mais rápida"
+      ],
+      "hotel": [
+        "Saída tardia",
+        "Muito barulho"
+      ]
+    }
   },
   "grades": {
     "none": "Sem nota",

@@ -86,7 +86,6 @@
     "chooseScene": "Wybierz scenę",
     "practice": "Ćwicz",
     "turns": "{{count}} tury",
-    "proExample2": "Apteka",
     "upgrade": "Przejdź na Pro",
     "practiceSample": "Ćwicz",
     "listenSample": "Słuchaj",
@@ -107,7 +106,6 @@
     "proTitle": "Kieruj własną drogą.",
     "proPitchHome": "Opisz dowolną sytuację. AI tworzy rozmowę, opierając się na tym, czego już się nauczyłeś.",
     "proPitchShort": "Opisz sytuację. AI buduje na tym, co już znasz.",
-    "proExample1": "Rozmowa o pracę",
     "proExample3": "Własne",
     "proEmptyTitle": "Utwórz swoją pierwszą rozmowę.",
     "proEmptyLede": "Wybierz miejsce albo opisz własne. Każda zużywa jeden kredyt.",
@@ -117,7 +115,29 @@
     "searchClose": "Zamknij wyszukiwanie",
     "searchPlaceholder": "Szukaj wśród {{count}} rozmów",
     "searchEmpty": "Żaden tytuł nie pasuje do „{{query}}”.",
-    "allPlaces": "Zobacz wszystkie miejsca"
+    "allPlaces": "Zobacz wszystkie miejsca",
+    "proTwists": {
+      "cafe": [
+        "Złe zamówienie",
+        "Dla dwojga"
+      ],
+      "restaurant": [
+        "Podział rachunku",
+        "Alergia"
+      ],
+      "supermarket": [
+        "Zła cena",
+        "Bez glutenu"
+      ],
+      "taxi": [
+        "Proszę zaczekać",
+        "Szybsza trasa"
+      ],
+      "hotel": [
+        "Późny wyjazd",
+        "Głośny pokój"
+      ]
+    }
   },
   "grades": {
     "none": "Bez oceny",

@@ -359,7 +359,7 @@ function StartHome({ pro, pair, level, showTiles = true, hideStarter = false, on
           </span>
         </Link>
       </section>
-      <StartPro />
+      <StartPro skip="cafe" />
     </main>
   )
 }
