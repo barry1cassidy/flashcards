@@ -137,7 +137,11 @@
         "Późny wyjazd",
         "Głośny pokój"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} rozmowa pasuje",
+    "searchHits_few": "{{count}} rozmowy pasują",
+    "searchHits_many": "{{count}} rozmów pasuje",
+    "searchHits_other": "{{count}} rozmowy pasują"
   },
   "grades": {
     "none": "Bez oceny",

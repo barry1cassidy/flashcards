@@ -137,7 +137,9 @@
         "Late checkout",
         "Noisy room"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} conversation matches",
+    "searchHits_other": "{{count}} conversations match"
   },
   "grades": {
     "none": "Not graded",

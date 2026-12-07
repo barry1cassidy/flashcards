@@ -137,7 +137,8 @@
         "Check-out telat",
         "Kamar berisik"
       ]
-    }
+    },
+    "searchHits_other": "{{count}} percakapan cocok"
   },
   "grades": {
     "none": "Belum dinilai",

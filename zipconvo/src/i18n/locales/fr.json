@@ -137,7 +137,10 @@
         "Départ tardif",
         "Trop de bruit"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} conversation correspond",
+    "searchHits_many": "{{count}} conversations correspondent",
+    "searchHits_other": "{{count}} conversations correspondent"
   },
   "grades": {
     "none": "Non notée",

@@ -137,7 +137,13 @@
         "مغادرة متأخرة",
         "غرفة مزعجة"
       ]
-    }
+    },
+    "searchHits_zero": "المحادثات المطابقة: {{count}}",
+    "searchHits_one": "المحادثات المطابقة: {{count}}",
+    "searchHits_two": "المحادثات المطابقة: {{count}}",
+    "searchHits_few": "المحادثات المطابقة: {{count}}",
+    "searchHits_many": "المحادثات المطابقة: {{count}}",
+    "searchHits_other": "المحادثات المطابقة: {{count}}"
   },
   "grades": {
     "none": "بدون تقييم",

@@ -137,7 +137,10 @@
         "Check-out tardi",
         "Troppo rumore"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} conversazione corrisponde",
+    "searchHits_many": "{{count}} conversazioni corrispondono",
+    "searchHits_other": "{{count}} conversazioni corrispondono"
   },
   "grades": {
     "none": "Non valutata",

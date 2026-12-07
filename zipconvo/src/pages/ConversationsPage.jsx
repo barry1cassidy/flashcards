@@ -81,30 +81,31 @@ export default function ConversationsPage() {
   const hideStarter = pro && !isBeginnerLevel(level)
   const showTiles = !hideStarter || starterOpen
   const pageLevel = showAll ? '' : level || ''
+  const searching = Boolean(query.trim())
   const overview = useConversationPages({
     nativeLanguage: selected?.nativeLanguage,
     targetLanguage: selected?.targetLanguage,
     status: 'all',
     level: pageLevel,
     limit: NEW_SHELF_SIZE,
-    enabled: Boolean(selected),
+    enabled: Boolean(selected) && !searchOpen,
   })
   const list = useConversationPages({
     nativeLanguage: selected?.nativeLanguage,
     targetLanguage: selected?.targetLanguage,
-    status: group,
-    level: pageLevel,
+    status: searchOpen ? 'all' : group,
+    level: searchOpen ? '' : pageLevel,
     q: query,
     enabled: Boolean(selected),
   })
   const levelTotal = overview.practicing + overview.learned
-  const compact = levelTotal > COMPACT_AFTER
-  const searching = Boolean(query.trim())
-  const shelf = compact && !searching ? overview.items : []
+  const compact = searchOpen || levelTotal > COMPACT_AFTER
+  const matches = list.practicing + list.learned
+  const shelf = compact && !searchOpen ? overview.items : []
   const shelfIds = new Set(shelf.map((item) => item.id))
   const visible = list.items.filter((item) => !shelfIds.has(item.id))
-  const loading = !pairsReady || (Boolean(selected) && (overview.loading || list.loading) && list.items.length === 0)
-  const error = pairsError || overview.error || list.error
+  const loading = !pairsReady || (Boolean(selected) && ((searchOpen ? list.loading : overview.loading || list.loading) && list.items.length === 0))
+  const error = pairsError || (!searchOpen && overview.error) || list.error
 
   useEffect(() => {
     let cancelled = false
@@ -175,52 +176,65 @@ export default function ConversationsPage() {
           ) : null}
           {!selected ? <p>{t('conversations.start')}</p> : null}
         </div>
-        {overview.pairTotal > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
+        {(list.pairTotal || overview.pairTotal) > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
       </div>
-      {searchOpen ? <SearchField value={search} onChange={setSearch} count={overview.pairTotal} autoFocus /> : null}
-
-      {pairs.length < 2 || showTiles ? (
-        <section className="home-band home-band-study">
-          <StarterShelf pair={savedPair} showPair={pairs.length < 2} showTiles={showTiles} level={level} />
-        </section>
-      ) : null}
-
-      {pairs.length > 1 ? (
-        <ChoiceMenu
-          id="conversation-pair"
-          className="field"
-          accent
-          badge={level}
-          label={t('conversations.languagePair')}
-          value={pairKey}
-          options={pairs.map((pair) => ({
-            value: pairKeyOf(pair),
-            label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
-          }))}
-          onChange={choosePair}
+      {searchOpen ? (
+        <SearchField
+          value={search}
+          onChange={setSearch}
+          count={list.pairTotal || overview.pairTotal}
+          matches={matches}
+          loading={list.loading}
+          autoFocus
         />
       ) : null}
-      {hideStarter ? (
-        <button className="starter-toggle" type="button" onClick={() => remember({ starterOpen: !starterOpen })}>
-          {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
-        </button>
-      ) : null}
 
-      <NewShelf items={shelf} linkFor={(item) => `/conversations/${item.id}`} />
+      {searchOpen ? null : (
+        <>
+          {pairs.length < 2 || showTiles ? (
+            <section className="home-band home-band-study">
+              <StarterShelf pair={savedPair} showPair={pairs.length < 2} showTiles={showTiles} level={level} />
+            </section>
+          ) : null}
 
-      {overview.pairTotal > 0 ? (
-        <LevelFilter level={level} showAll={showAll} onChange={(next) => remember({ showAllLevels: next })} />
-      ) : null}
-      {levelTotal > 0 ? (
-        <ListTabs
-          value={group}
-          onChange={setGroup}
-          tabs={[
-            { value: 'practicing', label: t('conversations.toPractice'), count: list.loading ? overview.practicing : list.practicing },
-            { value: 'learned', label: t('conversations.fullyLearned'), count: list.loading ? overview.learned : list.learned },
-          ]}
-        />
-      ) : null}
+          {pairs.length > 1 ? (
+            <ChoiceMenu
+              id="conversation-pair"
+              className="field"
+              accent
+              badge={level}
+              label={t('conversations.languagePair')}
+              value={pairKey}
+              options={pairs.map((pair) => ({
+                value: pairKeyOf(pair),
+                label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
+              }))}
+              onChange={choosePair}
+            />
+          ) : null}
+          {hideStarter ? (
+            <button className="starter-toggle" type="button" onClick={() => remember({ starterOpen: !starterOpen })}>
+              {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
+            </button>
+          ) : null}
+
+          <NewShelf items={shelf} linkFor={(item) => `/conversations/${item.id}`} />
+
+          {overview.pairTotal > 0 ? (
+            <LevelFilter level={level} showAll={showAll} onChange={(next) => remember({ showAllLevels: next })} />
+          ) : null}
+          {levelTotal > 0 ? (
+            <ListTabs
+              value={group}
+              onChange={setGroup}
+              tabs={[
+                { value: 'practicing', label: t('conversations.toPractice'), count: list.loading ? overview.practicing : list.practicing },
+                { value: 'learned', label: t('conversations.fullyLearned'), count: list.loading ? overview.learned : list.learned },
+              ]}
+            />
+          ) : null}
+        </>
+      )}
 
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
@@ -239,10 +253,10 @@ export default function ConversationsPage() {
         </p>
       ) : null}
 
-      <div className={compact ? 'convo-rows' : 'conversation-list'}>
+      <div className={compact || searchOpen ? 'convo-rows' : 'conversation-list'}>
         {visible.map((item) =>
-          compact ? (
-            <ConversationRow key={item.id} item={item} to={`/conversations/${item.id}`} extra={onPhone(item)} />
+          compact || searchOpen ? (
+            <ConversationRow key={item.id} item={item} to={`/conversations/${item.id}`} extra={onPhone(item)} showLearned={searching} />
           ) : (
             <ConversationCard
               key={item.id}

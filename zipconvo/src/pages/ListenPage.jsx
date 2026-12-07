@@ -127,18 +127,19 @@ function ListenList() {
   const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selectedPair?.level)
   const showAll = showsAllLevels(savedPair)
   const pageLevel = showAll ? '' : level || ''
+  const searching = Boolean(query.trim())
   const list = useConversationPages({
     nativeLanguage: selectedPair?.nativeLanguage,
     targetLanguage: selectedPair?.targetLanguage,
-    status: tab,
-    level: pageLevel,
+    status: searchOpen ? 'all' : tab,
+    level: searchOpen ? '' : pageLevel,
     q: query,
     enabled: Boolean(selectedPair),
   })
   const tabCount = tab === 'learned' ? list.learned : list.practicing
   const levelTotal = list.practicing + list.learned
-  const compact = list.pairTotal > COMPACT_AFTER
-  const searching = Boolean(query.trim())
+  const matches = list.practicing + list.learned
+  const compact = searchOpen || list.pairTotal > COMPACT_AFTER
   const loading = !pairsReady || (Boolean(selectedPair) && list.loading && list.items.length === 0)
   const error = pairsError || list.error || playError
   const back = { back: '/listen', backState: { group: tab } }
@@ -232,42 +233,55 @@ function ListenList() {
         </div>
         {list.pairTotal > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
       </div>
-      {searchOpen ? <SearchField value={search} onChange={setSearch} count={list.pairTotal} autoFocus /> : null}
-      {pairs.length > 1 ? (
-        <ChoiceMenu
-          id="listen-pair"
-          className="field"
-          accent
-          badge={level}
-          label={t('conversations.languagePair')}
-          value={pairKey}
-          options={pairs.map((pair) => ({
-            value: pairKeyOf(pair),
-            label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
-          }))}
-          onChange={choosePair}
+      {searchOpen ? (
+        <SearchField
+          value={search}
+          onChange={setSearch}
+          count={list.pairTotal}
+          matches={matches}
+          loading={list.loading}
+          autoFocus
         />
       ) : null}
-      {selectedPair && list.pairTotal > 0 && !searching ? (
-        <PlaylistShelf
-          playlists={playlists}
-          pair={selectedPair}
-          back={back}
-          open={playlistsAreOpen(savedPair, selectedPair.nativeLanguage, selectedPair.targetLanguage)}
-          onToggle={(next) => setPrefs(saveLanguagePair(user?.id, selectedPair.nativeLanguage, selectedPair.targetLanguage, { playlistsOpen: next }))}
-        />
-      ) : null}
-      {list.pairTotal > 0 ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
-      {levelTotal > 0 || list.loading ? (
-        <ListTabs
-          value={tab}
-          onChange={chooseTab}
-          tabs={[
-            { value: 'practicing', label: t('conversations.toPractice'), count: list.practicing },
-            { value: 'learned', label: t('conversations.fullyLearned'), count: list.learned },
-          ]}
-        />
-      ) : null}
+      {searchOpen ? null : (
+        <>
+          {pairs.length > 1 ? (
+            <ChoiceMenu
+              id="listen-pair"
+              className="field"
+              accent
+              badge={level}
+              label={t('conversations.languagePair')}
+              value={pairKey}
+              options={pairs.map((pair) => ({
+                value: pairKeyOf(pair),
+                label: `${languageName(pair.nativeLanguage)} → ${languageName(pair.targetLanguage)}`,
+              }))}
+              onChange={choosePair}
+            />
+          ) : null}
+          {selectedPair && list.pairTotal > 0 ? (
+            <PlaylistShelf
+              playlists={playlists}
+              pair={selectedPair}
+              back={back}
+              open={playlistsAreOpen(savedPair, selectedPair.nativeLanguage, selectedPair.targetLanguage)}
+              onToggle={(next) => setPrefs(saveLanguagePair(user?.id, selectedPair.nativeLanguage, selectedPair.targetLanguage, { playlistsOpen: next }))}
+            />
+          ) : null}
+          {list.pairTotal > 0 ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
+          {levelTotal > 0 || list.loading ? (
+            <ListTabs
+              value={tab}
+              onChange={chooseTab}
+              tabs={[
+                { value: 'practicing', label: t('conversations.toPractice'), count: list.practicing },
+                { value: 'learned', label: t('conversations.fullyLearned'), count: list.learned },
+              ]}
+            />
+          ) : null}
+        </>
+      )}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
       {!loading && !error && list.items.length === 0 ? (
@@ -285,16 +299,16 @@ function ListenList() {
                 )}
         </p>
       ) : null}
-      {!loading && tabCount > 1 ? (
+      {!searchOpen && !loading && tabCount > 1 ? (
         <button className="btn email listen-play-all" type="button" disabled={starting} onClick={playAll}>
           <ActionIcon name="headphones" />
           {tabCount > PLAY_ALL_MAX ? t('listen.playNewest', { max: PLAY_ALL_MAX }) : t('listen.playAll', { count: tabCount })}
         </button>
       ) : null}
-      <div className={compact ? 'convo-rows' : 'conversation-list'}>
+      <div className={compact || searchOpen ? 'convo-rows' : 'conversation-list'}>
         {list.items.map((item) =>
-          compact ? (
-            <ConversationRow key={item.id} item={item} to={`/listen/${item.id}`} state={back} listen />
+          compact || searchOpen ? (
+            <ConversationRow key={item.id} item={item} to={`/listen/${item.id}`} state={back} listen showLearned={searching} />
           ) : (
             <ConversationCard key={item.id} item={item} to={`/listen/${item.id}`} state={back} action={{ icon: 'headphones', label: t('listen.action') }} />
           ),
@@ -594,8 +608,15 @@ function ListenPlayer({ id, sampleSlug, group, playlistId }) {
         {playlistId && playlistName ? (
           <Link
             className="edit-pill"
+            replace
             to={`/listen/playlists/${playlistId}`}
-            state={{ returnToPlayer: true, afterDelete: location.state?.back || '/listen', afterDeleteState: location.state?.backState }}
+            state={{
+              returnToPlayer: true,
+              playerBack: location.state?.back || '/listen',
+              playerBackState: location.state?.backState,
+              afterDelete: location.state?.back || '/listen',
+              afterDeleteState: location.state?.backState,
+            }}
             onClick={stop}
           >
             <ActionIcon name="pencil" />

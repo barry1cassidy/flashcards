@@ -137,7 +137,10 @@
         "Salida tardía",
         "Mucho ruido"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} conversación coincide",
+    "searchHits_many": "{{count}} conversaciones coinciden",
+    "searchHits_other": "{{count}} conversaciones coinciden"
   },
   "grades": {
     "none": "Sin calificar",

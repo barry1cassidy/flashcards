@@ -137,7 +137,9 @@
         "Spät abreisen",
         "Lautes Zimmer"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} Gespräch passt",
+    "searchHits_other": "{{count}} Gespräche passen"
   },
   "grades": {
     "none": "Nicht bewertet",

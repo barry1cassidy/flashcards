@@ -641,17 +641,27 @@ html[data-theme='dark'] .start-title {
   stroke-linecap: round;
 }
 
+.search-panel {
+  margin-top: 14px;
+}
+
 .search-field {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 46px;
-  margin-top: 14px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #fff;
   color: var(--muted);
+}
+
+.search-hits {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .search-field input {
@@ -666,7 +676,7 @@ html[data-theme='dark'] .start-title {
   font-size: 16px;
 }
 
-.playlist-picks .search-field {
+.playlist-picks .search-panel {
   margin-top: 0;
 }
 
@@ -6140,4 +6150,16 @@ html[data-theme='dark'] .listen-transport button.is-primary {
 
 .offline-download:disabled {
   opacity: 0.6;
+}
+
+html[data-theme='dark'] .offline-download {
+  border-color: #3a4760;
+  background: #243044;
+  color: #e8edf7;
+}
+
+html[data-theme='dark'] .offline-download.is-saved {
+  border-color: #8aa2ff;
+  background: #8aa2ff;
+  color: #1b2433;
 }

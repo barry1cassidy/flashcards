@@ -132,7 +132,10 @@ export default function PlaylistPage() {
 
   function leave() {
     if (location.state?.returnToPlayer) {
-      navigate(-1)
+      navigate(`/listen/playlist/${playlistId}`, {
+        replace: true,
+        state: { back: location.state.playerBack || '/listen', backState: location.state.playerBackState },
+      })
       return
     }
     navigate(back, { replace: true })
@@ -160,7 +163,7 @@ export default function PlaylistPage() {
 
   return (
     <main className="screen playlist-page">
-      <button className="back" type="button" onClick={() => (location.state?.returnToPlayer ? navigate(-1) : navigate(back))}>
+      <button className="back" type="button" onClick={leave}>
         {t('back')}
       </button>
       <div className="screen-copy">
@@ -226,7 +229,15 @@ export default function PlaylistPage() {
                 {full ? t('listen.playlistFull', { max: MAX_CONVERSATIONS }) : t('listen.playlistOrderHint')}{' '}
                 {t('listen.playlistPicked', { count: order.length, max: MAX_CONVERSATIONS })}
               </p>
-              {list.pairTotal > COMPACT_AFTER || search ? <SearchField value={search} onChange={setSearch} count={list.pairTotal} /> : null}
+              {list.pairTotal > COMPACT_AFTER || search ? (
+                <SearchField
+                  value={search}
+                  onChange={setSearch}
+                  count={list.pairTotal}
+                  matches={list.practicing + list.learned}
+                  loading={list.loading}
+                />
+              ) : null}
               {list.loading && list.items.length === 0 ? <p className="empty">{t('loading')}</p> : null}
               {list.error ? <p className="error">{translateError(list.error)}</p> : null}
               {!list.loading && list.items.length === 0 ? (

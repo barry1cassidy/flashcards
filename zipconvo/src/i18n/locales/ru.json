@@ -137,7 +137,11 @@
         "Поздний выезд",
         "Шумный номер"
       ]
-    }
+    },
+    "searchHits_one": "Совпадений: {{count}}",
+    "searchHits_few": "Совпадений: {{count}}",
+    "searchHits_many": "Совпадений: {{count}}",
+    "searchHits_other": "Совпадений: {{count}}"
   },
   "grades": {
     "none": "Без оценки",

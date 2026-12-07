@@ -137,7 +137,8 @@
         "Trả phòng muộn",
         "Phòng ồn"
       ]
-    }
+    },
+    "searchHits_other": "{{count}} hội thoại khớp"
   },
   "grades": {
     "none": "Chưa đánh giá",

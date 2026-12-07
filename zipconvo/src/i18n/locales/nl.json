@@ -137,7 +137,9 @@
         "Later uitchecken",
         "Veel lawaai"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} gesprek komt overeen",
+    "searchHits_other": "{{count}} gesprekken komen overeen"
   },
   "grades": {
     "none": "Niet beoordeeld",

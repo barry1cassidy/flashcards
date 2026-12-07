@@ -137,7 +137,11 @@
         "Пізній виїзд",
         "Шумний номер"
       ]
-    }
+    },
+    "searchHits_one": "Збігів: {{count}}",
+    "searchHits_few": "Збігів: {{count}}",
+    "searchHits_many": "Збігів: {{count}}",
+    "searchHits_other": "Збігів: {{count}}"
   },
   "grades": {
     "none": "Без оцінки",

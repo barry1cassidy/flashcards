@@ -137,7 +137,10 @@
         "Saída tardia",
         "Muito barulho"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} conversa corresponde",
+    "searchHits_many": "{{count}} conversas correspondem",
+    "searchHits_other": "{{count}} conversas correspondem"
   },
   "grades": {
     "none": "Sem nota",

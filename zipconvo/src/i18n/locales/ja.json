@@ -137,7 +137,8 @@
         "退室を延長",
         "うるさい部屋"
       ]
-    }
+    },
+    "searchHits_other": "{{count}}件が一致"
   },
   "grades": {
     "none": "未評価",

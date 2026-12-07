@@ -137,7 +137,9 @@
         "Geç çıkış",
         "Gürültülü oda"
       ]
-    }
+    },
+    "searchHits_one": "{{count}} konuşma eşleşiyor",
+    "searchHits_other": "{{count}} konuşma eşleşiyor"
   },
   "grades": {
     "none": "Puanlanmadı",

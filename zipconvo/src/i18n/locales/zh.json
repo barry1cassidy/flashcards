@@ -137,7 +137,8 @@
         "延迟退房",
         "房间太吵"
       ]
-    }
+    },
+    "searchHits_other": "有 {{count}} 个对话匹配"
   },
   "grades": {
     "none": "未评分",

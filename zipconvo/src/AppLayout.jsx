@@ -1,9 +1,11 @@
 import { Link, Outlet } from 'react-router-dom'
 import TabBar from './TabBar'
+import useKeyboardOpen from './useKeyboardOpen'
 
 export default function AppLayout() {
+  const keyboardOpen = useKeyboardOpen()
   return (
-    <div className="app-shell">
+    <div className={`app-shell${keyboardOpen ? ' is-keyboard' : ''}`}>
       <header className="app-bar">
         <Link to="/conversations" className="brand brand-link">
           <img src="/mark.png?v=7" alt="" width="36" height="36" />
@@ -15,7 +17,7 @@ export default function AppLayout() {
       <div className="app-main">
         <Outlet />
       </div>
-      <TabBar />
+      {keyboardOpen ? null : <TabBar />}
     </div>
   )
 }

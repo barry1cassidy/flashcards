@@ -46,7 +46,7 @@ export function ConversationCard({ item, to, state, action, grade = false, extra
   )
 }
 
-export function ConversationRow({ item, to, state, listen = false, extra = '' }) {
+export function ConversationRow({ item, to, state, listen = false, extra = '', showLearned = false }) {
   const { t } = useTranslation()
   return (
     <Link className="convo-row" to={to} state={state}>
@@ -58,6 +58,7 @@ export function ConversationRow({ item, to, state, listen = false, extra = '' })
         </span>
         <span className="convo-row-meta">
           {placeLabel(item.scenario)} · {t('conversations.turns', { count: item.turnCount })}
+          {showLearned && item.status === 'LEARNED' ? ` · ${t('conversations.fullyLearned')}` : ''}
           {extra}
         </span>
       </span>
@@ -159,21 +160,35 @@ export function SearchButton({ open, onToggle }) {
   )
 }
 
-export function SearchField({ value, onChange, count, autoFocus = false }) {
+export function SearchField({ value, onChange, count, matches, loading = false, autoFocus = false }) {
   const { t } = useTranslation()
+  const query = value.trim()
   return (
-    <label className="search-field">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-      <input
-        type="search"
-        value={value}
-        autoFocus={autoFocus}
-        enterKeyHint="search"
-        placeholder={t('conversations.searchPlaceholder', { count })}
-        aria-label={t('conversations.search')}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </label>
+    <div className="search-panel">
+      <label className="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+        <input
+          type="search"
+          value={value}
+          autoFocus={autoFocus}
+          enterKeyHint="search"
+          placeholder={t('conversations.searchPlaceholder', { count })}
+          aria-label={t('conversations.search')}
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              event.currentTarget.blur()
+            }
+          }}
+        />
+      </label>
+      {query ? (
+        <p className="search-hits" aria-live="polite">
+          {loading ? t('loading') : t('conversations.searchHits', { count: matches })}
+        </p>
+      ) : null}
+    </div>
   )
 }
 
