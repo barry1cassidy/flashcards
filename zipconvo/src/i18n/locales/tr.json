@@ -370,7 +370,12 @@
     "yourPlaylists": "Oynatma listeleriniz",
     "seeAll": "Tümünü görün",
     "playlistsHint": "Konuşmaları art arda dinlemek için gruplayın",
-    "playlistPicked": "{{max}} konuşmadan {{count}} tanesi seçildi."
+    "playlistPicked": "{{max}} konuşmadan {{count}} tanesi seçildi.",
+    "makePlaylist": "Oynatma listesi oluşturun",
+    "show": "Göster",
+    "hide": "Gizle",
+    "playlistCount_one": "{{count}} oynatma listesi",
+    "playlistCount_other": "{{count}} oynatma listesi"
   },
   "me": {
     "fallback": "Ben",

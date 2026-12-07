@@ -370,7 +370,12 @@
     "yourPlaylists": "Jouw afspeellijsten",
     "seeAll": "Alles bekijken",
     "playlistsHint": "Bundel gesprekken om ze achter elkaar af te spelen",
-    "playlistPicked": "{{count}} van {{max}} gekozen."
+    "playlistPicked": "{{count}} van {{max}} gekozen.",
+    "makePlaylist": "Maak een afspeellijst",
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "playlistCount_one": "{{count}} afspeellijst",
+    "playlistCount_other": "{{count}} afspeellijsten"
   },
   "me": {
     "fallback": "Ik",

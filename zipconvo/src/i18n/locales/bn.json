@@ -370,7 +370,12 @@
     "yourPlaylists": "আপনার প্লেলিস্ট",
     "seeAll": "সব দেখুন",
     "playlistsHint": "পরপর শোনার জন্য কথোপকথন একসাথে রাখুন",
-    "playlistPicked": "{{max}}টির মধ্যে {{count}}টি বেছে নেওয়া হয়েছে।"
+    "playlistPicked": "{{max}}টির মধ্যে {{count}}টি বেছে নেওয়া হয়েছে।",
+    "makePlaylist": "একটি প্লেলিস্ট বানান",
+    "show": "দেখান",
+    "hide": "লুকান",
+    "playlistCount_one": "{{count}}টি প্লেলিস্ট",
+    "playlistCount_other": "{{count}}টি প্লেলিস্ট"
   },
   "me": {
     "fallback": "আমি",

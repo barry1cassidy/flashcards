@@ -370,7 +370,11 @@
     "yourPlaylists": "Danh sách phát của bạn",
     "seeAll": "Xem tất cả",
     "playlistsHint": "Gom hội thoại để phát liên tục",
-    "playlistPicked": "Đã chọn {{count}}/{{max}}."
+    "playlistPicked": "Đã chọn {{count}}/{{max}}.",
+    "makePlaylist": "Tạo danh sách phát",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "playlistCount_other": "{{count}} danh sách phát"
   },
   "me": {
     "fallback": "Tôi",

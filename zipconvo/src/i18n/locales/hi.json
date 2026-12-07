@@ -370,7 +370,12 @@
     "yourPlaylists": "आपकी प्लेलिस्ट",
     "seeAll": "सभी देखें",
     "playlistsHint": "लगातार सुनने के लिए बातचीत को एक साथ रखें",
-    "playlistPicked": "{{max}} में से {{count}} चुनी गईं।"
+    "playlistPicked": "{{max}} में से {{count}} चुनी गईं।",
+    "makePlaylist": "प्लेलिस्ट बनाएँ",
+    "show": "दिखाएँ",
+    "hide": "छिपाएँ",
+    "playlistCount_one": "{{count}} प्लेलिस्ट",
+    "playlistCount_other": "{{count}} प्लेलिस्ट"
   },
   "me": {
     "fallback": "मैं",

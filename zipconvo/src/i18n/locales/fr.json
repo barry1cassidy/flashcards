@@ -377,7 +377,13 @@
     "yourPlaylists": "Vos playlists",
     "seeAll": "Tout voir",
     "playlistsHint": "Regroupez des conversations pour les écouter à la suite",
-    "playlistPicked": "{{count}} sur {{max}} choisies."
+    "playlistPicked": "{{count}} sur {{max}} choisies.",
+    "makePlaylist": "Créer une playlist",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "playlistCount_one": "{{count}} playlist",
+    "playlistCount_many": "{{count}} playlists",
+    "playlistCount_other": "{{count}} playlists"
   },
   "me": {
     "fallback": "Moi",

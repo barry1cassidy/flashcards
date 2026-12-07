@@ -370,7 +370,11 @@
     "yourPlaylists": "あなたのプレイリスト",
     "seeAll": "すべて表示",
     "playlistsHint": "会話をまとめて続けて再生",
-    "playlistPicked": "{{max}}件中{{count}}件を選択。"
+    "playlistPicked": "{{max}}件中{{count}}件を選択。",
+    "makePlaylist": "プレイリストを作る",
+    "show": "表示",
+    "hide": "隠す",
+    "playlistCount_other": "プレイリスト{{count}}件"
   },
   "me": {
     "fallback": "自分",

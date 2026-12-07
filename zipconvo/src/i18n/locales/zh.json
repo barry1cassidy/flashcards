@@ -370,7 +370,11 @@
     "yourPlaylists": "你的播放列表",
     "seeAll": "查看全部",
     "playlistsHint": "把对话组合起来连续播放",
-    "playlistPicked": "已选 {{count}} / {{max}}。"
+    "playlistPicked": "已选 {{count}} / {{max}}。",
+    "makePlaylist": "创建播放列表",
+    "show": "显示",
+    "hide": "隐藏",
+    "playlistCount_other": "{{count}} 个播放列表"
   },
   "me": {
     "fallback": "我",

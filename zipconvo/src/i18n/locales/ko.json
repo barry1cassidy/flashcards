@@ -370,7 +370,11 @@
     "yourPlaylists": "내 재생목록",
     "seeAll": "모두 보기",
     "playlistsHint": "대화를 묶어 이어서 재생하세요",
-    "playlistPicked": "{{max}}개 중 {{count}}개 선택됨."
+    "playlistPicked": "{{max}}개 중 {{count}}개 선택됨.",
+    "makePlaylist": "재생목록 만들기",
+    "show": "보기",
+    "hide": "숨기기",
+    "playlistCount_other": "재생목록 {{count}}개"
   },
   "me": {
     "fallback": "나",

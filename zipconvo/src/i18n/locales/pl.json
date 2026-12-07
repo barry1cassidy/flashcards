@@ -384,7 +384,14 @@
     "yourPlaylists": "Twoje playlisty",
     "seeAll": "Zobacz wszystkie",
     "playlistsHint": "Grupuj rozmowy, aby odtwarzać je po kolei",
-    "playlistPicked": "Wybrano {{count}} z {{max}}."
+    "playlistPicked": "Wybrano {{count}} z {{max}}.",
+    "makePlaylist": "Utwórz playlistę",
+    "show": "Pokaż",
+    "hide": "Ukryj",
+    "playlistCount_one": "{{count}} playlista",
+    "playlistCount_few": "{{count}} playlisty",
+    "playlistCount_many": "{{count}} playlist",
+    "playlistCount_other": "{{count}} playlisty"
   },
   "me": {
     "fallback": "Ja",

@@ -9,7 +9,7 @@ import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
 import LevelFilter from '../LevelFilter'
 import { translateError } from '../i18n/errors'
-import { fluencyLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, withSavedPair } from '../languagePair'
+import { fluencyLevel, pairKeyOf, pickLanguagePair, playlistsAreOpen, readLanguagePair, saveLanguagePair, showsAllLevels, withSavedPair } from '../languagePair'
 import { languageName } from '../languages'
 import { clampListenPause, clampListenRate, clampListenSleep, formatSleepLeft, listenPrefsFromUser, listenPrefsToApi } from '../listenPrefs'
 import ListenOptions, { ListenOptionsToggle, listenPrefsSummary } from './ListenOptions'
@@ -51,7 +51,7 @@ function ListenList() {
   const [pairs, setPairs] = useState([])
   const [pairsReady, setPairsReady] = useState(false)
   const [pairKey, setPairKey] = useState('')
-  const [playlists, setPlaylists] = useState([])
+  const [playlists, setPlaylists] = useState(null)
   const [pairsError, setPairsError] = useState('')
   const [prefs, setPrefs] = useState(() => readLanguagePair(user?.id))
   const [searchOpen, setSearchOpen] = useState(false)
@@ -100,8 +100,8 @@ function ListenList() {
   const selectedPair = pairs.find((item) => pairKeyOf(item) === pairKey)
 
   useEffect(() => {
+    setPlaylists(null)
     if (!selectedPair) {
-      setPlaylists([])
       return undefined
     }
     let cancelled = false
@@ -248,7 +248,15 @@ function ListenList() {
           onChange={choosePair}
         />
       ) : null}
-      {selectedPair && list.pairTotal > 0 && !searching ? <PlaylistShelf playlists={playlists} pair={selectedPair} back={back} /> : null}
+      {selectedPair && list.pairTotal > 0 && !searching ? (
+        <PlaylistShelf
+          playlists={playlists}
+          pair={selectedPair}
+          back={back}
+          open={playlistsAreOpen(savedPair, selectedPair.nativeLanguage, selectedPair.targetLanguage)}
+          onToggle={(next) => setPrefs(saveLanguagePair(user?.id, selectedPair.nativeLanguage, selectedPair.targetLanguage, { playlistsOpen: next }))}
+        />
+      ) : null}
       {list.pairTotal > 0 ? <LevelFilter level={level} showAll={showAll} onChange={setShowAll} /> : null}
       {levelTotal > 0 || list.loading ? (
         <ListTabs
@@ -299,21 +307,57 @@ function ListenList() {
 
 const SHELF_TONES = ['is-blue', 'is-mint', 'is-violet', 'is-amber']
 
-function PlaylistShelf({ playlists, pair, back }) {
+function PlaylistShelf({ playlists, pair, back, open, onToggle }) {
   const { t } = useTranslation()
   const pairParams = `native=${encodeURIComponent(pair.nativeLanguage)}&target=${encodeURIComponent(pair.targetLanguage)}`
+  if (playlists?.length === 0) {
+    return (
+      <section className="shelf playlist-shelf">
+        <Link className="playlist-bar is-empty" to={`/listen/playlists/new?${pairParams}`} state={back}>
+          <span className="playlist-bar-plus" aria-hidden="true">
+            <ActionIcon name="plus" />
+          </span>
+          <span className="playlist-bar-copy">
+            <strong>{t('listen.makePlaylist')}</strong>
+            <span>{t('listen.playlistsHint')}</span>
+          </span>
+        </Link>
+      </section>
+    )
+  }
+  const list = playlists || []
   return (
-    <section className="shelf playlist-shelf" aria-labelledby="playlist-shelf-title">
-      <div className="shelf-head">
-        <h2 id="playlist-shelf-title">{t('listen.yourPlaylists')}</h2>
-        {playlists.length > 0 ? (
-          <Link className="shelf-more" to={`/listen/playlists?${pairParams}`}>
-            {t('listen.seeAll')}
-          </Link>
-        ) : null}
-      </div>
-      <div className="shelf-track">
-        {playlists.map((playlist, index) => (
+    <section className="shelf playlist-shelf">
+      <button
+        className="playlist-bar"
+        type="button"
+        aria-expanded={open}
+        aria-controls="playlist-shelf-track"
+        disabled={!playlists}
+        onClick={() => onToggle(!open)}
+      >
+        <span className="playlist-bar-swatches" aria-hidden="true">
+          {list.slice(0, 3).map((playlist, index) => (
+            <span key={playlist.id} className={`playlist-tile-art ${SHELF_TONES[index % SHELF_TONES.length]}`}>
+              <ActionIcon name="headphones" />
+            </span>
+          ))}
+        </span>
+        <span className="playlist-bar-copy">
+          <strong>{t('listen.yourPlaylists')}</strong>
+          <span>{playlists ? t('listen.playlistCount', { count: list.length }) : t('loading')}</span>
+        </span>
+        <span className="playlist-bar-toggle">
+          {open ? t('listen.hide') : t('listen.show')}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+      {open && playlists ? (
+        <>
+          <div className="shelf-track" id="playlist-shelf-track">
+            {list.map((playlist, index) => (
           <Link key={playlist.id} className="playlist-tile" to={`/listen/playlist/${playlist.id}`} state={back}>
             <span className={`playlist-tile-art ${SHELF_TONES[index % SHELF_TONES.length]}`} aria-hidden="true">
               <ActionIcon name="headphones" />
@@ -324,14 +368,18 @@ function PlaylistShelf({ playlists, pair, back }) {
             </span>
           </Link>
         ))}
-        <Link className="playlist-tile is-new" to={`/listen/playlists/new?${pairParams}`} state={back}>
-          <span className="playlist-tile-art" aria-hidden="true">
-            <ActionIcon name="plus" />
-          </span>
-          <strong>{t('listen.newPlaylist')}</strong>
-          {playlists.length === 0 ? <span>{t('listen.playlistsHint')}</span> : null}
-        </Link>
-      </div>
+            <Link className="playlist-tile is-new" to={`/listen/playlists/new?${pairParams}`} state={back}>
+              <span className="playlist-tile-art" aria-hidden="true">
+                <ActionIcon name="plus" />
+              </span>
+              <strong>{t('listen.newPlaylist')}</strong>
+            </Link>
+          </div>
+          <Link className="shelf-more" to={`/listen/playlists?${pairParams}`}>
+            {t('listen.seeAll')}
+          </Link>
+        </>
+      ) : null}
     </section>
   )
 }

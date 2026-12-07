@@ -398,7 +398,16 @@
     "yourPlaylists": "قوائم التشغيل",
     "seeAll": "عرض الكل",
     "playlistsHint": "اجمع المحادثات لتشغيلها متتالية",
-    "playlistPicked": "تم اختيار {{count}} من {{max}}."
+    "playlistPicked": "تم اختيار {{count}} من {{max}}.",
+    "makePlaylist": "أنشئ قائمة تشغيل",
+    "show": "إظهار",
+    "hide": "إخفاء",
+    "playlistCount_zero": "قوائم التشغيل: {{count}}",
+    "playlistCount_one": "قوائم التشغيل: {{count}}",
+    "playlistCount_two": "قوائم التشغيل: {{count}}",
+    "playlistCount_few": "قوائم التشغيل: {{count}}",
+    "playlistCount_many": "قوائم التشغيل: {{count}}",
+    "playlistCount_other": "قوائم التشغيل: {{count}}"
   },
   "me": {
     "fallback": "أنا",

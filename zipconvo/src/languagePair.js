@@ -30,6 +30,10 @@ export function starterIsOpen(saved, nativeLanguage, targetLanguage) {
   return Boolean(saved?.starterOpen?.[pairKeyOf({ nativeLanguage, targetLanguage })])
 }
 
+export function playlistsAreOpen(saved, nativeLanguage, targetLanguage) {
+  return Boolean(saved?.playlistsOpen?.[pairKeyOf({ nativeLanguage, targetLanguage })])
+}
+
 export function showsAllLevels(saved) {
   return Boolean(saved?.showAllLevels)
 }
@@ -103,7 +107,7 @@ export function adoptAccountPair(user) {
   if (!remote?.nativeLanguage || !remote?.targetLanguage) {
     return
   }
-  store(JSON.stringify({ ...accountPair(remote), userId: user.id, pendingSync: false }))
+  store(JSON.stringify({ ...accountPair(remote), playlistsOpen: local?.playlistsOpen || {}, userId: user.id, pendingSync: false }))
 }
 
 function parsePair(raw, userId) {
@@ -143,6 +147,10 @@ export function saveLanguagePair(userId, nativeLanguage, targetLanguage, patch =
   if (typeof patch.pinyin === 'boolean') {
     pinyin[key] = patch.pinyin
   }
+  const playlistsOpen = { ...(current.playlistsOpen || {}) }
+  if (typeof patch.playlistsOpen === 'boolean') {
+    playlistsOpen[key] = patch.playlistsOpen
+  }
   const next = {
     userId,
     nativeLanguage,
@@ -150,6 +158,7 @@ export function saveLanguagePair(userId, nativeLanguage, targetLanguage, patch =
     levels,
     starterOpen,
     pinyin,
+    playlistsOpen,
     showAllLevels: typeof patch.showAllLevels === 'boolean' ? patch.showAllLevels : Boolean(current.showAllLevels),
     pendingSync: true,
   }

@@ -370,7 +370,11 @@
     "yourPlaylists": "Playlist Anda",
     "seeAll": "Lihat semua",
     "playlistsHint": "Kelompokkan percakapan untuk diputar berurutan",
-    "playlistPicked": "{{count}} dari {{max}} dipilih."
+    "playlistPicked": "{{count}} dari {{max}} dipilih.",
+    "makePlaylist": "Buat playlist",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "playlistCount_other": "{{count}} playlist"
   },
   "me": {
     "fallback": "Saya",

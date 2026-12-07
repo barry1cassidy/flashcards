@@ -384,7 +384,14 @@
     "yourPlaylists": "Ваши плейлисты",
     "seeAll": "Все",
     "playlistsHint": "Объединяйте разговоры, чтобы слушать их подряд",
-    "playlistPicked": "Выбрано: {{count}} из {{max}}."
+    "playlistPicked": "Выбрано: {{count}} из {{max}}.",
+    "makePlaylist": "Создать плейлист",
+    "show": "Показать",
+    "hide": "Скрыть",
+    "playlistCount_one": "{{count}} плейлист",
+    "playlistCount_few": "{{count}} плейлиста",
+    "playlistCount_many": "{{count}} плейлистов",
+    "playlistCount_other": "{{count}} плейлиста"
   },
   "me": {
     "fallback": "Я",

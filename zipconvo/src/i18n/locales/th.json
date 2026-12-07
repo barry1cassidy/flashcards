@@ -370,7 +370,11 @@
     "yourPlaylists": "เพลย์ลิสต์ของคุณ",
     "seeAll": "ดูทั้งหมด",
     "playlistsHint": "รวมบทสนทนาเพื่อเล่นต่อเนื่อง",
-    "playlistPicked": "เลือกแล้ว {{count}} จาก {{max}}"
+    "playlistPicked": "เลือกแล้ว {{count}} จาก {{max}}",
+    "makePlaylist": "สร้างเพลย์ลิสต์",
+    "show": "แสดง",
+    "hide": "ซ่อน",
+    "playlistCount_other": "{{count}} เพลย์ลิสต์"
   },
   "me": {
     "fallback": "ฉัน",

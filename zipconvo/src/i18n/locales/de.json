@@ -370,7 +370,12 @@
     "yourPlaylists": "Deine Playlists",
     "seeAll": "Alle ansehen",
     "playlistsHint": "Fasse Gespräche zusammen und spiel sie nacheinander ab",
-    "playlistPicked": "{{count}} von {{max}} ausgewählt."
+    "playlistPicked": "{{count}} von {{max}} ausgewählt.",
+    "makePlaylist": "Playlist erstellen",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "playlistCount_one": "{{count}} Playlist",
+    "playlistCount_other": "{{count}} Playlists"
   },
   "me": {
     "fallback": "Ich",

@@ -370,7 +370,12 @@
     "yourPlaylists": "Your playlists",
     "seeAll": "See all",
     "playlistsHint": "Group conversations to play in a row",
-    "playlistPicked": "{{count}} of {{max}} chosen."
+    "playlistPicked": "{{count}} of {{max}} chosen.",
+    "makePlaylist": "Make a playlist",
+    "show": "Show",
+    "hide": "Hide",
+    "playlistCount_one": "{{count}} playlist",
+    "playlistCount_other": "{{count}} playlists"
   },
   "me": {
     "fallback": "Me",
