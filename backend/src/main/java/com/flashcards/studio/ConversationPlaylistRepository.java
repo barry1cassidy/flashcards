@@ -8,9 +8,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ConversationPlaylistRepository extends JpaRepository<ConversationPlaylist, UUID> {
 
-    List<ConversationPlaylist> findByUser_IdOrderByUpdatedAtDesc(UUID userId);
+    List<ConversationPlaylist> findByUser_IdOrderByCreatedAtDesc(UUID userId);
 
-    List<ConversationPlaylist> findByUser_IdAndNativeLanguageAndTargetLanguageOrderByUpdatedAtDesc(
+    List<ConversationPlaylist> findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtDesc(
             UUID userId, String nativeLanguage, String targetLanguage);
 
     Optional<ConversationPlaylist> findByIdAndUser_Id(UUID id, UUID userId);

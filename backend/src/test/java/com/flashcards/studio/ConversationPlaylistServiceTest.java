@@ -109,7 +109,7 @@ class ConversationPlaylistServiceTest {
         LanguageConversation newer = scene("00000000-0000-0000-0000-000000000052", "Hotel");
         when(conversationRepository.countByUser_IdAndNativeLanguageAndTargetLanguage(USER_ID, "en-US", "es-ES"))
                 .thenReturn(2L);
-        when(conversationRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtAsc(
+        when(conversationRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtDesc(
                         USER_ID, "en-US", "es-ES"))
                 .thenReturn(List.of(older, newer));
 

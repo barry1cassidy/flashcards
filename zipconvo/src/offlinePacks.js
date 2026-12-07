@@ -36,7 +36,7 @@ export async function listOfflinePacks() {
   const db = await openDb()
   try {
     const packs = await requestResult(db.transaction(STORE, 'readonly').objectStore(STORE).getAll())
-    return packs.sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')))
+    return packs.sort((a, b) => String(b.downloadedAt || '').localeCompare(String(a.downloadedAt || '')))
   } finally {
     db.close()
   }

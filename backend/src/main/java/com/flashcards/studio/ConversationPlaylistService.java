@@ -52,11 +52,11 @@ public class ConversationPlaylistService {
                 && targetLanguage != null
                 && !targetLanguage.isBlank();
         List<ConversationPlaylist> rows = filtered
-                ? playlistRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByUpdatedAtDesc(
+                ? playlistRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtDesc(
                         user.getId(),
                         CardLanguages.normalize(nativeLanguage, CardLanguages.fromUserLocale(user.getLocale())),
                         CardLanguages.normalize(targetLanguage, CardLanguages.DEFAULT))
-                : playlistRepository.findByUser_IdOrderByUpdatedAtDesc(user.getId());
+                : playlistRepository.findByUser_IdOrderByCreatedAtDesc(user.getId());
         return rows.stream().map(this::toResponse).toList();
     }
 
@@ -212,7 +212,7 @@ public class ConversationPlaylistService {
 
     private List<LanguageConversation> resolve(ConversationPlaylist playlist, List<ConversationPlaylistItem> items) {
         if (playlist.isIncludeAll()) {
-            return conversationRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtAsc(
+            return conversationRepository.findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtDesc(
                     playlist.getUser().getId(), playlist.getNativeLanguage(), playlist.getTargetLanguage());
         }
         List<LanguageConversation> conversations = new ArrayList<>();

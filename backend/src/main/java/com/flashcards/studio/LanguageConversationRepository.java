@@ -17,7 +17,7 @@ public interface LanguageConversationRepository extends JpaRepository<LanguageCo
     List<LanguageConversation> findByUser_IdAndNativeLanguageAndTargetLanguageOrderByUpdatedAtDesc(
             UUID userId, String nativeLanguage, String targetLanguage);
 
-    List<LanguageConversation> findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtAsc(
+    List<LanguageConversation> findByUser_IdAndNativeLanguageAndTargetLanguageOrderByCreatedAtDesc(
             UUID userId, String nativeLanguage, String targetLanguage);
 
     List<LanguageConversation> findByIdInAndUser_Id(Collection<UUID> ids, UUID userId);

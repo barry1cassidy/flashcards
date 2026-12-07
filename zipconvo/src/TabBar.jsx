@@ -49,9 +49,8 @@ function TabIcon({ name, active }) {
   if (name === 'scenes') {
     return (
       <svg {...common}>
-        <rect x="4" y="5" width="16" height="14" rx="2" />
-        <path d="m7 15 3.2-3.2a1 1 0 0 1 1.4 0L15 15" />
-        <circle cx="15.5" cy="9" r="1.1" fill="currentColor" stroke="none" />
+        <rect x="4" y="4" width="16" height="16" rx="4" fill={active ? 'currentColor' : 'none'} />
+        <path d="M12 8.5v7M8.5 12h7" stroke={active ? 'var(--tab-plus, #fff)' : 'currentColor'} />
       </svg>
     )
   }

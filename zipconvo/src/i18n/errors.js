@@ -54,6 +54,7 @@ const ERROR_KEYS = {
   'Playlist not found': 'errors.playlistNotFound',
   'That conversation is for a different language pair': 'errors.playlistPair',
   'A playlist stays on one language pair': 'errors.playlistPair',
+  'Choose up to 40 conversations': 'errors.batchTooMany',
 }
 
 export function translateError(message) {

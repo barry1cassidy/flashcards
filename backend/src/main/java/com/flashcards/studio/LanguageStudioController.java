@@ -31,16 +31,19 @@ public class LanguageStudioController {
     private final LanguageStudioPairService pairService;
     private final LanguageStudioCatalogService catalogService;
     private final ConversationDeckService conversationDeckService;
+    private final ConversationPageService pageService;
 
     public LanguageStudioController(
             LanguageStudioService studioService,
             LanguageStudioPairService pairService,
             LanguageStudioCatalogService catalogService,
-            ConversationDeckService conversationDeckService) {
+            ConversationDeckService conversationDeckService,
+            ConversationPageService pageService) {
         this.studioService = studioService;
         this.pairService = pairService;
         this.catalogService = catalogService;
         this.conversationDeckService = conversationDeckService;
+        this.pageService = pageService;
     }
 
     @GetMapping("/pairs")
@@ -54,6 +57,25 @@ public class LanguageStudioController {
             @RequestParam(required = false) String nativeLanguage,
             @RequestParam(required = false) String targetLanguage) {
         return studioService.list(AuthSupport.requireUser(authentication).id(), nativeLanguage, targetLanguage);
+    }
+
+    @GetMapping("/conversations/page")
+    public ConversationPageResponse page(
+            Authentication authentication,
+            @RequestParam String nativeLanguage,
+            @RequestParam String targetLanguage,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String level,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String cursor,
+            @RequestParam(required = false) Integer limit) {
+        return pageService.page(
+                AuthSupport.requireUser(authentication).id(), nativeLanguage, targetLanguage, status, level, q, cursor, limit);
+    }
+
+    @GetMapping("/conversations/batch")
+    public List<LanguageConversationResponse> batch(Authentication authentication, @RequestParam List<UUID> ids) {
+        return pageService.batch(AuthSupport.requireUser(authentication).id(), ids);
     }
 
     @PostMapping("/conversations")

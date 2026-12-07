@@ -1,33 +1,110 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
+import { ConversationCard, ConversationRow, ListTabs, LoadMore, NewShelf, SearchButton, SearchField } from '../ConversationList'
+import { COMPACT_AFTER, useConversationPages, useDebounced } from '../conversationPages'
 import LevelFilter from '../LevelFilter'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
-import ConversationCover from '../ConversationCover'
-import { customCover } from '../covers'
 import { isProLicensed } from '../pro'
 import { MoreScenes, StartPro } from '../ProStrip'
 import { fluencyLevel, isBeginnerLevel, pairKeyOf, pickLanguagePair, readLanguagePair, saveLanguagePair, showsAllLevels, starterIsOpen, withSavedPair } from '../languagePair'
 import { listOfflinePacks } from '../offlinePacks'
-import { gradeClass, gradeLabel, placeLabel, samplePairOk, sceneImage } from '../studio'
+import { SCENES, samplePairOk } from '../studio'
+
+const NEW_SHELF_SIZE = 5
+const FIRST_SCENES = ['cafe', 'airport', 'restaurant']
 
 export default function ConversationsPage() {
   const { t } = useTranslation()
   const { user } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
   const pro = isProLicensed(user)
   const [pairs, setPairs] = useState([])
+  const [pairsReady, setPairsReady] = useState(false)
   const [pairKey, setPairKey] = useState('')
-  const [items, setItems] = useState([])
-  const [group, setGroup] = useState('practicing')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
+  const group = location.state?.group === 'learned' ? 'learned' : 'practicing'
+  const [pairsError, setPairsError] = useState('')
   const [savedIds, setSavedIds] = useState(() => new Set())
   const [prefs, setPrefs] = useState(() => readLanguagePair(user?.id))
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [search, setSearch] = useState('')
+  const query = useDebounced(searchOpen ? search : '')
+
+  useEffect(() => {
+    if (!pro) {
+      setPairs([])
+      setPairsReady(true)
+      return undefined
+    }
+    let cancelled = false
+    api('/api/language-studio/pairs')
+      .then((rows) => {
+        if (cancelled) {
+          return
+        }
+        const saved = readLanguagePair(user?.id)
+        const list = withSavedPair(rows || [], saved)
+        setPairs(list)
+        const picked = pickLanguagePair(list, saved)
+        if (picked) {
+          setPairKey(pairKeyOf(picked))
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setPairsError(err.message === 'Pro license required' ? '' : err.message)
+          setPairs([])
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setPairsReady(true)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [pro, user?.id])
+
+  const selected = pairs.find((item) => pairKeyOf(item) === pairKey)
+  const savedPair = prefs || readLanguagePair(user?.id)
+  const activePair = selected || savedPair
+  const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selected?.level)
+  const showAll = showsAllLevels(savedPair)
+  const starterOpen = starterIsOpen(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage)
+  const hideStarter = pro && !isBeginnerLevel(level)
+  const showTiles = !hideStarter || starterOpen
+  const pageLevel = showAll ? '' : level || ''
+  const overview = useConversationPages({
+    nativeLanguage: selected?.nativeLanguage,
+    targetLanguage: selected?.targetLanguage,
+    status: 'all',
+    level: pageLevel,
+    limit: NEW_SHELF_SIZE,
+    enabled: Boolean(selected),
+  })
+  const list = useConversationPages({
+    nativeLanguage: selected?.nativeLanguage,
+    targetLanguage: selected?.targetLanguage,
+    status: group,
+    level: pageLevel,
+    q: query,
+    enabled: Boolean(selected),
+  })
+  const levelTotal = overview.practicing + overview.learned
+  const compact = levelTotal > COMPACT_AFTER
+  const searching = Boolean(query.trim())
+  const shelf = compact && !searching ? overview.items : []
+  const shelfIds = new Set(shelf.map((item) => item.id))
+  const visible = list.items.filter((item) => !shelfIds.has(item.id))
+  const loading = !pairsReady || (Boolean(selected) && (overview.loading || list.loading) && list.items.length === 0)
+  const error = pairsError || overview.error || list.error
 
   useEffect(() => {
     let cancelled = false
@@ -45,87 +122,7 @@ export default function ConversationsPage() {
     return () => {
       cancelled = true
     }
-  }, [items])
-
-  useEffect(() => {
-    if (!pro) {
-      setPairs([])
-      setItems([])
-      setLoading(false)
-      return undefined
-    }
-    let cancelled = false
-    api('/api/language-studio/pairs')
-      .then((rows) => {
-        if (cancelled) {
-          return
-        }
-        const saved = readLanguagePair(user?.id)
-        const list = withSavedPair(rows || [], saved)
-        setPairs(list)
-        const picked = pickLanguagePair(list, saved)
-        if (picked) {
-          setPairKey(pairKeyOf(picked))
-        } else {
-          setLoading(false)
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err.message === 'Pro license required' ? '' : err.message)
-          setPairs([])
-          setLoading(false)
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [pro, user?.id])
-
-  useEffect(() => {
-    const pair = pairs.find((item) => pairKeyOf(item) === pairKey)
-    if (!pair) {
-      return undefined
-    }
-    let cancelled = false
-    setLoading(true)
-    const query = `nativeLanguage=${encodeURIComponent(pair.nativeLanguage)}&targetLanguage=${encodeURIComponent(pair.targetLanguage)}`
-    api(`/api/language-studio/conversations?${query}`)
-      .then((rows) => {
-        if (!cancelled) {
-          setItems(rows || [])
-          setError('')
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err.message === 'Pro license required' ? '' : err.message)
-          setItems([])
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false)
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [pairKey, pairs])
-
-  const selected = pairs.find((item) => pairKeyOf(item) === pairKey)
-  const savedPair = prefs || readLanguagePair(user?.id)
-  const activePair = selected || savedPair
-  const level = fluencyLevel(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage, selected?.level)
-  const showAll = showsAllLevels(savedPair)
-  const starterOpen = starterIsOpen(savedPair, activePair?.nativeLanguage, activePair?.targetLanguage)
-  const leveled = showAll || !activePair ? items : items.filter((item) => item.level === level)
-  const practicing = leveled.filter((item) => item.status !== 'LEARNED')
-  const learned = leveled.filter((item) => item.status === 'LEARNED')
-  const showGroups = practicing.length > 0 && learned.length > 0
-  const visible = showGroups ? (group === 'learned' ? learned : practicing) : leveled
-  const hideStarter = pro && !isBeginnerLevel(level)
-  const showTiles = !hideStarter || starterOpen
+  }, [list.items.length])
 
   function remember(patch) {
     if (!activePair) {
@@ -142,30 +139,45 @@ export default function ConversationsPage() {
     }
   }
 
+  function setGroup(next) {
+    navigate('.', { replace: true, state: { ...location.state, group: next } })
+  }
+
+  function toggleSearch() {
+    setSearchOpen((open) => !open)
+    setSearch('')
+  }
+
   if (!savedPair) {
     return <Navigate to="/onboarding" replace />
   }
 
-  if (!loading && !error && items.length === 0 && pairs.length === 0) {
+  if (pairsReady && !pairsError && pairs.length === 0) {
     return <StartHome pro={pro} pair={savedPair} level={level} showTiles={showTiles} hideStarter={hideStarter} onToggleStarter={() => remember({ starterOpen: !starterOpen })} />
   }
 
+  const onPhone = (item) => (savedIds.has(item.id) ? ` · ${t('offline.onPhone')}` : '')
+
   return (
     <main className="screen conversation-home">
-      <div className="screen-copy">
-        <h1>{t('conversations.title')}</h1>
-        {selected &&
-        (selected.nativeLanguage !== savedPair.nativeLanguage ||
-          selected.targetLanguage !== savedPair.targetLanguage) ? (
-          <p>
-            {t('conversations.pair', {
-              native: languageName(selected.nativeLanguage),
-              target: languageName(selected.targetLanguage),
-            })}
-          </p>
-        ) : null}
-        {!selected ? <p>{t('conversations.start')}</p> : null}
+      <div className="screen-copy screen-head">
+        <div>
+          <h1>{t('conversations.title')}</h1>
+          {selected &&
+          (selected.nativeLanguage !== savedPair.nativeLanguage ||
+            selected.targetLanguage !== savedPair.targetLanguage) ? (
+            <p>
+              {t('conversations.pair', {
+                native: languageName(selected.nativeLanguage),
+                target: languageName(selected.targetLanguage),
+              })}
+            </p>
+          ) : null}
+          {!selected ? <p>{t('conversations.start')}</p> : null}
+        </div>
+        {overview.pairTotal > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
       </div>
+      {searchOpen ? <SearchField value={search} onChange={setSearch} count={overview.pairTotal} autoFocus /> : null}
 
       {pairs.length < 2 || showTiles ? (
         <section className="home-band home-band-study">
@@ -193,92 +205,58 @@ export default function ConversationsPage() {
           {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
         </button>
       ) : null}
-      {items.length > 0 ? (
+
+      <NewShelf items={shelf} linkFor={(item) => `/conversations/${item.id}`} />
+
+      {overview.pairTotal > 0 ? (
         <LevelFilter level={level} showAll={showAll} onChange={(next) => remember({ showAllLevels: next })} />
       ) : null}
-
-      {showGroups ? (
-        <div
-          className="list-tabs"
-          role="tablist"
-          aria-label={t('conversations.filters')}
-          onKeyDown={(event) => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-              return
-            }
-            event.preventDefault()
-            const next = group === 'practicing' ? 'learned' : 'practicing'
-            setGroup(next)
-            const target = event.currentTarget.querySelector(`[data-group="${next}"]`)
-            if (target instanceof HTMLElement) {
-              target.focus()
-            }
-          }}
-        >
-          <Filter status="practicing" label={t('conversations.toPractice')} count={practicing.length} group={group} setGroup={setGroup} />
-          <Filter status="learned" label={t('conversations.fullyLearned')} count={learned.length} group={group} setGroup={setGroup} />
-        </div>
+      {levelTotal > 0 ? (
+        <ListTabs
+          value={group}
+          onChange={setGroup}
+          tabs={[
+            { value: 'practicing', label: t('conversations.toPractice'), count: list.loading ? overview.practicing : list.practicing },
+            { value: 'learned', label: t('conversations.fullyLearned'), count: list.loading ? overview.learned : list.learned },
+          ]}
+        />
       ) : null}
 
       {error ? <p className="error">{translateError(error)}</p> : null}
       {loading ? <p className="empty">{t('loading')}</p> : null}
-      {!loading && !error && visible.length === 0 ? (
+      {!loading && !error && list.items.length === 0 ? (
         <p className="empty">
-          {items.length > 0 && leveled.length === 0
-            ? t('conversations.levelEmpty', { level })
-            : (
-              <>
-                {items.length === 0 ? t('conversations.empty') : t('conversations.filterEmpty')}{' '}
-                <Link to="/scenes">{t('conversations.chooseScene')}</Link>
-              </>
-            )}
+          {searching ? (
+            t('conversations.searchEmpty', { query: query.trim() })
+          ) : overview.pairTotal > 0 && levelTotal === 0 ? (
+            t('conversations.levelEmpty', { level })
+          ) : (
+            <>
+              {overview.pairTotal === 0 ? t('conversations.empty') : t('conversations.filterEmpty')}{' '}
+              <Link to="/scenes">{t('conversations.chooseScene')}</Link>
+            </>
+          )}
         </p>
       ) : null}
 
-      <div className="conversation-list">
-        {visible.map((item) => {
-          const image = sceneImage(item.scenario)
-          const cover = image ? null : customCover(item.id)
-          return (
-            <Link key={item.id} className="conversation-card has-scene" to={`/conversations/${item.id}`}>
-              {image ? <img className="conversation-scene" src={image} alt="" /> : (
-                <ConversationCover motif={cover.motif} palette={cover.palette} />
-              )}
-              <div className="card-copy">
-                <div className="card-title">
-                  <h2>{item.title}</h2>
-                  <span className="pill">{item.level}</span>
-                </div>
-                <p className={`grade grade-${gradeClass(item.status, item.ratedAt)}`}>
-                  {gradeLabel(item.status, item.ratedAt)}
-                </p>
-                <p className="card-meta">
-                  {placeLabel(item.scenario)} · {t('conversations.turns', { count: item.turnCount })}
-                  {savedIds.has(item.id) ? ` · ${t('offline.onPhone')}` : ''}
-                </p>
-                <span className="card-action"><ActionIcon name="chat" />{t('conversations.practice')}</span>
-              </div>
-            </Link>
-          )
-        })}
+      <div className={compact ? 'convo-rows' : 'conversation-list'}>
+        {visible.map((item) =>
+          compact ? (
+            <ConversationRow key={item.id} item={item} to={`/conversations/${item.id}`} extra={onPhone(item)} />
+          ) : (
+            <ConversationCard
+              key={item.id}
+              item={item}
+              to={`/conversations/${item.id}`}
+              grade
+              extra={onPhone(item)}
+              action={{ icon: 'chat', label: t('conversations.practice') }}
+            />
+          ),
+        )}
       </div>
+      <LoadMore hasMore={Boolean(list.nextCursor)} loading={list.loadingMore} onMore={list.loadMore} />
     </main>
-  )
-}
-
-function Filter({ status, label, count, group, setGroup }) {
-  const selected = group === status
-  return (
-    <button
-      type="button"
-      role="tab"
-      data-group={status}
-      aria-selected={selected}
-      tabIndex={selected ? 0 : -1}
-      onClick={() => setGroup(status)}
-    >
-      {label} <span className="count">({count})</span>
-    </button>
   )
 }
 
@@ -299,12 +277,26 @@ function StartHome({ pro, pair, level, showTiles = true, hideStarter = false, on
             {showTiles ? t('conversations.hideStarter') : t('conversations.showStarter')}
           </button>
         ) : null}
-        <div className="start-actions">
-          <Link className="btn email" to="/scenes">
+        <div className="scene-list start-scenes">
+          {FIRST_SCENES.map((id) => {
+            const item = SCENES.find((scene) => scene.id === id)
+            return (
+              <Link key={id} className="scene-card" to={`/scenes?scene=${id}`} state={{ back: '/conversations' }}>
+                <img src={item.image} alt="" />
+                <span>
+                  <h2>{t(`scenes.${id}Title`)}</h2>
+                </span>
+              </Link>
+            )
+          })}
+          <Link className="scene-card is-own" to="/scenes?scene=custom" state={{ back: '/conversations' }}>
             <ActionIcon name="plus" />
-            {t('conversations.createScene')}
+            <h2>{t('scenes.describeOwn')}</h2>
           </Link>
         </div>
+        <Link className="start-all-places" to="/scenes">
+          {t('conversations.allPlaces')}
+        </Link>
         <MoreScenes to="/scenes?view=samples" />
       </main>
     )

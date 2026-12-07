@@ -4,6 +4,8 @@ import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from '
 import ActionIcon from '../ActionIcon'
 import { api } from '../api'
 import { useAuth } from '../auth'
+import { LoadMore, SearchField } from '../ConversationList'
+import { COMPACT_AFTER, useConversationPages, useDebounced } from '../conversationPages'
 import { translateError } from '../i18n/errors'
 import { languageName } from '../languages'
 import { isProLicensed } from '../pro'
@@ -25,14 +27,22 @@ export default function PlaylistPage() {
   const [includeAll, setIncludeAll] = useState(false)
   const [order, setOrder] = useState([])
   const [pair, setPair] = useState(null)
-  const [conversations, setConversations] = useState([])
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [error, setError] = useState('')
+  const [search, setSearch] = useState('')
+  const query = useDebounced(search)
   const nativeQuery = params.get('native') || ''
   const targetQuery = params.get('target') || ''
-  const back = location.state?.back || '/listen?tab=playlists'
+  const back = location.state?.back || '/listen'
+  const list = useConversationPages({
+    nativeLanguage: pair?.nativeLanguage,
+    targetLanguage: pair?.targetLanguage,
+    status: 'all',
+    q: query,
+    enabled: Boolean(pair) && !includeAll,
+  })
 
   useEffect(() => {
     if (!pro) {
@@ -55,17 +65,8 @@ export default function PlaylistPage() {
       if (!nextPair.nativeLanguage || !nextPair.targetLanguage) {
         throw new Error('Choose two different languages')
       }
-      const rows = await api(
-        `/api/language-studio/conversations?nativeLanguage=${encodeURIComponent(nextPair.nativeLanguage)}&targetLanguage=${encodeURIComponent(nextPair.targetLanguage)}`,
-      )
-      if (cancelled) {
-        return
-      }
-      const list = rows || []
-      const known = new Set(list.map((item) => String(item.id)))
       setPair(nextPair)
-      setConversations(list)
-      setOrder(nextOrder.filter((item) => known.has(item)))
+      setOrder(nextOrder)
     }
     load()
       .catch((err) => {
@@ -142,7 +143,7 @@ export default function PlaylistPage() {
     }
   }
 
-  const canSave = Boolean(pair) && conversations.length > 0 && (includeAll || order.length > 0)
+  const canSave = Boolean(pair) && (includeAll || order.length > 0)
   const full = order.length >= MAX_CONVERSATIONS
 
   return (
@@ -209,9 +210,17 @@ export default function PlaylistPage() {
           {includeAll ? null : (
             <section className="playlist-picks">
               <h2>{t('listen.playlistChoose')}</h2>
-              <p className="settings-hint">{full ? t('listen.playlistFull', { max: MAX_CONVERSATIONS }) : t('listen.playlistOrderHint')}</p>
-              {conversations.length === 0 ? <p className="empty">{t('listen.empty')}</p> : null}
-              {conversations.map((item) => {
+              <p className="settings-hint">
+                {full ? t('listen.playlistFull', { max: MAX_CONVERSATIONS }) : t('listen.playlistOrderHint')}{' '}
+                {t('listen.playlistPicked', { count: order.length, max: MAX_CONVERSATIONS })}
+              </p>
+              {list.pairTotal > COMPACT_AFTER || search ? <SearchField value={search} onChange={setSearch} count={list.pairTotal} /> : null}
+              {list.loading && list.items.length === 0 ? <p className="empty">{t('loading')}</p> : null}
+              {list.error ? <p className="error">{translateError(list.error)}</p> : null}
+              {!list.loading && list.items.length === 0 ? (
+                <p className="empty">{query.trim() ? t('conversations.searchEmpty', { query: query.trim() }) : t('listen.empty')}</p>
+              ) : null}
+              {list.items.map((item) => {
                 const position = order.indexOf(String(item.id))
                 const on = position >= 0
                 return (
@@ -235,6 +244,7 @@ export default function PlaylistPage() {
                   </button>
                 )
               })}
+              <LoadMore hasMore={Boolean(list.nextCursor)} loading={list.loadingMore} onMore={list.loadMore} />
             </section>
           )}
 

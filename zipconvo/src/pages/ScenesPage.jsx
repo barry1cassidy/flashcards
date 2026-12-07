@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, getCachedUser } from '../api'
 import { useAuth } from '../auth'
 import ChoiceMenu from '../ChoiceMenu'
@@ -18,8 +18,9 @@ export default function ScenesPage({ listen = false }) {
   const navigate = useNavigate()
   const { user } = useAuth()
   const pro = isProLicensed(user)
+  const location = useLocation()
   const [params, setParams] = useSearchParams()
-  const [scene, setScene] = useState(null)
+  const [scene, setScene] = useState(() => (pro && !listen ? sceneFromParam(params.get('scene')) : null))
   const rememberedSample = readLanguagePair(user?.id || getCachedUser()?.id)
   const sampleStart = samplePairOk(rememberedSample?.nativeLanguage, rememberedSample?.targetLanguage)
     ? rememberedSample
@@ -215,7 +216,23 @@ export default function ScenesPage({ listen = false }) {
         setNativeLanguage(native)
         setTargetLanguage(target)
       }}
-      onExit={() => setScene(null)}
+      onExit={() => {
+        if (params.has('scene')) {
+          if (location.state?.back) {
+            navigate(location.state.back, { replace: true })
+            return
+          }
+          setParams({}, { replace: true })
+        }
+        setScene(null)
+      }}
     />
   )
+}
+
+function sceneFromParam(id) {
+  if (id === 'custom') {
+    return { id: 'custom' }
+  }
+  return SCENES.find((item) => item.id === id) || null
 }
