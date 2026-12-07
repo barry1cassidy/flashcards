@@ -1388,6 +1388,39 @@ html[data-theme='dark'] .start-title {
   cursor: pointer;
 }
 
+.player-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.player-top .back {
+  margin: 0;
+}
+
+.edit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #3e56c8;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.edit-pill .action-icon {
+  width: 18px;
+  height: 18px;
+}
+
 .back::before {
   content: '';
   width: 0.55em;
@@ -5878,6 +5911,12 @@ html[data-theme='dark'] .playlist-tile.is-new .playlist-tile-art {
 
 html[data-theme='dark'] .playlist-tile.is-new .playlist-tile-art {
   border-color: #4a5874;
+}
+
+html[data-theme='dark'] .edit-pill {
+  border-color: #3a4760;
+  background: #243044;
+  color: #c5d0ff;
 }
 
 html[data-theme='dark'] .playlist-bar {

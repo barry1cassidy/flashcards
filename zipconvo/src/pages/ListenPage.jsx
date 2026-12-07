@@ -587,9 +587,22 @@ function ListenPlayer({ id, sampleSlug, group, playlistId }) {
 
   return (
     <main className="screen listen-player">
-      <button className="back" type="button" onClick={() => { stop(); navigate(location.state?.back || '/listen', { state: location.state?.backState }) }}>
-        {t('back')}
-      </button>
+      <div className="player-top">
+        <button className="back" type="button" onClick={() => { stop(); navigate(location.state?.back || '/listen', { state: location.state?.backState }) }}>
+          {t('back')}
+        </button>
+        {playlistId && playlistName ? (
+          <Link
+            className="edit-pill"
+            to={`/listen/playlists/${playlistId}`}
+            state={{ returnToPlayer: true, afterDelete: location.state?.back || '/listen', afterDeleteState: location.state?.backState }}
+            onClick={stop}
+          >
+            <ActionIcon name="pencil" />
+            {t('listen.editPlaylist')}
+          </Link>
+        ) : null}
+      </div>
       {conversations.length === 0 && !error ? <p className="empty">{t('loading')}</p> : null}
       {error ? <p className="error">{translateError(error)}</p> : null}
       {phase === 'error' && playback?.error ? <p className="error">{translateError(playback.error)}</p> : null}

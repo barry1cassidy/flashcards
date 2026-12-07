@@ -123,11 +123,19 @@ export default function PlaylistPage() {
       } else {
         await api(`/api/language-studio/playlists/${encodeURIComponent(playlistId)}`, { method: 'PUT', body })
       }
-      navigate(back, { replace: true })
+      leave()
     } catch (err) {
       setError(err.message)
       setBusy(false)
     }
+  }
+
+  function leave() {
+    if (location.state?.returnToPlayer) {
+      navigate(-1)
+      return
+    }
+    navigate(back, { replace: true })
   }
 
   async function remove() {
@@ -135,6 +143,10 @@ export default function PlaylistPage() {
     setError('')
     try {
       await api(`/api/language-studio/playlists/${encodeURIComponent(playlistId)}`, { method: 'DELETE' })
+      if (location.state?.returnToPlayer) {
+        navigate(location.state.afterDelete || '/listen', { replace: true, state: location.state.afterDeleteState })
+        return
+      }
       navigate(back, { replace: true })
     } catch (err) {
       setError(err.message)
@@ -148,7 +160,7 @@ export default function PlaylistPage() {
 
   return (
     <main className="screen playlist-page">
-      <button className="back" type="button" onClick={() => navigate(back)}>
+      <button className="back" type="button" onClick={() => (location.state?.returnToPlayer ? navigate(-1) : navigate(back))}>
         {t('back')}
       </button>
       <div className="screen-copy">
