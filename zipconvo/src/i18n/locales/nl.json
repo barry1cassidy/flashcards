@@ -139,7 +139,12 @@
       ]
     },
     "searchHits_one": "{{count}} gesprek komt overeen",
-    "searchHits_other": "{{count}} gesprekken komen overeen"
+    "searchHits_other": "{{count}} gesprekken komen overeen",
+    "moreToPractice": "Meer om te oefenen",
+    "newestToPractice": "Nieuwste om te oefenen",
+    "startNew": "Start een nieuw gesprek",
+    "practicingEmpty": "Hier blijft niets meer om te oefenen. Goed gedaan.",
+    "learnedEmpty": "Nog geen als volledig geleerd gemarkeerd. Markeer er een, en die verschijnt hier."
   },
   "grades": {
     "none": "Niet beoordeeld",

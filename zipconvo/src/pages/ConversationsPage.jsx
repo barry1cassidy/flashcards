@@ -85,7 +85,7 @@ export default function ConversationsPage() {
   const overview = useConversationPages({
     nativeLanguage: selected?.nativeLanguage,
     targetLanguage: selected?.targetLanguage,
-    status: 'all',
+    status: 'practicing',
     level: pageLevel,
     limit: NEW_SHELF_SIZE,
     enabled: Boolean(selected) && !searchOpen,
@@ -98,11 +98,16 @@ export default function ConversationsPage() {
     q: query,
     enabled: Boolean(selected),
   })
-  const levelTotal = overview.practicing + overview.learned
+  const practicingCount = list.loading ? overview.practicing : list.practicing
+  const learnedCount = list.loading ? overview.learned : list.learned
+  const pairTotal = list.pairTotal || overview.pairTotal
+  const levelTotal = practicingCount + learnedCount
   const compact = searchOpen || levelTotal > COMPACT_AFTER
   const matches = list.practicing + list.learned
-  const shelf = compact && !searchOpen ? overview.items : []
+  const showShelf = !searchOpen && practicingCount >= NEW_SHELF_SIZE + 1
+  const shelf = showShelf ? overview.items.slice(0, NEW_SHELF_SIZE) : []
   const shelfIds = new Set(shelf.map((item) => item.id))
+  const moreToPracticeCount = Math.max(0, practicingCount - shelf.length)
   const visible = list.items.filter((item) => !shelfIds.has(item.id))
   const loading = !pairsReady || (Boolean(selected) && ((searchOpen ? list.loading : overview.loading || list.loading) && list.items.length === 0))
   const error = pairsError || (!searchOpen && overview.error) || list.error
@@ -176,13 +181,13 @@ export default function ConversationsPage() {
           ) : null}
           {!selected ? <p>{t('conversations.start')}</p> : null}
         </div>
-        {(list.pairTotal || overview.pairTotal) > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
+        {pairTotal > COMPACT_AFTER ? <SearchButton open={searchOpen} onToggle={toggleSearch} /> : null}
       </div>
       {searchOpen ? (
         <SearchField
           value={search}
           onChange={setSearch}
-          count={list.pairTotal || overview.pairTotal}
+          count={pairTotal}
           matches={matches}
           loading={list.loading}
           autoFocus
@@ -218,9 +223,9 @@ export default function ConversationsPage() {
             </button>
           ) : null}
 
-          <NewShelf items={shelf} linkFor={(item) => `/conversations/${item.id}`} />
+          <NewShelf items={shelf} count={shelf.length} linkFor={(item) => `/conversations/${item.id}`} />
 
-          {overview.pairTotal > 0 ? (
+          {pairTotal > 0 ? (
             <LevelFilter level={level} showAll={showAll} onChange={(next) => remember({ showAllLevels: next })} />
           ) : null}
           {levelTotal > 0 ? (
@@ -228,8 +233,12 @@ export default function ConversationsPage() {
               value={group}
               onChange={setGroup}
               tabs={[
-                { value: 'practicing', label: t('conversations.toPractice'), count: list.loading ? overview.practicing : list.practicing },
-                { value: 'learned', label: t('conversations.fullyLearned'), count: list.loading ? overview.learned : list.learned },
+                {
+                  value: 'practicing',
+                  label: t(showShelf ? 'conversations.moreToPractice' : 'conversations.toPractice'),
+                  count: showShelf ? moreToPracticeCount : practicingCount,
+                },
+                { value: 'learned', label: t('conversations.fullyLearned'), count: learnedCount },
               ]}
             />
           ) : null}
@@ -242,13 +251,16 @@ export default function ConversationsPage() {
         <p className="empty">
           {searching ? (
             t('conversations.searchEmpty', { query: query.trim() })
-          ) : overview.pairTotal > 0 && levelTotal === 0 ? (
+          ) : pairTotal > 0 && levelTotal === 0 ? (
             t('conversations.levelEmpty', { level })
-          ) : (
+          ) : pairTotal === 0 ? (
             <>
-              {overview.pairTotal === 0 ? t('conversations.empty') : t('conversations.filterEmpty')}{' '}
-              <Link to="/scenes">{t('conversations.chooseScene')}</Link>
+              {t('conversations.empty')} <Link to="/scenes">{t('conversations.startNew')}</Link>
             </>
+          ) : group === 'learned' ? (
+            t('conversations.learnedEmpty')
+          ) : (
+            t('conversations.practicingEmpty')
           )}
         </p>
       ) : null}

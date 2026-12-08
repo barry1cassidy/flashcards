@@ -139,7 +139,12 @@
       ]
     },
     "searchHits_one": "{{count}}টি কথোপকথন মিলেছে",
-    "searchHits_other": "{{count}}টি কথোপকথন মিলেছে"
+    "searchHits_other": "{{count}}টি কথোপকথন মিলেছে",
+    "moreToPractice": "আরও অনুশীলন",
+    "newestToPractice": "নতুন অনুশীলনের জন্য",
+    "startNew": "নতুন কথোপকথন শুরু করুন",
+    "practicingEmpty": "এখানে আর অনুশীলনের কিছু নেই। দারুণ!",
+    "learnedEmpty": "এখনো কোনোটি পুরোপুরি শেখা হিসেবে চিহ্নিত নয়। চিহ্নিত করলে এখানে দেখা যাবে।"
   },
   "grades": {
     "none": "মূল্যায়ন হয়নি",

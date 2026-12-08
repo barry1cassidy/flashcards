@@ -141,7 +141,12 @@
     "searchHits_one": "Збігів: {{count}}",
     "searchHits_few": "Збігів: {{count}}",
     "searchHits_many": "Збігів: {{count}}",
-    "searchHits_other": "Збігів: {{count}}"
+    "searchHits_other": "Збігів: {{count}}",
+    "moreToPractice": "Ще для практики",
+    "newestToPractice": "Найновіші для практики",
+    "startNew": "Почати нову розмову",
+    "practicingEmpty": "Тут більше немає що практикувати. Чудово.",
+    "learnedEmpty": "Ще немає позначених як повністю вивчені. Позначите — і вони з’являться тут."
   },
   "grades": {
     "none": "Без оцінки",

@@ -141,7 +141,12 @@
     "searchHits_one": "{{count}} rozmowa pasuje",
     "searchHits_few": "{{count}} rozmowy pasują",
     "searchHits_many": "{{count}} rozmów pasuje",
-    "searchHits_other": "{{count}} rozmowy pasują"
+    "searchHits_other": "{{count}} rozmowy pasują",
+    "moreToPractice": "Więcej do ćwiczenia",
+    "newestToPractice": "Najnowsze do ćwiczenia",
+    "startNew": "Rozpocznij nową rozmowę",
+    "practicingEmpty": "Nie ma tu już nic do ćwiczenia. Dobra robota.",
+    "learnedEmpty": "Żadna nie jest jeszcze oznaczona jako w pełni opanowana. Gdy oznaczysz, pojawi się tutaj."
   },
   "grades": {
     "none": "Bez oceny",

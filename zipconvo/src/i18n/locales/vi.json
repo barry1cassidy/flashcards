@@ -138,7 +138,12 @@
         "Phòng ồn"
       ]
     },
-    "searchHits_other": "{{count}} hội thoại khớp"
+    "searchHits_other": "{{count}} hội thoại khớp",
+    "moreToPractice": "Thêm để luyện",
+    "newestToPractice": "Mới nhất để luyện",
+    "startNew": "Bắt đầu hội thoại mới",
+    "practicingEmpty": "Không còn gì để luyện ở đây. Làm tốt lắm.",
+    "learnedEmpty": "Chưa có hội thoại nào đánh dấu là đã học xong. Khi đánh dấu, chúng hiện ở đây."
   },
   "grades": {
     "none": "Chưa đánh giá",

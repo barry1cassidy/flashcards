@@ -143,7 +143,12 @@
     "searchHits_two": "المحادثات المطابقة: {{count}}",
     "searchHits_few": "المحادثات المطابقة: {{count}}",
     "searchHits_many": "المحادثات المطابقة: {{count}}",
-    "searchHits_other": "المحادثات المطابقة: {{count}}"
+    "searchHits_other": "المحادثات المطابقة: {{count}}",
+    "moreToPractice": "المزيد للتدريب",
+    "newestToPractice": "الأحدث للتدريب",
+    "startNew": "ابدأ محادثة جديدة",
+    "practicingEmpty": "لا شيء متبقي للتدريب هنا. أحسنت.",
+    "learnedEmpty": "لا محادثات مُعلَّمة كمُتقَنة بعد. عندما تُعلِّم محادثة كمُتقَنة، تظهر هنا."
   },
   "grades": {
     "none": "بدون تقييم",

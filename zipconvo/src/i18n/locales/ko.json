@@ -138,7 +138,12 @@
         "시끄러운 방"
       ]
     },
-    "searchHits_other": "{{count}}개 대화가 일치함"
+    "searchHits_other": "{{count}}개 대화가 일치함",
+    "moreToPractice": "더 연습할 대화",
+    "newestToPractice": "최근 연습할 대화",
+    "startNew": "새 대화 시작",
+    "practicingEmpty": "여기서 더 연습할 대화가 없습니다. 잘했어요.",
+    "learnedEmpty": "완전히 학습됨으로 표시된 대화가 아직 없습니다. 표시하면 여기에 나타납니다."
   },
   "grades": {
     "none": "평가 안 함",

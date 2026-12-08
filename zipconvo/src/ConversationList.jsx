@@ -87,15 +87,18 @@ export function RowSkeleton() {
   )
 }
 
-export function NewShelf({ items, linkFor, state }) {
+export function NewShelf({ items, linkFor, state, count }) {
   const { t } = useTranslation()
   if (items.length === 0) {
     return null
   }
+  const total = count ?? items.length
   return (
     <section className="shelf" aria-labelledby="new-shelf-title">
       <div className="shelf-head">
-        <h2 id="new-shelf-title">{t('conversations.newShelf')}</h2>
+        <h2 id="new-shelf-title">
+          {t('conversations.newestToPractice')} <span className="count">({total})</span>
+        </h2>
       </div>
       <div className="shelf-track">
         {items.map((item) => (

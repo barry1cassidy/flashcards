@@ -141,7 +141,12 @@
     "searchHits_one": "Совпадений: {{count}}",
     "searchHits_few": "Совпадений: {{count}}",
     "searchHits_many": "Совпадений: {{count}}",
-    "searchHits_other": "Совпадений: {{count}}"
+    "searchHits_other": "Совпадений: {{count}}",
+    "moreToPractice": "Ещё для практики",
+    "newestToPractice": "Новые для практики",
+    "startNew": "Начать новый разговор",
+    "practicingEmpty": "Здесь больше нечего практиковать. Отлично.",
+    "learnedEmpty": "Пока нет отмеченных как полностью выученные. Отметите — и они появятся здесь."
   },
   "grades": {
     "none": "Без оценки",

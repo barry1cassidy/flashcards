@@ -139,7 +139,12 @@
       ]
     },
     "searchHits_one": "{{count}} konuşma eşleşiyor",
-    "searchHits_other": "{{count}} konuşma eşleşiyor"
+    "searchHits_other": "{{count}} konuşma eşleşiyor",
+    "moreToPractice": "Daha fazla pratik",
+    "newestToPractice": "Pratik için en yeniler",
+    "startNew": "Yeni bir konuşma başlat",
+    "practicingEmpty": "Burada pratik edilecek bir şey kalmadı. Aferin.",
+    "learnedEmpty": "Henüz tamamen öğrenildi olarak işaretlenmiş yok. İşaretlediğinizde burada görünür."
   },
   "grades": {
     "none": "Puanlanmadı",

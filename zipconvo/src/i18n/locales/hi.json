@@ -139,7 +139,12 @@
       ]
     },
     "searchHits_one": "{{count}} बातचीत मेल खाती है",
-    "searchHits_other": "{{count}} बातचीत मेल खाती हैं"
+    "searchHits_other": "{{count}} बातचीत मेल खाती हैं",
+    "moreToPractice": "और अभ्यास",
+    "newestToPractice": "नवीनतम अभ्यास के लिए",
+    "startNew": "नई बातचीत शुरू करें",
+    "practicingEmpty": "यहाँ अभ्यास के लिए कुछ नहीं बचा। शाबाश।",
+    "learnedEmpty": "अभी कोई पूरी तरह सीखी नहीं चिह्नित है। चिह्नित करने पर वह यहाँ आएगी।"
   },
   "grades": {
     "none": "बिना आँका",

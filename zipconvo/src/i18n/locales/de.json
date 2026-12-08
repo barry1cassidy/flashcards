@@ -139,7 +139,12 @@
       ]
     },
     "searchHits_one": "{{count}} Gespräch passt",
-    "searchHits_other": "{{count}} Gespräche passen"
+    "searchHits_other": "{{count}} Gespräche passen",
+    "moreToPractice": "Mehr zum Üben",
+    "newestToPractice": "Neueste zum Üben",
+    "startNew": "Neues Gespräch starten",
+    "practicingEmpty": "Hier bleibt nichts mehr zum Üben. Gut gemacht.",
+    "learnedEmpty": "Noch keines als vollständig gelernt markiert. Markierst du eines so, erscheint es hier."
   },
   "grades": {
     "none": "Nicht bewertet",

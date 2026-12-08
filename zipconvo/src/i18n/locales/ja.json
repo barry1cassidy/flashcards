@@ -138,7 +138,12 @@
         "うるさい部屋"
       ]
     },
-    "searchHits_other": "{{count}}件が一致"
+    "searchHits_other": "{{count}}件が一致",
+    "moreToPractice": "練習するもの（続き）",
+    "newestToPractice": "新しい練習",
+    "startNew": "新しい会話を始める",
+    "practicingEmpty": "練習するものはもうありません。おつかれさまです。",
+    "learnedEmpty": "完全に習得済みの会話はまだありません。習得済みにすると、ここに表示されます。"
   },
   "grades": {
     "none": "未評価",

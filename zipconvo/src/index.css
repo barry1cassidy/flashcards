@@ -832,6 +832,12 @@ html[data-theme='dark'] .start-title {
   font-weight: 800;
 }
 
+.shelf-head .count {
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 450;
+}
+
 .shelf-more {
   min-height: 44px;
   display: inline-flex;

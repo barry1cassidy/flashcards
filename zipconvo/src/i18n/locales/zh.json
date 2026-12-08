@@ -138,7 +138,12 @@
         "房间太吵"
       ]
     },
-    "searchHits_other": "有 {{count}} 个对话匹配"
+    "searchHits_other": "有 {{count}} 个对话匹配",
+    "moreToPractice": "更多待练习",
+    "newestToPractice": "最新待练习",
+    "startNew": "开始新对话",
+    "practicingEmpty": "这里没有更多要练习的了。做得好。",
+    "learnedEmpty": "还没有标记为完全学会的对话。标记后会出现在这里。"
   },
   "grades": {
     "none": "未评分",

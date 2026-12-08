@@ -138,7 +138,12 @@
         "Kamar berisik"
       ]
     },
-    "searchHits_other": "{{count}} percakapan cocok"
+    "searchHits_other": "{{count}} percakapan cocok",
+    "moreToPractice": "Lebih banyak untuk dilatih",
+    "newestToPractice": "Terbaru untuk dilatih",
+    "startNew": "Mulai percakapan baru",
+    "practicingEmpty": "Tidak ada lagi yang perlu dilatih di sini. Bagus.",
+    "learnedEmpty": "Belum ada yang ditandai sepenuhnya dipelajari. Saat Anda menandainya, itu muncul di sini."
   },
   "grades": {
     "none": "Belum dinilai",

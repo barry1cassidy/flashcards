@@ -140,7 +140,12 @@
     },
     "searchHits_one": "{{count}} conversation correspond",
     "searchHits_many": "{{count}} conversations correspondent",
-    "searchHits_other": "{{count}} conversations correspondent"
+    "searchHits_other": "{{count}} conversations correspondent",
+    "moreToPractice": "Plus à pratiquer",
+    "newestToPractice": "Les plus récentes à pratiquer",
+    "startNew": "Commencer une nouvelle conversation",
+    "practicingEmpty": "Plus rien à pratiquer ici. Bravo.",
+    "learnedEmpty": "Aucune marquée comme entièrement apprise. Quand vous en marquez une, elle apparaît ici."
   },
   "grades": {
     "none": "Non notée",
