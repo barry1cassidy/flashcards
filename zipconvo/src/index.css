@@ -3487,8 +3487,17 @@ html[data-theme='dark'] .wiz {
   font-weight: 750;
 }
 
+.wiz-pair.is-static {
+  cursor: default;
+}
+
 .wiz-langs {
   animation: wiz-rise 0.3s var(--ease) both;
+}
+
+.wiz-step.is-pair,
+.wiz-step.is-pair > * {
+  animation: none;
 }
 
 .wiz-stage {
@@ -3631,6 +3640,18 @@ html[data-theme='dark'] .wiz {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
+}
+
+.wiz-level-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.wiz-level-note strong {
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .wiz-how {

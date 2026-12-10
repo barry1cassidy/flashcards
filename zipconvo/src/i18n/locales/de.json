@@ -312,7 +312,10 @@
     "sumLength": "Länge",
     "sumWords": "Wörter",
     "none": "Keine",
-    "write": "Mein Gespräch erstellen · 1 Credit"
+    "write": "Mein Gespräch erstellen · 1 Credit",
+    "pairTitle": "Sprachen und Niveau",
+    "pairLede": "Bestätige die Sprachen und das Niveau für dieses Gespräch.",
+    "sumLanguages": "Sprachen"
   },
   "practice": {
     "backToList": "Zurück zu den Gesprächen",

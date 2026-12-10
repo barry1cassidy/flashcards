@@ -322,7 +322,10 @@
     "none": "Brak",
     "write": "Utwórz moją rozmowę · 1 kredyt",
     "recentTitle_few": "Ostatnie rozmowy ({{count}})",
-    "recentTitle_many": "Ostatnie rozmowy ({{count}})"
+    "recentTitle_many": "Ostatnie rozmowy ({{count}})",
+    "pairTitle": "Języki i poziom",
+    "pairLede": "Potwierdź języki i poziom tej rozmowy.",
+    "sumLanguages": "Języki"
   },
   "practice": {
     "backToList": "Wróć do rozmów",

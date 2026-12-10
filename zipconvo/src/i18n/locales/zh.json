@@ -311,7 +311,10 @@
     "sumLength": "长度",
     "sumWords": "词语",
     "none": "无",
-    "write": "创建我的对话 · 1 积分"
+    "write": "创建我的对话 · 1 积分",
+    "pairTitle": "语言和级别",
+    "pairLede": "确认本次对话的语言和级别。",
+    "sumLanguages": "语言"
   },
   "practice": {
     "backToList": "返回对话",

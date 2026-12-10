@@ -322,7 +322,10 @@
     "none": "Немає",
     "write": "Створити мою розмову · 1 кредит",
     "recentTitle_few": "Останні розмови ({{count}})",
-    "recentTitle_many": "Останні розмови ({{count}})"
+    "recentTitle_many": "Останні розмови ({{count}})",
+    "pairTitle": "Мови та рівень",
+    "pairLede": "Підтвердіть мови та рівень для цієї розмови.",
+    "sumLanguages": "Мови"
   },
   "practice": {
     "backToList": "До розмов",

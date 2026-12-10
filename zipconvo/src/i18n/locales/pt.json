@@ -317,7 +317,10 @@
     "sumLength": "Duração",
     "sumWords": "Palavras",
     "none": "Nenhuma",
-    "write": "Criar minha conversa · 1 crédito"
+    "write": "Criar minha conversa · 1 crédito",
+    "pairTitle": "Idiomas e nível",
+    "pairLede": "Confirme os idiomas e o nível desta conversa.",
+    "sumLanguages": "Idiomas"
   },
   "practice": {
     "backToList": "Voltar às conversas",

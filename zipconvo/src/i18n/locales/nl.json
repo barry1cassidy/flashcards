@@ -312,7 +312,10 @@
     "sumLength": "Lengte",
     "sumWords": "Woorden",
     "none": "Geen",
-    "write": "Maak mijn gesprek · 1 credit"
+    "write": "Maak mijn gesprek · 1 credit",
+    "pairTitle": "Talen en niveau",
+    "pairLede": "Bevestig de talen en het niveau voor dit gesprek.",
+    "sumLanguages": "Talen"
   },
   "practice": {
     "backToList": "Terug naar gesprekken",

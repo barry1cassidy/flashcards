@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export default function ChoiceMenu({
   id,
@@ -28,7 +29,7 @@ export default function ChoiceMenu({
       return undefined
     }
     function onPointerDown(event) {
-      if (!rootRef.current?.contains(event.target)) {
+      if (!rootRef.current?.contains(event.target) && !menuRef.current?.contains(event.target)) {
         setOpen(false)
       }
     }
@@ -163,40 +164,43 @@ export default function ChoiceMenu({
           </svg>
         </span>
       </button>
-      {open ? (
-        <div ref={menuRef} className="choice-menu">
-          <div
-            id={listId}
-            className="choice-list"
-            role="listbox"
-            aria-labelledby={label ? labelId : labelledBy}
-            aria-label={!label && !labelledBy ? ariaLabel : undefined}
-            onKeyDown={onListKeyDown}
-          >
-            {options.map((option) => {
-              const isSelected = option.value === value
-              return (
-                <button
-                  key={String(option.value) || option.label}
-                  className={`choice-option${isSelected ? ' is-selected' : ''}`}
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => choose(option.value)}
-                >
-                  <span className="choice-option-label">{option.label}</span>
-                  {isSelected ? (
-                    <svg className="choice-check" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  ) : null}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      ) : null}
+      {open
+        ? createPortal(
+            <div ref={menuRef} className="choice-menu">
+              <div
+                id={listId}
+                className="choice-list"
+                role="listbox"
+                aria-labelledby={label ? labelId : labelledBy}
+                aria-label={!label && !labelledBy ? ariaLabel : undefined}
+                onKeyDown={onListKeyDown}
+              >
+                {options.map((option) => {
+                  const isSelected = option.value === value
+                  return (
+                    <button
+                      key={String(option.value) || option.label}
+                      className={`choice-option${isSelected ? ' is-selected' : ''}`}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      tabIndex={isSelected ? 0 : -1}
+                      onClick={() => choose(option.value)}
+                    >
+                      <span className="choice-option-label">{option.label}</span>
+                      {isSelected ? (
+                        <svg className="choice-check" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                      ) : null}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }

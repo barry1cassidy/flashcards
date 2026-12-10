@@ -322,7 +322,10 @@
     "none": "Нет",
     "write": "Создать мой разговор · 1 кредит",
     "recentTitle_few": "Последние разговоры ({{count}})",
-    "recentTitle_many": "Последние разговоры ({{count}})"
+    "recentTitle_many": "Последние разговоры ({{count}})",
+    "pairTitle": "Языки и уровень",
+    "pairLede": "Подтвердите языки и уровень для этого разговора.",
+    "sumLanguages": "Языки"
   },
   "practice": {
     "backToList": "К разговорам",

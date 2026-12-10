@@ -311,7 +311,10 @@
     "sumLength": "길이",
     "sumWords": "단어",
     "none": "없음",
-    "write": "내 대화 만들기 · 1크레딧"
+    "write": "내 대화 만들기 · 1크레딧",
+    "pairTitle": "언어와 레벨",
+    "pairLede": "이 대화의 언어와 레벨을 확인하세요.",
+    "sumLanguages": "언어"
   },
   "practice": {
     "backToList": "대화 목록으로",

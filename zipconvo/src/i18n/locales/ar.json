@@ -332,7 +332,10 @@
     "recentTitle_zero": "أحدث المحادثات ({{count}})",
     "recentTitle_two": "أحدث المحادثات ({{count}})",
     "recentTitle_few": "أحدث المحادثات ({{count}})",
-    "recentTitle_many": "أحدث المحادثات ({{count}})"
+    "recentTitle_many": "أحدث المحادثات ({{count}})",
+    "pairTitle": "اللغات والمستوى",
+    "pairLede": "أكد اللغات والمستوى لهذه المحادثة.",
+    "sumLanguages": "اللغات"
   },
   "practice": {
     "backToList": "العودة إلى الحوارات",

@@ -312,7 +312,10 @@
     "sumLength": "Uzunluk",
     "sumWords": "Kelimeler",
     "none": "Yok",
-    "write": "Konuşmamı oluştur · 1 kredi"
+    "write": "Konuşmamı oluştur · 1 kredi",
+    "pairTitle": "Diller ve seviye",
+    "pairLede": "Bu konuşma için dilleri ve seviyeyi onaylayın.",
+    "sumLanguages": "Diller"
   },
   "practice": {
     "backToList": "Konuşmalara dön",

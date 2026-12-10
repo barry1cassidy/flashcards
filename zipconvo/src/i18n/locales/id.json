@@ -311,7 +311,10 @@
     "sumLength": "Panjang",
     "sumWords": "Kata",
     "none": "Tidak ada",
-    "write": "Buat percakapanku · 1 kredit"
+    "write": "Buat percakapanku · 1 kredit",
+    "pairTitle": "Bahasa dan tingkat",
+    "pairLede": "Konfirmasikan bahasa dan tingkat untuk percakapan ini.",
+    "sumLanguages": "Bahasa"
   },
   "practice": {
     "backToList": "Kembali ke percakapan",

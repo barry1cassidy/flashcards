@@ -311,7 +311,10 @@
     "sumLength": "長さ",
     "sumWords": "単語",
     "none": "なし",
-    "write": "会話を作成する · 1クレジット"
+    "write": "会話を作成する · 1クレジット",
+    "pairTitle": "言語とレベル",
+    "pairLede": "この会話の言語とレベルを確認してください。",
+    "sumLanguages": "言語"
   },
   "practice": {
     "backToList": "会話一覧へ戻る",

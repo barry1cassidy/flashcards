@@ -311,7 +311,10 @@
     "sumLength": "Độ dài",
     "sumWords": "Từ",
     "none": "Không có",
-    "write": "Tạo hội thoại của tôi · 1 tín dụng"
+    "write": "Tạo hội thoại của tôi · 1 tín dụng",
+    "pairTitle": "Ngôn ngữ và cấp độ",
+    "pairLede": "Xác nhận ngôn ngữ và cấp độ cho hội thoại này.",
+    "sumLanguages": "Ngôn ngữ"
   },
   "practice": {
     "backToList": "Về danh sách hội thoại",

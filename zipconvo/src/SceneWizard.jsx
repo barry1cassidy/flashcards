@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { api } from './api'
-import ChoiceMenu from './ChoiceMenu'
 import { translateError } from './i18n/errors'
-import { LANGUAGES, languageName } from './languages'
+import LanguagePairFields from './LanguagePairFields'
+import { languageName } from './languages'
 import { fluencyLevel, readLanguagePair, saveLanguagePair } from './languagePair'
 import PinyinText from './PinyinText'
 import { pairShowsPinyin, pinyinOf } from './pinyinReading'
@@ -29,8 +29,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
   const [terms, setTerms] = useState([])
   const [draft, setDraft] = useState('')
   const [adding, setAdding] = useState(false)
-  const [langsOpen, setLangsOpen] = useState(false)
-  const [stepId, setStepId] = useState('what')
+  const [stepId, setStepId] = useState('pair')
   const [dir, setDir] = useState('next')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -67,22 +66,30 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
   const hasLearned = learnedCount > 0
   const single = learnedCount === 1
   const onlyScene = single ? learnedScenes?.[0] : null
-  const steps = ['what', ...(hasLearned ? ['build'] : []), 'length', 'words', 'review']
+  const steps = ['pair', 'what', ...(hasLearned ? ['build'] : []), 'length', 'words', 'review']
   const at = Math.max(0, steps.indexOf(stepId))
   const current = steps[at]
   const last = current === 'review'
   const promptMissing = custom && !prompt.trim()
+  const sameLanguage = nativeLanguage === targetLanguage
   const cap = length === 'FULL' ? 4 : 2
   const recentCount = Math.min(RECENT, learnedCount)
   const recent = (learnedScenes || []).slice(0, RECENT)
   const pinyinOn = pairShowsPinyin(user?.id, nativeLanguage, targetLanguage)
   const ideas = custom ? [] : t(`scenes.ideas.${scene.id}`, { returnObjects: true, defaultValue: [] })
   const untouched = {
+    pair: true,
     what: !prompt.trim(),
     build: build === 'recent',
     length: length === 'QUICK',
     words: terms.length === 0,
   }[current]
+
+  useEffect(() => {
+    if (stepId === 'build' && !hasLearned) {
+      setStepId('what')
+    }
+  }, [hasLearned, stepId])
 
   function go(id) {
     const next = steps.indexOf(id)
@@ -95,6 +102,10 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
   }
 
   function forward() {
+    if (current === 'pair' && sameLanguage) {
+      setError(t('scenes.differentLanguages'))
+      return
+    }
     if (current === 'what' && promptMissing) {
       setError(t('scenes.describeRequired'))
       return
@@ -116,8 +127,13 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
 
   function changeLanguages(native, target) {
     onLanguages(native, target)
-    const next = saveLanguagePair(user?.id, native, target)
-    setLevel(fluencyLevel(next, native, target))
+    saveLanguagePair(user?.id, native, target, { level })
+    setError('')
+  }
+
+  function chooseLevel(next) {
+    setLevel(next)
+    saveLanguagePair(user?.id, nativeLanguage, targetLanguage, { level: next })
   }
 
   function chooseLength(next) {
@@ -167,7 +183,8 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
     if (busy) {
       return
     }
-    if (nativeLanguage === targetLanguage) {
+    if (sameLanguage) {
+      go('pair')
       setError(t('scenes.differentLanguages'))
       return
     }
@@ -236,7 +253,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
           className="wiz-skipall"
           type="button"
           onClick={() => go('review')}
-          disabled={busy || promptMissing}
+          disabled={busy || promptMissing || sameLanguage}
           hidden={last}
         >
           {t('wizard.skipToCreate')}
@@ -247,40 +264,18 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
         <span className="wiz-thumb">{image ? <img src={image} alt="" /> : <span aria-hidden="true">+</span>}</span>
         <span className="wiz-scene-copy">
           <strong>{custom ? t('scenes.ownTitle') : t(`scenes.${scene.id}Title`)}</strong>
-          <button
-            type="button"
-            className="wiz-pair"
-            aria-expanded={langsOpen}
-            onClick={() => setLangsOpen((open) => !open)}
-            disabled={busy}
-          >
-            {languageName(nativeLanguage)} → {languageName(targetLanguage)}
-            <span>{t('wizard.change')}</span>
-          </button>
+          {current === 'pair' ? (
+            <span className="wiz-pair is-static">
+              {languageName(nativeLanguage)} → {languageName(targetLanguage)}
+            </span>
+          ) : (
+            <button type="button" className="wiz-pair" onClick={() => go('pair')} disabled={busy}>
+              {languageName(nativeLanguage)} → {languageName(targetLanguage)}
+              <span>{t('wizard.change')}</span>
+            </button>
+          )}
         </span>
       </div>
-      {langsOpen ? (
-        <div className="scene-langs wiz-langs">
-          <ChoiceMenu
-            id="scene-native"
-            accent
-            label={t('scenes.iSpeak')}
-            value={nativeLanguage}
-            options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
-            onChange={(code) => changeLanguages(code, targetLanguage)}
-            disabled={busy}
-          />
-          <ChoiceMenu
-            id="scene-target"
-            accent
-            label={t('scenes.learning')}
-            value={targetLanguage}
-            options={LANGUAGES.map((language) => ({ value: language.code, label: language.name }))}
-            onChange={(code) => changeLanguages(nativeLanguage, code)}
-            disabled={busy}
-          />
-        </div>
-      ) : null}
 
       <div className="wiz-stage">
         {busy ? (
@@ -293,7 +288,39 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
             <p>{t('scenes.writing')}</p>
           </div>
         ) : (
-          <section key={current} className={`wiz-step is-${dir}`}>
+          <section key={current} className={`wiz-step is-${dir}${current === 'pair' ? ' is-pair' : ''}`}>
+            {current === 'pair' ? (
+              <>
+                <h2>{t('wizard.pairTitle')}</h2>
+                <p className="wiz-lede">{t('wizard.pairLede')}</p>
+                <LanguagePairFields
+                  native={nativeLanguage}
+                  target={targetLanguage}
+                  onNative={(code) => changeLanguages(code, targetLanguage)}
+                  onTarget={(code) => changeLanguages(nativeLanguage, code)}
+                />
+                <p className="wiz-label">{t('scenes.level')}</p>
+                <div className="wiz-levels">
+                  {LEVELS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className={level === item ? 'is-on' : ''}
+                      aria-pressed={level === item}
+                      onClick={() => chooseLevel(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+                <p className="wiz-level-note">
+                  <strong>{level}</strong>
+                  {' · '}
+                  {t(`start.level${level}`)}
+                </p>
+              </>
+            ) : null}
+
             {current === 'what' ? (
               <>
                 <h2>{custom ? t('scenes.describe') : t('scenes.what')}</h2>
@@ -322,20 +349,6 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                   value={prompt}
                   onChange={(event) => setPrompt(event.target.value)}
                 />
-                <p className="wiz-label">{t('scenes.level')}</p>
-                <div className="wiz-levels">
-                  {LEVELS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      className={level === item ? 'is-on' : ''}
-                      aria-pressed={level === item}
-                      onClick={() => setLevel(item)}
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
               </>
             ) : null}
 
@@ -379,22 +392,22 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                   </span>
                 </button>
                 {single ? null : (
-                <button
-                  type="button"
-                  className={`wiz-opt${build === 'pick' ? ' is-on' : ''}`}
-                  aria-pressed={build === 'pick'}
-                  onClick={() => setBuild('pick')}
-                >
-                  <span className="wiz-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong>{t('wizard.pickTitle')}</strong>
-                    <small>{t('wizard.pickHint')}</small>
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    className={`wiz-opt${build === 'pick' ? ' is-on' : ''}`}
+                    aria-pressed={build === 'pick'}
+                    onClick={() => setBuild('pick')}
+                  >
+                    <span className="wiz-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    <span>
+                      <strong>{t('wizard.pickTitle')}</strong>
+                      <small>{t('wizard.pickHint')}</small>
+                    </span>
+                  </button>
                 )}
                 {build === 'pick' && !single ? (
                   <div className="wiz-pick">
@@ -432,7 +445,9 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                   aria-pressed={build === 'fresh'}
                   onClick={() => setBuild('fresh')}
                 >
-                  <span className="wiz-ico" aria-hidden="true">+</span>
+                  <span className="wiz-ico" aria-hidden="true">
+                    +
+                  </span>
                   <span>
                     <strong>{t('wizard.freshTitle')}</strong>
                     <small>{t('wizard.freshHint')}</small>
@@ -526,8 +541,14 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
                 <h2>{t('wizard.reviewTitle')}</h2>
                 <p className="wiz-lede">{t('wizard.reviewLede')}</p>
                 <div className="wiz-sum">
+                  <SummaryRow
+                    label={t('wizard.sumLanguages')}
+                    value={`${languageName(nativeLanguage)} → ${languageName(targetLanguage)}`}
+                    onClick={() => go('pair')}
+                    t={t}
+                  />
+                  <SummaryRow label={t('scenes.level')} value={level} onClick={() => go('pair')} t={t} />
                   <SummaryRow label={t('wizard.sumHappens')} value={prompt.trim() || t('wizard.weChoose')} onClick={() => go('what')} t={t} />
-                  <SummaryRow label={t('scenes.level')} value={level} onClick={() => go('what')} t={t} />
                   {hasLearned ? (
                     <SummaryRow label={t('wizard.sumBuild')} value={buildSummary()} onClick={() => go('build')} t={t} />
                   ) : null}
@@ -553,7 +574,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
       {error ? <p className="error">{translateError(error)}</p> : null}
       <div className="wiz-foot">
         {!last && untouched && !(current === 'what' && custom) ? (
-          <button className="wiz-skip" type="button" onClick={forward} disabled={busy}>
+          <button className="wiz-skip" type="button" onClick={forward} disabled={busy || (current === 'pair' && sameLanguage)}>
             {t('wizard.skip')}
           </button>
         ) : null}
@@ -561,7 +582,7 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
           className={`btn email wiz-next${last ? ' is-write' : ''}`}
           type="button"
           onClick={forward}
-          disabled={busy || (current === 'what' && promptMissing)}
+          disabled={busy || (current === 'what' && promptMissing) || (current === 'pair' && sameLanguage)}
         >
           {busy ? t('scenes.writing') : last ? t('wizard.write') : t('wizard.next')}
         </button>
