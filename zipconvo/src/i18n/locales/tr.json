@@ -51,7 +51,8 @@
     "title": "Giriş yap",
     "lede": "Zipdeck hesabının e-postasını ve parolasını kullan.",
     "busy": "Giriş yapılıyor…",
-    "newHere": "Yeni misiniz?"
+    "newHere": "Yeni misiniz?",
+    "forgot": "Şifrenizi mi unuttunuz?"
   },
   "register": {
     "title": "E-posta ile devam et",
@@ -144,7 +145,8 @@
     "newestToPractice": "Pratik için en yeniler",
     "startNew": "Yeni bir konuşma başlat",
     "practicingEmpty": "Burada pratik edilecek bir şey kalmadı. Aferin.",
-    "learnedEmpty": "Henüz tamamen öğrenildi olarak işaretlenmiş yok. İşaretlediğinizde burada görünür."
+    "learnedEmpty": "Henüz tamamen öğrenildi olarak işaretlenmiş yok. İşaretlediğinizde burada görünür.",
+    "removePair": "Bu dil çiftini kaldır"
   },
   "grades": {
     "none": "Puanlanmadı",
@@ -528,7 +530,9 @@
     "playlistTooMany": "Bir çalma listesi en fazla 40 konuşma içerir.",
     "playlistNotFound": "Bu çalma listesi artık yok.",
     "playlistPair": "Bir çalma listesi tek bir dil çiftinde kalır.",
-    "batchTooMany": "En fazla 40 konuşma seçin."
+    "batchTooMany": "En fazla 40 konuşma seçin.",
+    "codeExpired": "Bu kod yanlış veya süresi dolmuş",
+    "waitForCode": "Başka bir kod istemeden önce bir dakika bekleyin"
   },
   "cards": {
     "title": "Kartlar",
@@ -664,5 +668,18 @@
     "next": "Sonraki",
     "again": "Baştan başla",
     "empty": "Bu dil çifti için bu sözler henüz hazır değil."
+  },
+  "forgot": {
+    "title": "Şifreyi sıfırla",
+    "lede": "Hesabınızdaki e-postayı girin. Şifre kullanıyorsa bir kod göndeririz.",
+    "send": "Kodu gönder",
+    "sending": "Gönderiliyor…",
+    "sent": "Hesapta şifre varsa kod yolda. 15 dakika içinde sona erer.",
+    "code": "Kod",
+    "password": "Yeni şifre",
+    "save": "Şifreyi kaydet",
+    "saving": "Kaydediliyor…",
+    "done": "Şifre güncellendi. Giriş yapabilirsiniz.",
+    "back": "Girişe dön"
   }
 }

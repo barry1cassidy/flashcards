@@ -64,6 +64,11 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest request, boolean nativeClient) {
+        return register(request, nativeClient, AppBrand.ZIPDECK);
+    }
+
+    @Transactional
+    public AuthResponse register(RegisterRequest request, boolean nativeClient, String brand) {
         String email = request.email().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
             throw new ApiException(HttpStatus.CONFLICT, "An account with that email already exists");
@@ -80,7 +85,7 @@ public class AuthService {
         user.setRestudyWait(RestudyWait.ONE_DAY);
         user.setEmailVerified(false);
         userRepository.save(user);
-        emailVerificationService.issueAndSend(user);
+        emailVerificationService.issueAndSend(user, brand);
         analytics.accountCreated(user.getId(), "email");
         return toAuthResponse(user, true, nativeClient);
     }
@@ -292,9 +297,14 @@ public class AuthService {
 
     @Transactional
     public UserResponse resendVerification(UUID userId) {
+        return resendVerification(userId, AppBrand.ZIPDECK);
+    }
+
+    @Transactional
+    public UserResponse resendVerification(UUID userId, String brand) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Not authenticated"));
-        emailVerificationService.issueAndSend(user);
+        emailVerificationService.issueAndSend(user, brand);
         return toUserResponse(user);
     }
 

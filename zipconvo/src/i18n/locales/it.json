@@ -51,7 +51,8 @@
     "title": "Accedi",
     "lede": "Usa l’email e la password del tuo account Zipdeck.",
     "busy": "Accesso…",
-    "newHere": "Nuovo qui?"
+    "newHere": "Nuovo qui?",
+    "forgot": "Password dimenticata?"
   },
   "register": {
     "title": "Continua con l’email",
@@ -145,7 +146,8 @@
     "newestToPractice": "Le più nuove da praticare",
     "startNew": "Inizia una nuova conversazione",
     "practicingEmpty": "Non resta nulla da praticare qui. Ben fatto.",
-    "learnedEmpty": "Nessuna ancora segnata come pienamente imparata. Quando ne segni una, appare qui."
+    "learnedEmpty": "Nessuna ancora segnata come pienamente imparata. Quando ne segni una, appare qui.",
+    "removePair": "Rimuovi questa coppia di lingue"
   },
   "grades": {
     "none": "Non valutata",
@@ -537,7 +539,9 @@
     "playlistTooMany": "Una playlist contiene fino a 40 conversazioni.",
     "playlistNotFound": "Questa playlist non esiste più.",
     "playlistPair": "Una playlist resta su una sola coppia di lingue.",
-    "batchTooMany": "Scegli fino a 40 conversazioni."
+    "batchTooMany": "Scegli fino a 40 conversazioni.",
+    "codeExpired": "Quel codice è sbagliato o scaduto",
+    "waitForCode": "Attendi un minuto prima di richiedere un altro codice"
   },
   "cards": {
     "title": "Schede",
@@ -677,5 +681,18 @@
     "next": "Avanti",
     "again": "Ricomincia",
     "empty": "Queste parole non sono ancora pronte per questa coppia di lingue."
+  },
+  "forgot": {
+    "title": "Reimposta la password",
+    "lede": "Inserisci l’email dell’account. Se usa una password, invieremo un codice.",
+    "send": "Invia codice",
+    "sending": "Invio…",
+    "sent": "Se quell’account usa una password, il codice è in arrivo. Scade tra 15 minuti.",
+    "code": "Codice",
+    "password": "Nuova password",
+    "save": "Salva password",
+    "saving": "Salvataggio…",
+    "done": "Password aggiornata. Puoi accedere.",
+    "back": "Torna all’accesso"
   }
 }

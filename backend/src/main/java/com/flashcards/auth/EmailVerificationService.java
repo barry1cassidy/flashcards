@@ -41,6 +41,11 @@ public class EmailVerificationService {
 
     @Transactional
     public void issueAndSend(User user) {
+        issueAndSend(user, AppBrand.ZIPDECK);
+    }
+
+    @Transactional
+    public void issueAndSend(User user, String brand) {
         if (user == null || user.isEmailVerified()) {
             return;
         }
@@ -56,7 +61,7 @@ public class EmailVerificationService {
         row.setSentAt(now);
         row.setAttemptCount(0);
         verificationRepository.save(row);
-        sendCode(user, code);
+        sendCode(user, code, brand == null || brand.isBlank() ? AppBrand.ZIPDECK : brand);
     }
 
     @Transactional
@@ -84,12 +89,12 @@ public class EmailVerificationService {
         verificationRepository.delete(row);
     }
 
-    private void sendCode(User user, String code) {
+    private void sendCode(User user, String code, String app) {
         boolean spanish = user.getLocale() != null && "es".equals(user.getLocale().toCode());
-        String subject = spanish ? "Tu código de Zipdeck es " + code : "Your Zipdeck code is " + code;
+        String subject = spanish ? "Tu código de " + app + " es " + code : "Your " + app + " code is " + code;
         String text = spanish
-                ? "Tu código de Zipdeck es " + code + ". Caduca en 15 minutos. Si no creaste esta cuenta, ignora este correo."
-                : "Your Zipdeck code is " + code + ". It expires in 15 minutes. If you did not create this account, ignore this email.";
+                ? "Tu código de " + app + " es " + code + ". Caduca en 15 minutos. Si no creaste esta cuenta, ignora este correo."
+                : "Your " + app + " code is " + code + ". It expires in 15 minutes. If you did not create this account, ignore this email.";
         String html = "<p>" + escape(text) + "</p>";
         mailSender.send(user.getEmail(), subject, html, text);
     }

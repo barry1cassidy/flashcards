@@ -51,7 +51,8 @@
     "title": "Zaloguj się",
     "lede": "Użyj e-maila i hasła do konta Zipdeck.",
     "busy": "Logowanie…",
-    "newHere": "Nowy tutaj?"
+    "newHere": "Nowy tutaj?",
+    "forgot": "Nie pamiętasz hasła?"
   },
   "register": {
     "title": "Kontynuuj e-mailem",
@@ -146,7 +147,8 @@
     "newestToPractice": "Najnowsze do ćwiczenia",
     "startNew": "Rozpocznij nową rozmowę",
     "practicingEmpty": "Nie ma tu już nic do ćwiczenia. Dobra robota.",
-    "learnedEmpty": "Żadna nie jest jeszcze oznaczona jako w pełni opanowana. Gdy oznaczysz, pojawi się tutaj."
+    "learnedEmpty": "Żadna nie jest jeszcze oznaczona jako w pełni opanowana. Gdy oznaczysz, pojawi się tutaj.",
+    "removePair": "Usuń tę parę języków"
   },
   "grades": {
     "none": "Bez oceny",
@@ -546,7 +548,9 @@
     "playlistTooMany": "Playlista mieści do 40 rozmów.",
     "playlistNotFound": "Ta playlista już nie istnieje.",
     "playlistPair": "Playlista obejmuje jedną parę języków.",
-    "batchTooMany": "Wybierz do 40 rozmów."
+    "batchTooMany": "Wybierz do 40 rozmów.",
+    "codeExpired": "Ten kod jest błędny lub wygasł",
+    "waitForCode": "Odczekaj minutę przed prośbą o kolejny kod"
   },
   "cards": {
     "title": "Fiszki",
@@ -690,5 +694,18 @@
     "next": "Dalej",
     "again": "Od nowa",
     "empty": "Tych słów nie ma jeszcze dla tej pary języków."
+  },
+  "forgot": {
+    "title": "Zresetuj hasło",
+    "lede": "Podaj e-mail konta. Jeśli używa hasła, wyślemy kod.",
+    "send": "Wyślij kod",
+    "sending": "Wysyłanie…",
+    "sent": "Jeśli to konto ma hasło, kod jest w drodze. Wygasa za 15 minut.",
+    "code": "Kod",
+    "password": "Nowe hasło",
+    "save": "Zapisz hasło",
+    "saving": "Zapisywanie…",
+    "done": "Hasło zaktualizowane. Możesz się zalogować.",
+    "back": "Wróć do logowania"
   }
 }

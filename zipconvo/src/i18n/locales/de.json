@@ -51,7 +51,8 @@
     "title": "Anmelden",
     "lede": "Nutze die E-Mail und das Passwort deines Zipdeck-Kontos.",
     "busy": "Anmeldung…",
-    "newHere": "Neu hier?"
+    "newHere": "Neu hier?",
+    "forgot": "Passwort vergessen?"
   },
   "register": {
     "title": "Weiter mit E-Mail",
@@ -144,7 +145,8 @@
     "newestToPractice": "Neueste zum Üben",
     "startNew": "Neues Gespräch starten",
     "practicingEmpty": "Hier bleibt nichts mehr zum Üben. Gut gemacht.",
-    "learnedEmpty": "Noch keines als vollständig gelernt markiert. Markierst du eines so, erscheint es hier."
+    "learnedEmpty": "Noch keines als vollständig gelernt markiert. Markierst du eines so, erscheint es hier.",
+    "removePair": "Dieses Sprachpaar entfernen"
   },
   "grades": {
     "none": "Nicht bewertet",
@@ -528,7 +530,9 @@
     "playlistTooMany": "Eine Playlist fasst bis zu 40 Gespräche.",
     "playlistNotFound": "Diese Playlist gibt es nicht mehr.",
     "playlistPair": "Eine Playlist bleibt bei einem Sprachpaar.",
-    "batchTooMany": "Wähle bis zu 40 Gespräche."
+    "batchTooMany": "Wähle bis zu 40 Gespräche.",
+    "codeExpired": "Der Code ist falsch oder abgelaufen",
+    "waitForCode": "Warte eine Minute, bevor du einen neuen Code anforderst"
   },
   "cards": {
     "title": "Karteikarten",
@@ -664,5 +668,18 @@
     "next": "Weiter",
     "again": "Nochmal von vorn",
     "empty": "Diese Wörter sind für dieses Sprachenpaar noch nicht bereit."
+  },
+  "forgot": {
+    "title": "Passwort zurücksetzen",
+    "lede": "Gib die E-Mail deines Kontos ein. Wenn es ein Passwort nutzt, senden wir einen Code.",
+    "send": "Code senden",
+    "sending": "Wird gesendet…",
+    "sent": "Wenn das Konto ein Passwort nutzt, ist ein Code unterwegs. Er gilt 15 Minuten.",
+    "code": "Code",
+    "password": "Neues Passwort",
+    "save": "Passwort speichern",
+    "saving": "Wird gespeichert…",
+    "done": "Passwort aktualisiert. Du kannst dich anmelden.",
+    "back": "Zurück zur Anmeldung"
   }
 }

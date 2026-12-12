@@ -51,7 +51,8 @@
     "title": "Se connecter",
     "lede": "Utilisez l’e-mail et le mot de passe de votre compte Zipdeck.",
     "busy": "Connexion…",
-    "newHere": "Nouveau ici ?"
+    "newHere": "Nouveau ici ?",
+    "forgot": "Mot de passe oublié ?"
   },
   "register": {
     "title": "Continuer avec l’e-mail",
@@ -145,7 +146,8 @@
     "newestToPractice": "Les plus récentes à pratiquer",
     "startNew": "Commencer une nouvelle conversation",
     "practicingEmpty": "Plus rien à pratiquer ici. Bravo.",
-    "learnedEmpty": "Aucune marquée comme entièrement apprise. Quand vous en marquez une, elle apparaît ici."
+    "learnedEmpty": "Aucune marquée comme entièrement apprise. Quand vous en marquez une, elle apparaît ici.",
+    "removePair": "Retirer cette paire de langues"
   },
   "grades": {
     "none": "Non notée",
@@ -537,7 +539,9 @@
     "playlistTooMany": "Une playlist contient jusqu’à 40 conversations.",
     "playlistNotFound": "Cette playlist n’existe plus.",
     "playlistPair": "Une playlist reste sur une seule paire de langues.",
-    "batchTooMany": "Choisissez jusqu’à 40 conversations."
+    "batchTooMany": "Choisissez jusqu’à 40 conversations.",
+    "codeExpired": "Ce code est incorrect ou a expiré",
+    "waitForCode": "Attendez une minute avant de demander un autre code"
   },
   "cards": {
     "title": "Cartes",
@@ -677,5 +681,18 @@
     "next": "Suivant",
     "again": "Recommencer",
     "empty": "Ces mots ne sont pas encore prêts pour cette paire de langues."
+  },
+  "forgot": {
+    "title": "Réinitialiser le mot de passe",
+    "lede": "Saisissez l’e-mail du compte. S’il a un mot de passe, nous enverrons un code.",
+    "send": "Envoyer le code",
+    "sending": "Envoi…",
+    "sent": "Si ce compte a un mot de passe, un code est en route. Il expire dans 15 minutes.",
+    "code": "Code",
+    "password": "Nouveau mot de passe",
+    "save": "Enregistrer le mot de passe",
+    "saving": "Enregistrement…",
+    "done": "Mot de passe mis à jour. Vous pouvez vous connecter.",
+    "back": "Retour à la connexion"
   }
 }

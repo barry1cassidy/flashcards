@@ -145,6 +145,20 @@ export default function ConversationsPage() {
     }
   }
 
+  function removeEmptyPair() {
+    if (!selected || selected.conversationCount) {
+      return
+    }
+    const rest = pairs.filter((pair) => pair.conversationCount > 0 && pairKeyOf(pair) !== pairKeyOf(selected))
+    const next = rest[0]
+    if (!next) {
+      return
+    }
+    setPrefs(saveLanguagePair(user?.id, next.nativeLanguage, next.targetLanguage))
+    setPairs(rest)
+    setPairKey(pairKeyOf(next))
+  }
+
   function setGroup(next) {
     navigate('.', { replace: true, state: { ...location.state, group: next } })
   }
@@ -216,6 +230,11 @@ export default function ConversationsPage() {
               }))}
               onChange={choosePair}
             />
+          ) : null}
+          {selected && !selected.conversationCount && pairs.some((pair) => pair.conversationCount > 0) ? (
+            <button className="starter-toggle" type="button" onClick={removeEmptyPair}>
+              {t('conversations.removePair')}
+            </button>
           ) : null}
           {hideStarter ? (
             <button className="starter-toggle" type="button" onClick={() => remember({ starterOpen: !starterOpen })}>

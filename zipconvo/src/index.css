@@ -3307,6 +3307,16 @@ html[data-theme='dark'] .choice-field.is-accent .choice-option.is-selected .choi
   font-weight: 750;
 }
 
+.auth-forgot {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #4d618f;
+  font-size: 14px;
+  font-weight: 750;
+}
+
 .empty a {
   color: #4d618f;
   font-weight: 750;

@@ -51,7 +51,8 @@
     "title": "登录",
     "lede": "使用你的 Zipdeck 账号邮箱和密码。",
     "busy": "正在登录…",
-    "newHere": "第一次来？"
+    "newHere": "第一次来？",
+    "forgot": "忘记密码？"
   },
   "register": {
     "title": "使用邮箱继续",
@@ -143,7 +144,8 @@
     "newestToPractice": "最新待练习",
     "startNew": "开始新对话",
     "practicingEmpty": "这里没有更多要练习的了。做得好。",
-    "learnedEmpty": "还没有标记为完全学会的对话。标记后会出现在这里。"
+    "learnedEmpty": "还没有标记为完全学会的对话。标记后会出现在这里。",
+    "removePair": "移除这个语言组合"
   },
   "grades": {
     "none": "未评分",
@@ -526,7 +528,9 @@
     "playlistTooMany": "一个播放列表最多可包含 40 段对话。",
     "playlistNotFound": "此播放列表已不存在。",
     "playlistPair": "一个播放列表只能使用一种语言组合。",
-    "batchTooMany": "最多选择 40 个对话。"
+    "batchTooMany": "最多选择 40 个对话。",
+    "codeExpired": "验证码错误或已过期",
+    "waitForCode": "请等一分钟再请求新的验证码"
   },
   "cards": {
     "title": "抽认卡",
@@ -661,5 +665,18 @@
     "next": "下一个",
     "again": "再来一次",
     "empty": "这个语言组合的这些词还没准备好。"
+  },
+  "forgot": {
+    "title": "重置密码",
+    "lede": "输入账户邮箱。如果该账户有密码，我们会发送验证码。",
+    "send": "发送验证码",
+    "sending": "正在发送…",
+    "sent": "如果该账户有密码，验证码已发出。15 分钟后失效。",
+    "code": "验证码",
+    "password": "新密码",
+    "save": "保存密码",
+    "saving": "正在保存…",
+    "done": "密码已更新。可以登录了。",
+    "back": "返回登录"
   }
 }

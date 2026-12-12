@@ -66,6 +66,9 @@ export default function LoginPage() {
           required
         />
       </label>
+      <Link className="auth-forgot" to="/forgot-password">
+        {t('login.forgot')}
+      </Link>
     </AuthScreen>
   )
 }

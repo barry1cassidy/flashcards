@@ -127,13 +127,11 @@ export default function SceneWizard({ scene, user, pairs, nativeLanguage, target
 
   function changeLanguages(native, target) {
     onLanguages(native, target)
-    saveLanguagePair(user?.id, native, target, { level })
     setError('')
   }
 
   function chooseLevel(next) {
     setLevel(next)
-    saveLanguagePair(user?.id, nativeLanguage, targetLanguage, { level: next })
   }
 
   function chooseLength(next) {

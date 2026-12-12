@@ -49,6 +49,11 @@ public class AccountService {
 
     @Transactional
     public void requestEmailChange(UUID userId, EmailChangeRequest request) {
+        requestEmailChange(userId, request, AppBrand.ZIPDECK);
+    }
+
+    @Transactional
+    public void requestEmailChange(UUID userId, EmailChangeRequest request, String brand) {
         User user = requireUser(userId);
         requirePasswordAccount(user);
         if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
@@ -61,7 +66,7 @@ public class AccountService {
         if (userRepository.existsByEmail(email)) {
             throw new ApiException(HttpStatus.CONFLICT, "An account with that email already exists");
         }
-        accountCodeService.sendEmailChange(user, email);
+        accountCodeService.sendEmailChange(user, email, brand);
     }
 
     @Transactional
@@ -84,8 +89,13 @@ public class AccountService {
 
     @Transactional
     public void forgotPassword(String rawEmail) {
+        forgotPassword(rawEmail, AppBrand.ZIPDECK);
+    }
+
+    @Transactional
+    public void forgotPassword(String rawEmail, String brand) {
         String email = rawEmail == null ? "" : rawEmail.trim().toLowerCase();
-        userRepository.findByEmail(email).ifPresent(accountCodeService::sendPasswordReset);
+        userRepository.findByEmail(email).ifPresent(user -> accountCodeService.sendPasswordReset(user, brand));
     }
 
     @Transactional

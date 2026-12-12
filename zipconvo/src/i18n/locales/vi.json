@@ -51,7 +51,8 @@
     "title": "Đăng nhập",
     "lede": "Dùng email và mật khẩu của tài khoản Zipdeck.",
     "busy": "Đang đăng nhập…",
-    "newHere": "Mới đến?"
+    "newHere": "Mới đến?",
+    "forgot": "Quên mật khẩu?"
   },
   "register": {
     "title": "Tiếp tục bằng email",
@@ -143,7 +144,8 @@
     "newestToPractice": "Mới nhất để luyện",
     "startNew": "Bắt đầu hội thoại mới",
     "practicingEmpty": "Không còn gì để luyện ở đây. Làm tốt lắm.",
-    "learnedEmpty": "Chưa có hội thoại nào đánh dấu là đã học xong. Khi đánh dấu, chúng hiện ở đây."
+    "learnedEmpty": "Chưa có hội thoại nào đánh dấu là đã học xong. Khi đánh dấu, chúng hiện ở đây.",
+    "removePair": "Xóa cặp ngôn ngữ này"
   },
   "grades": {
     "none": "Chưa đánh giá",
@@ -526,7 +528,9 @@
     "playlistTooMany": "Một danh sách phát chứa tối đa 40 hội thoại.",
     "playlistNotFound": "Danh sách phát này không còn nữa.",
     "playlistPair": "Một danh sách phát chỉ dùng một cặp ngôn ngữ.",
-    "batchTooMany": "Chọn tối đa 40 hội thoại."
+    "batchTooMany": "Chọn tối đa 40 hội thoại.",
+    "codeExpired": "Mã sai hoặc đã hết hạn",
+    "waitForCode": "Đợi một phút trước khi xin mã khác"
   },
   "cards": {
     "title": "Thẻ",
@@ -661,5 +665,18 @@
     "next": "Tiếp",
     "again": "Làm lại",
     "empty": "Những từ này chưa sẵn sàng cho cặp ngôn ngữ này."
+  },
+  "forgot": {
+    "title": "Đặt lại mật khẩu",
+    "lede": "Nhập email của tài khoản. Nếu có mật khẩu, chúng tôi sẽ gửi mã.",
+    "send": "Gửi mã",
+    "sending": "Đang gửi…",
+    "sent": "Nếu tài khoản đó dùng mật khẩu, mã đang được gửi. Hết hạn sau 15 phút.",
+    "code": "Mã",
+    "password": "Mật khẩu mới",
+    "save": "Lưu mật khẩu",
+    "saving": "Đang lưu…",
+    "done": "Đã cập nhật mật khẩu. Bạn có thể đăng nhập.",
+    "back": "Quay lại đăng nhập"
   }
 }

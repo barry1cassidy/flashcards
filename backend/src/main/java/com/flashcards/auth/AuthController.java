@@ -36,8 +36,9 @@ public class AuthController {
     @PostMapping("/register")
     public AuthResponse register(
             @Valid @RequestBody RegisterRequest request,
-            @RequestHeader(value = NativeClient.HEADER, required = false) String client) {
-        return authService.register(request, NativeClient.isNative(client));
+            @RequestHeader(value = NativeClient.HEADER, required = false) String client,
+            @RequestHeader(value = AppBrand.HEADER, required = false) String app) {
+        return authService.register(request, NativeClient.isNative(client), AppBrand.fromHeader(app));
     }
 
     @PostMapping("/login")
@@ -93,8 +94,10 @@ public class AuthController {
     }
 
     @PostMapping("/resend-verification")
-    public UserResponse resendVerification(Authentication authentication) {
-        return authService.resendVerification(AuthSupport.requireUser(authentication).id());
+    public UserResponse resendVerification(
+            Authentication authentication,
+            @RequestHeader(value = AppBrand.HEADER, required = false) String app) {
+        return authService.resendVerification(AuthSupport.requireUser(authentication).id(), AppBrand.fromHeader(app));
     }
 
     @PostMapping("/password")
@@ -105,8 +108,11 @@ public class AuthController {
 
     @PostMapping("/email/request")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void requestEmailChange(Authentication authentication, @Valid @RequestBody EmailChangeRequest request) {
-        accountService.requestEmailChange(AuthSupport.requireUser(authentication).id(), request);
+    public void requestEmailChange(
+            Authentication authentication,
+            @Valid @RequestBody EmailChangeRequest request,
+            @RequestHeader(value = AppBrand.HEADER, required = false) String app) {
+        accountService.requestEmailChange(AuthSupport.requireUser(authentication).id(), request, AppBrand.fromHeader(app));
     }
 
     @PostMapping("/email/confirm")
@@ -116,8 +122,10 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
-        accountService.forgotPassword(request.email());
+    public void forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request,
+            @RequestHeader(value = AppBrand.HEADER, required = false) String app) {
+        accountService.forgotPassword(request.email(), AppBrand.fromHeader(app));
     }
 
     @PostMapping("/reset-password")

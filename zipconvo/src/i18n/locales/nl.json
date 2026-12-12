@@ -51,7 +51,8 @@
     "title": "Inloggen",
     "lede": "Gebruik het e-mailadres en wachtwoord van je Zipdeck-account.",
     "busy": "Bezig met inloggen…",
-    "newHere": "Nieuw hier?"
+    "newHere": "Nieuw hier?",
+    "forgot": "Wachtwoord vergeten?"
   },
   "register": {
     "title": "Doorgaan met e-mail",
@@ -144,7 +145,8 @@
     "newestToPractice": "Nieuwste om te oefenen",
     "startNew": "Start een nieuw gesprek",
     "practicingEmpty": "Hier blijft niets meer om te oefenen. Goed gedaan.",
-    "learnedEmpty": "Nog geen als volledig geleerd gemarkeerd. Markeer er een, en die verschijnt hier."
+    "learnedEmpty": "Nog geen als volledig geleerd gemarkeerd. Markeer er een, en die verschijnt hier.",
+    "removePair": "Dit talenpaar verwijderen"
   },
   "grades": {
     "none": "Niet beoordeeld",
@@ -528,7 +530,9 @@
     "playlistTooMany": "Een afspeellijst bevat maximaal 40 gesprekken.",
     "playlistNotFound": "Deze afspeellijst bestaat niet meer.",
     "playlistPair": "Een afspeellijst blijft bij één taalpaar.",
-    "batchTooMany": "Kies maximaal 40 gesprekken."
+    "batchTooMany": "Kies maximaal 40 gesprekken.",
+    "codeExpired": "Die code is onjuist of verlopen",
+    "waitForCode": "Wacht een minuut voordat je een nieuwe code vraagt"
   },
   "cards": {
     "title": "Kaarten",
@@ -664,5 +668,18 @@
     "next": "Volgende",
     "again": "Opnieuw",
     "empty": "Deze woorden zijn nog niet klaar voor dit talenpaar."
+  },
+  "forgot": {
+    "title": "Wachtwoord opnieuw instellen",
+    "lede": "Vul het e-mailadres van je account in. Als het een wachtwoord heeft, sturen we een code.",
+    "send": "Code versturen",
+    "sending": "Versturen…",
+    "sent": "Als dat account een wachtwoord heeft, is er een code onderweg. Die verloopt na 15 minuten.",
+    "code": "Code",
+    "password": "Nieuw wachtwoord",
+    "save": "Wachtwoord opslaan",
+    "saving": "Opslaan…",
+    "done": "Wachtwoord bijgewerkt. Je kunt inloggen.",
+    "back": "Terug naar inloggen"
   }
 }

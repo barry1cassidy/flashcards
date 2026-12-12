@@ -51,7 +51,21 @@
     "title": "Log in",
     "lede": "Use the email and password for your Zipdeck account.",
     "busy": "Logging in…",
-    "newHere": "New here?"
+    "newHere": "New here?",
+    "forgot": "Forgot password?"
+  },
+  "forgot": {
+    "title": "Reset password",
+    "lede": "Enter the email on your account. If it uses a password, we will send a code.",
+    "send": "Send code",
+    "sending": "Sending…",
+    "sent": "If that account uses a password, a code is on the way. It expires in 15 minutes.",
+    "code": "Code",
+    "password": "New password",
+    "save": "Save password",
+    "saving": "Saving…",
+    "done": "Password updated. You can log in.",
+    "back": "Back to log in"
   },
   "register": {
     "title": "Continue with email",
@@ -73,6 +87,7 @@
     "pair": "{{native}} → {{target}}",
     "start": "Choose a scene to start the first one.",
     "languagePair": "Language pair",
+    "removePair": "Remove this language pair",
     "levelAll": "All",
     "levelFilter": "Conversation level",
     "showStarter": "Show starter practice",
@@ -533,6 +548,8 @@
     "invalidCredentials": "Invalid email or password",
     "emailExists": "An account with that email already exists",
     "passwordLength": "Password must be at least 8 characters",
+    "codeExpired": "That code is wrong or has expired",
+    "waitForCode": "Wait a minute before requesting another code",
     "notAuthenticated": "Not authenticated",
     "verifyEmail": "Verify your email",
     "proRequired": "Pro license required",

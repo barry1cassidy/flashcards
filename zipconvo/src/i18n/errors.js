@@ -4,6 +4,8 @@ const ERROR_KEYS = {
   'Invalid email or password': 'errors.invalidCredentials',
   'An account with that email already exists': 'errors.emailExists',
   'Password must be at least 8 characters': 'errors.passwordLength',
+  'That code is wrong or has expired': 'errors.codeExpired',
+  'Wait a minute before requesting another code': 'errors.waitForCode',
   'Not authenticated': 'errors.notAuthenticated',
   'Verify your email': 'errors.verifyEmail',
   'Pro license required': 'errors.proRequired',

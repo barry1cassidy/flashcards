@@ -217,6 +217,11 @@ export default function ScenesPage({ listen = false }) {
         setTargetLanguage(target)
       }}
       onExit={() => {
+        const saved = readLanguagePair(user?.id)
+        if (saved?.nativeLanguage && saved?.targetLanguage) {
+          setNativeLanguage(saved.nativeLanguage)
+          setTargetLanguage(saved.targetLanguage)
+        }
         if (params.has('scene')) {
           if (location.state?.back) {
             navigate(location.state.back, { replace: true })

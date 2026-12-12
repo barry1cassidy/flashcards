@@ -4,6 +4,7 @@ import { useAuth } from './auth'
 import ConversationCardsPage from './pages/ConversationCardsPage'
 import ConversationsPage from './pages/ConversationsPage'
 import ListenPage from './pages/ListenPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import LoginPage from './pages/LoginPage'
 import MePage from './pages/MePage'
 import ProPage from './pages/ProPage'
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/offline/listen" element={<OfflineListenPage />} />
       <Route path="/offline/practice/:id" element={<OfflinePracticePage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify" element={<VerifyPage />} />
       <Route element={<RequireAuth />}>

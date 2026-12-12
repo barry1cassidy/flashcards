@@ -37,30 +37,40 @@ public class AccountCodeService {
 
     @Transactional
     public void sendPasswordReset(User user) {
+        sendPasswordReset(user, AppBrand.ZIPDECK);
+    }
+
+    public void sendPasswordReset(User user, String brand) {
+        String app = brand == null || brand.isBlank() ? AppBrand.ZIPDECK : brand;
         if (!AccountService.hasPassword(user)) {
-            sendSocialNotice(user);
+            sendSocialNotice(user, app);
             return;
         }
         String code = issue(user, AccountCodePurpose.PASSWORD_RESET, null);
         boolean spanish = spanish(user);
-        String subject = spanish ? "Tu código de Zipdeck es " + code : "Your Zipdeck code is " + code;
+        String subject = spanish ? "Tu código de " + app + " es " + code : "Your " + app + " code is " + code;
         String text = spanish
-                ? "Tu código para restablecer la contraseña de Zipdeck es " + code
+                ? "Tu código para restablecer la contraseña de " + app + " es " + code
                         + ". Caduca en 15 minutos. Si no lo pediste, ignora este correo."
-                : "Your Zipdeck password reset code is " + code
+                : "Your " + app + " password reset code is " + code
                         + ". It expires in 15 minutes. If you did not ask for this, ignore this email.";
         mailSender.send(user.getEmail(), subject, "<p>" + escape(text) + "</p>", text);
     }
 
     @Transactional
     public void sendEmailChange(User user, String newEmail) {
+        sendEmailChange(user, newEmail, AppBrand.ZIPDECK);
+    }
+
+    public void sendEmailChange(User user, String newEmail, String brand) {
+        String app = brand == null || brand.isBlank() ? AppBrand.ZIPDECK : brand;
         String code = issue(user, AccountCodePurpose.EMAIL_CHANGE, newEmail);
         boolean spanish = spanish(user);
-        String subject = spanish ? "Confirma tu nuevo correo de Zipdeck" : "Confirm your new Zipdeck email";
+        String subject = spanish ? "Confirma tu nuevo correo de " + app : "Confirm your new " + app + " email";
         String text = spanish
-                ? "Tu código para cambiar el correo de Zipdeck a " + newEmail + " es " + code
+                ? "Tu código para cambiar el correo de " + app + " a " + newEmail + " es " + code
                         + ". Caduca en 15 minutos. Si no lo pediste, ignora este correo."
-                : "Your code to change the Zipdeck email to " + newEmail + " is " + code
+                : "Your code to change the " + app + " email to " + newEmail + " is " + code
                         + ". It expires in 15 minutes. If you did not ask for this, ignore this email.";
         mailSender.send(newEmail, subject, "<p>" + escape(text) + "</p>", text);
     }
@@ -102,20 +112,20 @@ public class AccountCodeService {
         return code;
     }
 
-    private void sendSocialNotice(User user) {
+    private void sendSocialNotice(User user, String app) {
         boolean spanish = spanish(user);
         boolean apple = user.getAppleSub() != null && !user.getAppleSub().isBlank()
                 && (user.getGoogleSub() == null || user.getGoogleSub().isBlank());
         String subject = apple
-                ? (spanish ? "Tu cuenta de Zipdeck usa Iniciar sesión con Apple" : "Your Zipdeck account uses Sign in with Apple")
-                : (spanish ? "Tu cuenta de Zipdeck usa Google" : "Your Zipdeck account uses Google");
+                ? (spanish ? "Tu cuenta de " + app + " usa Iniciar sesión con Apple" : "Your " + app + " account uses Sign in with Apple")
+                : (spanish ? "Tu cuenta de " + app + " usa Google" : "Your " + app + " account uses Google");
         String text = apple
                 ? (spanish
-                        ? "Esta cuenta de Zipdeck entra con Apple, así que no tiene contraseña que restablecer."
-                        : "This Zipdeck account signs in with Apple, so there is no password to reset.")
+                        ? "Esta cuenta de " + app + " entra con Apple, así que no tiene contraseña que restablecer."
+                        : "This " + app + " account signs in with Apple, so there is no password to reset.")
                 : (spanish
-                        ? "Esta cuenta de Zipdeck entra con Google, así que no tiene contraseña que restablecer."
-                        : "This Zipdeck account signs in with Google, so there is no password to reset.");
+                        ? "Esta cuenta de " + app + " entra con Google, así que no tiene contraseña que restablecer."
+                        : "This " + app + " account signs in with Google, so there is no password to reset.");
         mailSender.send(user.getEmail(), subject, "<p>" + escape(text) + "</p>", text);
     }
 

@@ -40,7 +40,7 @@ export function setCachedUser(user) {
 }
 
 export async function api(path, options = {}) {
-  const headers = { ...(options.headers || {}) }
+  const headers = { 'X-App': 'zipconvo', ...(options.headers || {}) }
   const token = getToken()
   if (token) {
     headers.Authorization = `Bearer ${token}`
